@@ -1,0 +1,18 @@
+[Unit]
+Description=Naiwa Campus Rule Assistant
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+Environment=PORT=__PORT__
+Environment=NODE_ENV=production
+EnvironmentFile=-__APP_DIR__/.env
+ExecStart=/usr/bin/env node server/index.js
+Restart=on-failure
+RestartSec=3
+User=root
+# 若改用非 root 用户，请同步 chown -R <user>:<user> __APP_DIR__ 并调整数据目录权限
+
+[Install]
+WantedBy=multi-user.target

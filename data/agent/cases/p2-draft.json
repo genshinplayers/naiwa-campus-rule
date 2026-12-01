@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "保研 · 排名 35% · 六级 524 · 无处分 · 国内读研",
+      "case_id": "gr-001",
+      "service_id": "graduate-recommendation",
+      "rule_id": "aero-graduate-recommendation-2025",
+      "version": "2025.7",
+      "facts": {
+        "college": "航空航天学院",
+        "grade_year": 3,
+        "has_unretaken_courses": false,
+        "cheating_record": false,
+        "discipline_record": "none",
+        "post_grad_plan": "none",
+        "academic_rank_percentile": 35,
+        "english_level": "cet6_425",
+        "has_special_talent_certified": false
+      },
+      "expected_conclusion": "eligible"
+    },
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "保研 · 排名 60% · 无特殊专长认定",
+      "case_id": "gr-002",
+      "service_id": "graduate-recommendation",
+      "rule_id": "aero-graduate-recommendation-2025",
+      "version": "2025.7",
+      "facts": {
+        "college": "航空航天学院",
+        "grade_year": 3,
+        "has_unretaken_courses": false,
+        "cheating_record": false,
+        "discipline_record": "none",
+        "post_grad_plan": "none",
+        "academic_rank_percentile": 60,
+        "english_level": "cet6_425",
+        "has_special_talent_certified": false
+      },
+      "expected_conclusion": "ineligible"
+    },
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "保研 · 排名 60% · 已通过特殊专长认定",
+      "case_id": "gr-003",
+      "service_id": "graduate-recommendation",
+      "rule_id": "aero-graduate-recommendation-2025",
+      "version": "2025.7",
+      "facts": {
+        "college": "航空航天学院",
+        "grade_year": 3,
+        "has_unretaken_courses": false,
+        "cheating_record": false,
+        "discipline_record": "none",
+        "post_grad_plan": "none",
+        "academic_rank_percentile": 60,
+        "english_level": "none",
+        "has_special_talent_certified": true
+      },
+      "expected_conclusion": "eligible",
+      "expected_exception": true
+    },
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "保研 · 有需重修课程",
+      "case_id": "gr-004",
+      "service_id": "graduate-recommendation",
+      "rule_id": "aero-graduate-recommendation-2025",
+      "version": "2025.7",
+      "facts": {
+        "college": "航空航天学院",
+        "grade_year": 3,
+        "has_unretaken_courses": true,
+        "cheating_record": false,
+        "discipline_record": "none",
+        "post_grad_plan": "none",
+        "academic_rank_percentile": 20,
+        "english_level": "cet6_425",
+        "has_special_talent_certified": false
+      },
+      "expected_conclusion": "ineligible"
+    },
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "优秀三好学生 · 排名 8% · 体测良好",
+      "case_id": "ca-001",
+      "service_id": "comprehensive-assessment",
+      "rule_id": "aero-comprehensive-assessment-2025",
+      "version": "2025",
+      "facts": {
+        "college": "航空航天学院",
+        "target_award": "excellent_triple",
+        "discipline_violation": false,
+        "failed_required_courses": false,
+        "required_courses_passed": true,
+        "academic_rank_percentile": 8,
+        "pe_test_good": true
+      },
+      "expected_conclusion": "eligible"
+    },
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "三好学生 · 体测及格",
+      "case_id": "ca-002",
+      "service_id": "comprehensive-assessment",
+      "rule_id": "aero-comprehensive-assessment-2025",
+      "version": "2025",
+      "facts": {
+        "college": "航空航天学院",
+        "target_award": "triple",
+        "discipline_violation": false,
+        "failed_required_courses": false,
+        "required_courses_passed": true,
+        "academic_rank_percentile": 20,
+        "pe_test_good": false
+      },
+      "expected_conclusion": "ineligible"
+    },
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "优秀学生干部 · 干部两年 · 排名 40%",
+      "case_id": "ca-003",
+      "service_id": "comprehensive-assessment",
+      "rule_id": "aero-comprehensive-assessment-2025",
+      "version": "2025",
+      "facts": {
+        "college": "航空航天学院",
+        "target_award": "cadre",
+        "discipline_violation": false,
+        "failed_required_courses": false,
+        "required_courses_passed": true,
+        "academic_rank_percentile": 40,
+        "cadre_tenure_years": 2
+      },
+      "expected_conclusion": "eligible"
+    },
+    {
+      "status": "reviewed",
+      "citations": [],
+      "valid_until": "",
+      "reviewed_by": "ai-draft",
+      "note": "优秀毕业生 · 一次荣誉 + 国奖",
+      "case_id": "ca-004",
+      "service_id": "comprehensive-assessment",
+      "rule_id": "aero-comprehensive-assessment-2025",
+      "version": "2025",
+      "facts": {
+        "college": "航空航天学院",
+        "target_award": "excellent_graduate",
+        "discipline_violation": false,
+        "failed_required_courses": false,
+        "required_courses_passed": true,
+        "academic_rank_percentile": 20,
+        "honor_award_count": 1,
+        "national_or_school_scholarship": true
+      },
+      "expected_conclusion": "eligible",
+      "expected_exception": true
+    }
+  ]
+}

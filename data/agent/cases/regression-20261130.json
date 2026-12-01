@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "title": "本项目实际踩过的坑，转成回归用例",
+  "created_at": "2026-11-30",
+  "status": "draft：可执行断言见 tools/test-golden.mjs"
+ },
+ "cases": [
+  {
+   "case_id": "rg-20261130-01",
+   "kind": "regression",
+   "title": "一行多答：带空格的排名也要能解析",
+   "service_id": "inspirational-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？",
+    "大三 前 20% 没有"
+   ],
+   "expect": {
+    "records": 3,
+    "missing_max": 2,
+    "no_repeat_full_question_list": true
+   }
+  },
+  {
+   "case_id": "rg-20261130-02",
+   "kind": "regression",
+   "title": "一行多答：三个极性词按引擎问序逐个消费",
+   "service_id": "inspirational-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？",
+    "是 没有 否"
+   ],
+   "expect": {
+    "polar_consumed": 3,
+    "must_end": "ineligible"
+   }
+  },
+  {
+   "case_id": "rg-20261130-03",
+   "kind": "regression",
+   "title": "「没有」= 0 门挂科，属合法值，不得反复追问",
+   "service_id": "inspirational-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？",
+    "大三",
+    "前 20%",
+    "没有"
+   ],
+   "expect": {
+    "failed_courses_count": 0,
+    "ask_changes_every_turn": true
+   }
+  },
+  {
+   "case_id": "rg-20261130-04",
+   "kind": "regression",
+   "title": "无待答项时单字「是」不得凭空造事实",
+   "service_id": "national-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？",
+    "是"
+   ],
+   "expect": {
+    "no_guess": true
+   }
+  },
+  {
+   "case_id": "rg-20261130-05",
+   "kind": "regression",
+   "title": "回显必须覆盖本轮全部新增事实（含正则通道与模型补的）",
+   "service_id": "inspirational-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？",
+    "大三 前 20% 没有"
+   ],
+   "expect": {
+    "echo_contains": [
+     "年级=大三",
+     "排名",
+     "不及格科目=没有"
+    ]
+   }
+  },
+  {
+   "case_id": "rg-20261130-06",
+   "kind": "regression",
+   "title": "学院为空的账号（管理员）不能把外院条目排在追问最前",
+   "service_id": "inspirational-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？"
+   ],
+   "expect": {
+    "first_ask_or_scope_prompt": true
+   }
+  },
+  {
+   "case_id": "rg-20261130-07",
+   "kind": "regression",
+   "title": "服务重启后待答问题与登录态都不许丢",
+   "service_id": "inspirational-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？"
+   ],
+   "expect": {
+    "survives_restart": [
+     "pending_ask",
+     "session"
+    ]
+   }
+  },
+  {
+   "case_id": "rg-20261130-08",
+   "kind": "regression",
+   "title": "会话接口：新建 / 落库 / 改名 / 置顶 / 删除，路径分段不能错",
+   "service_id": "inspirational-scholarship",
+   "steps": [],
+   "expect": {
+    "api": [
+     "POST",
+     "PUT",
+     "GET one",
+     "PATCH",
+     "DELETE"
+    ]
+   }
+  },
+  {
+   "case_id": "rg-20261130-09",
+   "kind": "regression",
+   "title": "改了前端 JS/CSS 必须同步 ?v=，否则用户还在用旧脚本",
+   "service_id": "",
+   "steps": [],
+   "expect": {
+    "asset_version_pinned": true
+   }
+  },
+  {
+   "case_id": "rg-20261130-10",
+   "kind": "regression",
+   "title": "domain.options 的非数组形态不得把整条链路挤成旧链路",
+   "service_id": "inspirational-scholarship",
+   "steps": [
+    "国家励志奖学金：我符合吗？"
+   ],
+   "expect": {
+    "has_agent_structure": true
+   }
+  },
+  {
+   "case_id": "rg-20261130-11",
+   "kind": "regression",
+   "title": "报销类无原件时必须说缺口，不得编造标准（审计 20 题零引用）",
+   "service_id": "reimbursement",
+   "steps": [
+    "报销需要哪些材料？高铁二等座能报多少？"
+   ],
+   "expect": {
+    "must_declare_gap": true
+   }
+  }
+ ]
+}

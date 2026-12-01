@@ -1,0 +1,40 @@
+{
+  "name": "naiwa-campus-rule-assistant",
+  "version": "0.18.6",
+  "private": true,
+  "type": "module",
+  "description": "校园事务规则助手：上传规范性文件，自动解析为规则包与 Skill，并在前端做五态资格预检",
+  "scripts": {
+    "start": "node server/index.js",
+    "export": "node scripts/export-builtin.mjs",
+    "import:sources": "node scripts/import-sources.mjs",
+    "publish": "node scripts/publish-atomgit.mjs",
+    "test": "node tools/test-llm-providers.mjs && node tools/test-conversations.mjs && node tools/test-engine.mjs && node tools/test-agent.mjs && node tools/test-agent-client.mjs",
+    "test:conversations": "node tools/test-conversations.mjs",
+    "test:agent": "node tools/test-llm-providers.mjs && node tools/test-answer.mjs && node tools/test-conv-pane.mjs && node tools/test-app-wiring.mjs && node tools/test-session-persist.mjs && node tools/test-multi-provider.mjs && node tools/test-paths.mjs && node tools/test-retrieval-cutoff.mjs && node tools/test-slot-closure.mjs && node tools/test-opener-strip.mjs && node tools/test-websearch-breaker.mjs && node tools/test-frontend-contract.mjs && node tools/test-prompt-hotload.mjs && node tools/test-query-clean.mjs && node tools/test-json-safe.mjs && node tools/test-incremental-index.mjs && node tools/test-router-trigger.mjs && node tools/test-index-keywords.mjs && node tools/test-pack-lint.mjs && node tools/test-policy-paths.mjs && node tools/test-core-score-paths.mjs && node tools/test-multiturn-paths.mjs && node tools/test-agent.mjs && node tools/test-golden.mjs && node tools/test-agent-client.mjs && node tools/test-evidence-map.mjs && node tools/test-chat-stream.mjs && node tools/eval-agent.mjs && node tools/test-pet.mjs",
+    "test:answer": "node tools/test-answer.mjs",
+    "test:compare": "node tools/compare-runs.mjs",
+    "test:gate": "node tools/golden-live.mjs --baseline data/agent/cases/live-2026-11-30T16-42-57.json",
+    "build:index": "node tools/build-vector-index.mjs",
+    "eval:triplets": "node tools/eval-triplets.mjs data/agent/cases/live-2026-11-30T16-42-57.json",
+    "tag:cases": "node tools/tag-cases.mjs",
+    "test:retrieval": "node tools/test-retrieval-cutoff.mjs && node tools/test-slot-closure.mjs && node tools/test-query-clean.mjs && node tools/test-json-safe.mjs && node tools/test-incremental-index.mjs && node tools/test-router-trigger.mjs && node tools/test-index-keywords.mjs",
+    "test:contract": "node tools/test-frontend-contract.mjs && node tools/test-opener-strip.mjs && node tools/test-prompt-hotload.mjs",
+    "prompt:save": "node tools/prompt-version.mjs save",
+    "prompt:list": "node tools/prompt-version.mjs list",
+    "eval:retrieval": "node tools/eval-retrieval.mjs",
+    "eval:retrieval:annotate": "node tools/eval-retrieval.mjs --annotate",
+    "build:index:inc": "node tools/build-vector-index.mjs --incremental",
+    "test:pack": "node tools/test-pack-lint.mjs",
+    "pack:check": "node tools/pack-doctor.mjs --check-all",
+    "pack:diff": "node tools/pack-doctor.mjs --diff-latest",
+    "eval:retrieval:baseline": "node tools/eval-retrieval.mjs --baseline data/agent/eval-baseline.json",
+    "test:email": "node tools/test-email-auth.mjs",
+    "test:code": "node tools/test-email-code.mjs",
+    "test:admin": "node tools/test-admin-users.mjs",
+    "test:facts": "node tools/test-decisive-facts.mjs && node tools/test-single-source.mjs && node tools/test-decisive-wiring.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

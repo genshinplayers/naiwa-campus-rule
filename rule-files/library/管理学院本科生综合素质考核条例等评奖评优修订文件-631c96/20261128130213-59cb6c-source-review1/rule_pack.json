@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "管理学院本科生综合素质考核条例等评奖评优修订文件-631c96",
+  "title": "管理学院本科生综合素质考核条例等评奖评优修订文件",
+  "matter_type": "unknown",
+  "service_id": "comprehensive-assessment",
+  "issuer": "",
+  "version": "20261128130213-59cb6c-source-review1",
+  "effective_from": "2026-11-28",
+  "effective_to": null,
+  "status": "review",
+  "source": {
+    "file": "source.md",
+    "sha256": "d1bb0efbbad9c6d5ff748c5e68688f51cedd6f9c2a4621d1bf3d6174aeaa0b4c",
+    "url": "https://sm.xmu.edu.cn/info/2605/44564.htm"
+  },
+  "clauses": [
+    {
+      "clause_id": "C-01",
+      "article": "",
+      "heading": "全院各班级：",
+      "text": "全院各班级：",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-02",
+      "article": "",
+      "heading": "经研究，对本科生评奖评优相关条例予以修订，修订版文件已通过院学生评优评奖委员会审议。",
+      "text": "经研究，对本科生评奖评优相关条例予以修订，修订版文件已通过院学生评优评奖委员会审议。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-03",
+      "article": "",
+      "heading": "现公布《厦门大学管理学院本科生评奖评优实施细则》、《厦门大学管理学院本科生优秀学生奖学金评审实施",
+      "text": "现公布《厦门大学管理学院本科生评奖评优实施细则》、《厦门大学管理学院本科生优秀学生奖学金评审实施细则》、《厦门大学管理学院本科生综合素质考核条例》、《厦门大学管理学院奖学金本科生评审办法》、《厦门大学管理学院校级奖学金（本科生）评审实施细则》，各条例自颁布之日开始执行。请各位同学仔细阅读各条例，并遵照执行。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-04",
+      "article": "",
+      "heading": "如有其他补充要求，将另行通知。",
+      "text": "如有其他补充要求，将另行通知。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-05",
+      "article": "",
+      "heading": "管理学院团委",
+      "text": "管理学院团委",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-06",
+      "article": "",
+      "heading": "2023年7月15日",
+      "text": "2023年7月15日",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    }
+  ],
+  "conflicts": [],
+  "alternatives": [],
+  "extracted_by": "source-review",
+  "enriched_clauses": 0,
+  "scope": {
+    "description": "管理学院 · 2023 年修订公告"
+  },
+  "llm_error": null
+}

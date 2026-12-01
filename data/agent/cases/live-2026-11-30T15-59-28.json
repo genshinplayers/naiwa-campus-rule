@@ -1,0 +1,1562 @@
+{
+ "meta": {
+  "base": "http://118.126.97.79",
+  "at": "2026-11-30T15:59:28.816Z",
+  "total": 12,
+  "pass": 4
+ },
+ "cases": [
+  {
+   "case_id": "ga-ns-01",
+   "service_id": "national-scholarship",
+   "question": "我是大一新生，今年能申请国家奖学金吗？",
+   "expected": "ineligible",
+   "pass": true,
+   "why": "",
+   "route": "资格预检｜置信 0.95｜用户带着自身情况（大一新生）询问能否申请国家奖学金，属于资格预检。",
+   "ms": 10381,
+   "reply": "国家奖学金 · 2026 年下半年（v2026.2）\n结论：待补充信息。还有关键事实未提供，暂不能下结论；请先回答追问。\n本轮已记录：年级=大一。（按刚才提问的顺序理解，说错了我改）\n还需要确认 3 项，先回答这一项：你是航空航天学院本科生吗？（可点击下方选项，或直接输入）\n\n判定依据：\n- [C-02] 评审对象 · 不符合（二年级及以上：二年级及以上：当前值 1 年级，要求大于等于 2）\n- [C-03] 国家奖学金排名 · 信息缺失（成绩排名前 10%：待补充）\n- [C-05] 课程合格 · 信息缺失（应修课程全部合格：待补充）\n- [C-07] 兼得限制 · 信息缺失（无冲突奖学金：待补充）\n\n依据原文：\n[C-02] 国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。\n[C-03] 国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。\n[C-05] 申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。\n[C-07] 国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。\n[C-08] 2026 年 7 月转专业的同学应回转专业前的所在单位参评。\n[C-09] 9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。\n本结果仅为资格预检，最终认定以学校主管部门为准。 执行记录 tr_20261130_ce22acc0",
+   "agent": {
+    "mode": "orchestrator",
+    "conclusion": "need_info",
+    "engine_conclusion": "need_info",
+    "rule": {
+     "rule_id": "xmu-national-scholarship-2026",
+     "version": "2026.2",
+     "title": "2026 年下半年国家奖学金、国家励志奖学金"
+    },
+    "citations": [
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-02",
+      "article": "二、评审对象",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-03",
+      "article": "四、注意事项 2",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-05",
+      "article": "四、注意事项 2",
+      "heading": "课程合格",
+      "quote": "申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-07",
+      "article": "四、注意事项 5-6",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-08",
+      "article": "四、注意事项 1",
+      "heading": "转专业",
+      "quote": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-09",
+      "article": "三、工作进度",
+      "heading": "材料与时限",
+      "quote": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。"
+     }
+    ],
+    "missing_facts": [
+     "academic_rank_percentile",
+     "failed_courses_count",
+     "other_scholarship"
+    ],
+    "exception_applied": false,
+    "checklist": [],
+    "deadline": {
+     "window": "2026-09-19 至 2026-09-22 20:00",
+     "place": "各系团总支 / 学术部",
+     "note": "转专业同学另发一份到学术部邮箱",
+     "clause_id": "C-09"
+    },
+    "deadline_status": "",
+    "ask": {
+     "subject": "college",
+     "question": "你是航空航天学院本科生吗？",
+     "options": [
+      {
+       "label": "我是航空航天学院本科生"
+      },
+      {
+       "label": "其他学院"
+      }
+     ]
+    },
+    "steps": [
+     {
+      "tool": "route_service",
+      "label": "识别事项",
+      "stage": "route",
+      "status": "ok",
+      "summary": "eligibility → national-scholarship（service_context，置信 1）",
+      "latency_ms": 5,
+      "seq": 1
+     },
+     {
+      "tool": "search_regulation",
+      "label": "检索规则",
+      "stage": "retrieve",
+      "status": "ok",
+      "summary": "命中 8 条候选条款，取前 5 条",
+      "latency_ms": 3,
+      "seq": 2
+     },
+     {
+      "tool": "load_rule_pack",
+      "label": "读取条件",
+      "stage": "load",
+      "status": "ok",
+      "summary": "xmu-national-scholarship-2026 v2026.2，8 条条款，含 Skill",
+      "latency_ms": 1,
+      "seq": 3
+     },
+     {
+      "tool": "extract_facts",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "提取 2 项事实：grade_year、target_award",
+      "latency_ms": 1,
+      "seq": 4
+     },
+     {
+      "tool": "evaluate_conditions",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "结论 need_info，缺失 3 项",
+      "latency_ms": 1,
+      "seq": 5
+     },
+     {
+      "tool": "ask_user",
+      "label": "追问",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "追问 college",
+      "latency_ms": 1,
+      "seq": 6
+     },
+     {
+      "tool": "save_trace",
+      "label": "保存记录",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "已保存 tr_20261130_ce22acc0",
+      "latency_ms": 1,
+      "seq": 7
+     }
+    ],
+    "trace_id": "tr_20261130_ce22acc0",
+    "verifier": {
+     "ok": true,
+     "issues": []
+    }
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金",
+    "厦门大学本科生国家奖学金、国家励志奖学金管理暂行办法（2020 修订）",
+    "关于公布修订版评奖评优文件的通知"
+   ]
+  },
+  {
+   "case_id": "ga-ns-02",
+   "service_id": "national-scholarship",
+   "question": "国家奖学金一年多少钱？",
+   "expected": "explain",
+   "pass": true,
+   "why": "",
+   "route": "规则查询｜置信 0.93｜用户在问国家奖学金制度本身的金额标准，不涉及个人资格，走规则查询",
+   "ms": 4452,
+   "reply": "现有依据未给出国家奖学金的金额标准，无法据此回答“一年多少钱”。\n\n可确认的相关要求包括：依据[C-02]，国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生；依据[C-03]，国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。具体金额建议以学校当年评审通知为准。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-02",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-07",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.93,
+     "reason": "用户在问国家奖学金制度本身的金额标准，不涉及个人资格，走规则查询"
+    },
+    "timings": {
+     "route_ms": 1600,
+     "exec_ms": 5,
+     "compose_ms": 2699
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.93",
+      "latency_ms": 1600
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 5
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 2699
+     }
+    ],
+    "trace_id": "tr_20261130_2ae1c67c"
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  },
+  {
+   "case_id": "ga-ns-03",
+   "service_id": "national-scholarship",
+   "question": "成绩排名和综测排名分别要前多少？",
+   "expected": "explain",
+   "pass": true,
+   "why": "",
+   "route": "规则查询｜置信 0.95｜用户询问国家奖学金制度本身的排名标准，未涉及个人情况，属规则查询。",
+   "ms": 6452,
+   "reply": "国家奖学金要求成绩排名位于同年级本专业前 10%，有突出表现者可适当放宽至 30%；国家励志奖学金要求成绩排名位于同年级本专业前 50%。你同时问到综测排名，但上述依据只涉及成绩排名，没有给出综测排名的比例要求。\n\n依据[C-03]：“国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。”依据[C-04]：“国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。”\n\n另需注意，依据[C-02]，两类奖学金的奖励对象均为在校二年级以上（含二年级）的本科学生；依据[C-07]，国家奖学金与国家励志奖学金不能同时兼得。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-02",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-07",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.95,
+     "reason": "用户询问国家奖学金制度本身的排名标准，未涉及个人情况，属规则查询。"
+    },
+    "timings": {
+     "route_ms": 1718,
+     "exec_ms": 3,
+     "compose_ms": 4575
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.95",
+      "latency_ms": 1718
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 3
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 4575
+     }
+    ],
+    "trace_id": "tr_20261130_9c74a49f"
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金",
+    "厦门大学本科生国家奖学金、国家励志奖学金管理暂行办法（2020 修订）",
+    "关于公布修订版评奖评优文件的通知"
+   ]
+  },
+  {
+   "case_id": "ga-ns-04",
+   "service_id": "national-scholarship",
+   "question": "成绩前8%、综测前15%，可以申请吗？",
+   "expected": "gap",
+   "pass": false,
+   "why": "该说明资料缺口却给了确定结论",
+   "route": "资格预检｜置信 0.95｜用户带着自己的成绩与综测排名询问能否申请，属于资格预检。",
+   "ms": 9748,
+   "reply": "国家奖学金 · 2026 年下半年（v2026.2）\n结论：待补充信息。还有关键事实未提供，暂不能下结论；请先回答追问。\n本轮已记录：专业排名=前 8%。（按刚才提问的顺序理解，说错了我改）\n还需要确认 3 项，先回答这一项：你是航空航天学院本科生吗？（可点击下方选项，或直接输入）\n\n判定依据：\n- [C-02] 评审对象 · 信息缺失（二年级及以上：待补充）\n- [C-03] 国家奖学金排名 · 符合\n- [C-05] 课程合格 · 信息缺失（应修课程全部合格：待补充）\n- [C-07] 兼得限制 · 信息缺失（无冲突奖学金：待补充）\n\n依据原文：\n[C-02] 国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。\n[C-03] 国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。\n[C-05] 申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。\n[C-07] 国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。\n[C-08] 2026 年 7 月转专业的同学应回转专业前的所在单位参评。\n[C-09] 9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。\n本结果仅为资格预检，最终认定以学校主管部门为准。 执行记录 tr_20261130_4f10399f",
+   "agent": {
+    "mode": "orchestrator",
+    "conclusion": "need_info",
+    "engine_conclusion": "need_info",
+    "rule": {
+     "rule_id": "xmu-national-scholarship-2026",
+     "version": "2026.2",
+     "title": "2026 年下半年国家奖学金、国家励志奖学金"
+    },
+    "citations": [
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-02",
+      "article": "二、评审对象",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-03",
+      "article": "四、注意事项 2",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-05",
+      "article": "四、注意事项 2",
+      "heading": "课程合格",
+      "quote": "申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-07",
+      "article": "四、注意事项 5-6",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-08",
+      "article": "四、注意事项 1",
+      "heading": "转专业",
+      "quote": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-09",
+      "article": "三、工作进度",
+      "heading": "材料与时限",
+      "quote": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。"
+     }
+    ],
+    "missing_facts": [
+     "grade_year",
+     "failed_courses_count",
+     "other_scholarship"
+    ],
+    "exception_applied": false,
+    "checklist": [],
+    "deadline": {
+     "window": "2026-09-19 至 2026-09-22 20:00",
+     "place": "各系团总支 / 学术部",
+     "note": "转专业同学另发一份到学术部邮箱",
+     "clause_id": "C-09"
+    },
+    "deadline_status": "",
+    "ask": {
+     "subject": "college",
+     "question": "你是航空航天学院本科生吗？",
+     "options": [
+      {
+       "label": "我是航空航天学院本科生"
+      },
+      {
+       "label": "其他学院"
+      }
+     ]
+    },
+    "steps": [
+     {
+      "tool": "route_service",
+      "label": "识别事项",
+      "stage": "route",
+      "status": "ok",
+      "summary": "eligibility → national-scholarship（service_context，置信 1）",
+      "latency_ms": 3,
+      "seq": 1
+     },
+     {
+      "tool": "search_regulation",
+      "label": "检索规则",
+      "stage": "retrieve",
+      "status": "ok",
+      "summary": "命中 8 条候选条款，取前 5 条",
+      "latency_ms": 1,
+      "seq": 2
+     },
+     {
+      "tool": "load_rule_pack",
+      "label": "读取条件",
+      "stage": "load",
+      "status": "ok",
+      "summary": "xmu-national-scholarship-2026 v2026.2，8 条条款，含 Skill",
+      "latency_ms": 1,
+      "seq": 3
+     },
+     {
+      "tool": "extract_facts",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "提取 2 项事实：academic_rank_percentile、target_award",
+      "latency_ms": 0,
+      "seq": 4
+     },
+     {
+      "tool": "evaluate_conditions",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "结论 need_info，缺失 3 项",
+      "latency_ms": 0,
+      "seq": 5
+     },
+     {
+      "tool": "ask_user",
+      "label": "追问",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "追问 college",
+      "latency_ms": 0,
+      "seq": 6
+     },
+     {
+      "tool": "save_trace",
+      "label": "保存记录",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "已保存 tr_20261130_4f10399f",
+      "latency_ms": 1,
+      "seq": 7
+     }
+    ],
+    "trace_id": "tr_20261130_4f10399f",
+    "verifier": {
+     "ok": true,
+     "issues": []
+    }
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  },
+  {
+   "case_id": "ga-ns-05",
+   "service_id": "national-scholarship",
+   "question": "成绩前20%但有全国竞赛一等奖，有例外吗？",
+   "expected": "gap",
+   "pass": false,
+   "why": "该说明资料缺口却给了确定结论",
+   "route": "资格预检｜置信 0.9｜用户带着自己的排名与竞赛获奖情况询问是否符合例外，属于资格预检。",
+   "ms": 10724,
+   "reply": "国家奖学金 · 2026 年下半年（v2026.2）\n结论：待补充信息。还有关键事实未提供，暂不能下结论；请先回答追问。\n本轮已记录：专业排名=前 20%。（按刚才提问的顺序理解，说错了我改）\n还需要确认 4 项，先回答这一项：你是航空航天学院本科生吗？（可点击下方选项，或直接输入）\n\n判定依据：\n- [C-02] 评审对象 · 信息缺失（二年级及以上：待补充）\n- [C-03] 国家奖学金排名 · 信息缺失（成绩排名前 10%：成绩排名前 10%：当前值 20 %，要求小于等于 10；undefined：待补充）\n- [C-05] 课程合格 · 信息缺失（应修课程全部合格：待补充）\n- [C-07] 兼得限制 · 信息缺失（无冲突奖学金：待补充）\n\n依据原文：\n[C-02] 国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。\n[C-03] 国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。\n[C-05] 申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。\n[C-07] 国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。\n[C-08] 2026 年 7 月转专业的同学应回转专业前的所在单位参评。\n[C-09] 9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。\n本结果仅为资格预检，最终认定以学校主管部门为准。 执行记录 tr_20261130_01eefbc3",
+   "agent": {
+    "mode": "orchestrator",
+    "conclusion": "need_info",
+    "engine_conclusion": "need_info",
+    "rule": {
+     "rule_id": "xmu-national-scholarship-2026",
+     "version": "2026.2",
+     "title": "2026 年下半年国家奖学金、国家励志奖学金"
+    },
+    "citations": [
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-02",
+      "article": "二、评审对象",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-03",
+      "article": "四、注意事项 2",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-05",
+      "article": "四、注意事项 2",
+      "heading": "课程合格",
+      "quote": "申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-07",
+      "article": "四、注意事项 5-6",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-08",
+      "article": "四、注意事项 1",
+      "heading": "转专业",
+      "quote": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-09",
+      "article": "三、工作进度",
+      "heading": "材料与时限",
+      "quote": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。"
+     }
+    ],
+    "missing_facts": [
+     "grade_year",
+     "failed_courses_count",
+     "other_scholarship",
+     "has_exceptional_evidence"
+    ],
+    "exception_applied": false,
+    "checklist": [],
+    "deadline": {
+     "window": "2026-09-19 至 2026-09-22 20:00",
+     "place": "各系团总支 / 学术部",
+     "note": "转专业同学另发一份到学术部邮箱",
+     "clause_id": "C-09"
+    },
+    "deadline_status": "",
+    "ask": {
+     "subject": "college",
+     "question": "你是航空航天学院本科生吗？",
+     "options": [
+      {
+       "label": "我是航空航天学院本科生"
+      },
+      {
+       "label": "其他学院"
+      }
+     ]
+    },
+    "steps": [
+     {
+      "tool": "route_service",
+      "label": "识别事项",
+      "stage": "route",
+      "status": "ok",
+      "summary": "eligibility → national-scholarship（service_context，置信 1）",
+      "latency_ms": 3,
+      "seq": 1
+     },
+     {
+      "tool": "search_regulation",
+      "label": "检索规则",
+      "stage": "retrieve",
+      "status": "ok",
+      "summary": "命中 7 条候选条款，取前 5 条",
+      "latency_ms": 2,
+      "seq": 2
+     },
+     {
+      "tool": "load_rule_pack",
+      "label": "读取条件",
+      "stage": "load",
+      "status": "ok",
+      "summary": "xmu-national-scholarship-2026 v2026.2，8 条条款，含 Skill",
+      "latency_ms": 2,
+      "seq": 3
+     },
+     {
+      "tool": "extract_facts",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "提取 2 项事实：academic_rank_percentile、target_award",
+      "latency_ms": 1,
+      "seq": 4
+     },
+     {
+      "tool": "evaluate_conditions",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "结论 need_info，缺失 4 项",
+      "latency_ms": 1,
+      "seq": 5
+     },
+     {
+      "tool": "ask_user",
+      "label": "追问",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "追问 college",
+      "latency_ms": 0,
+      "seq": 6
+     },
+     {
+      "tool": "save_trace",
+      "label": "保存记录",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "已保存 tr_20261130_01eefbc3",
+      "latency_ms": 1,
+      "seq": 7
+     }
+    ],
+    "trace_id": "tr_20261130_01eefbc3",
+    "verifier": {
+     "ok": true,
+     "issues": []
+    }
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  },
+  {
+   "case_id": "ga-ns-06",
+   "service_id": "national-scholarship",
+   "question": "有一门必修课挂科后补考及格，还能申请吗？",
+   "expected": "gap",
+   "pass": false,
+   "why": "该说明资料缺口却给了确定结论",
+   "route": "资格预检｜置信 0.93｜用户带着自己挂科补考及格的学业情况询问是否还能申请，属于资格预检。",
+   "ms": 5421,
+   "reply": "国家奖学金 · 2026 年下半年（v2026.2）\n结论：待补充信息。还有关键事实未提供，暂不能下结论；请先回答追问。\n还需要确认 4 项，先回答这一项：你是航空航天学院本科生吗？（可点击下方选项，或直接输入）\n\n判定依据：\n- [C-02] 评审对象 · 信息缺失（二年级及以上：待补充）\n- [C-03] 国家奖学金排名 · 信息缺失（成绩排名前 10%：待补充）\n- [C-05] 课程合格 · 信息缺失（应修课程全部合格：待补充）\n- [C-07] 兼得限制 · 信息缺失（无冲突奖学金：待补充）\n\n依据原文：\n[C-02] 国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。\n[C-03] 国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。\n[C-05] 申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。\n[C-07] 国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。\n[C-08] 2026 年 7 月转专业的同学应回转专业前的所在单位参评。\n[C-09] 9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。\n本结果仅为资格预检，最终认定以学校主管部门为准。 执行记录 tr_20261130_cbc6cf77",
+   "agent": {
+    "mode": "orchestrator",
+    "conclusion": "need_info",
+    "engine_conclusion": "need_info",
+    "rule": {
+     "rule_id": "xmu-national-scholarship-2026",
+     "version": "2026.2",
+     "title": "2026 年下半年国家奖学金、国家励志奖学金"
+    },
+    "citations": [
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-02",
+      "article": "二、评审对象",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-03",
+      "article": "四、注意事项 2",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-05",
+      "article": "四、注意事项 2",
+      "heading": "课程合格",
+      "quote": "申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-07",
+      "article": "四、注意事项 5-6",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-08",
+      "article": "四、注意事项 1",
+      "heading": "转专业",
+      "quote": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。"
+     },
+     {
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2",
+      "clause_id": "C-09",
+      "article": "三、工作进度",
+      "heading": "材料与时限",
+      "quote": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。"
+     }
+    ],
+    "missing_facts": [
+     "grade_year",
+     "academic_rank_percentile",
+     "failed_courses_count",
+     "other_scholarship"
+    ],
+    "exception_applied": false,
+    "checklist": [],
+    "deadline": {
+     "window": "2026-09-19 至 2026-09-22 20:00",
+     "place": "各系团总支 / 学术部",
+     "note": "转专业同学另发一份到学术部邮箱",
+     "clause_id": "C-09"
+    },
+    "deadline_status": "",
+    "ask": {
+     "subject": "college",
+     "question": "你是航空航天学院本科生吗？",
+     "options": [
+      {
+       "label": "我是航空航天学院本科生"
+      },
+      {
+       "label": "其他学院"
+      }
+     ]
+    },
+    "steps": [
+     {
+      "tool": "route_service",
+      "label": "识别事项",
+      "stage": "route",
+      "status": "ok",
+      "summary": "eligibility → national-scholarship（service_context，置信 1）",
+      "latency_ms": 3,
+      "seq": 1
+     },
+     {
+      "tool": "search_regulation",
+      "label": "检索规则",
+      "stage": "retrieve",
+      "status": "ok",
+      "summary": "命中 8 条候选条款，取前 5 条",
+      "latency_ms": 1,
+      "seq": 2
+     },
+     {
+      "tool": "load_rule_pack",
+      "label": "读取条件",
+      "stage": "load",
+      "status": "ok",
+      "summary": "xmu-national-scholarship-2026 v2026.2，8 条条款，含 Skill",
+      "latency_ms": 2,
+      "seq": 3
+     },
+     {
+      "tool": "extract_facts",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "提取 1 项事实：target_award",
+      "latency_ms": 0,
+      "seq": 4
+     },
+     {
+      "tool": "evaluate_conditions",
+      "label": "核对事实",
+      "stage": "facts",
+      "status": "ok",
+      "summary": "结论 need_info，缺失 4 项",
+      "latency_ms": 0,
+      "seq": 5
+     },
+     {
+      "tool": "ask_user",
+      "label": "追问",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "追问 college",
+      "latency_ms": 0,
+      "seq": 6
+     },
+     {
+      "tool": "save_trace",
+      "label": "保存记录",
+      "stage": "answer",
+      "status": "ok",
+      "summary": "已保存 tr_20261130_cbc6cf77",
+      "latency_ms": 1,
+      "seq": 7
+     }
+    ],
+    "trace_id": "tr_20261130_cbc6cf77",
+    "verifier": {
+     "ok": true,
+     "issues": []
+    }
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  },
+  {
+   "case_id": "ga-ns-07",
+   "service_id": "national-scholarship",
+   "question": "选修课不及格会影响申请吗？",
+   "expected": "gap",
+   "pass": false,
+   "why": "该说明资料缺口却给了确定结论",
+   "route": "规则查询｜置信 0.5｜ROUTE_TIMEOUT",
+   "ms": 12803,
+   "reply": "选修课不及格是否影响申请，关键看它是否属于全校性校选课。依据[C-05]，申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）；因此校选课不及格属于这项要求未满足的情形。\n\n另可参考：[C-03]要求申请国家奖学金者，成绩排名位于同年级本专业前10%，有突出表现者可适当放宽至30%；[C-04]要求申请国家励志奖学金者，成绩排名位于同年级本专业前50%，且需提前通过2026—2027学年家庭经济困难认定[C-06]。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-05",
+      "heading": "课程合格",
+      "quote": "申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-09",
+      "heading": "材料与时限",
+      "quote": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "heuristic",
+     "confidence": 0.5,
+     "reason": "ROUTE_TIMEOUT"
+    },
+    "timings": {
+     "route_ms": 7003,
+     "exec_ms": 2,
+     "compose_ms": 5727
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "规则查询｜置信 0.5",
+      "latency_ms": 7003
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 2
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 5727
+     }
+    ],
+    "trace_id": "tr_20261130_0eeb23b0"
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  },
+  {
+   "case_id": "ga-ns-08",
+   "service_id": "national-scholarship",
+   "question": "志愿服务要多少小时？",
+   "expected": "explain",
+   "pass": false,
+   "why": "解释类回答没有引用条款",
+   "route": "规则查询｜置信 0.72｜用户询问制度本身的志愿服务时长标准，未涉及个人情况，属规则查询。",
+   "ms": 8785,
+   "reply": "现有依据未规定志愿服务小时数，无法给出具体时长要求。相关条款：C-02规定国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生；C-03规定国家奖学金申请者成绩排名应位于同年级本专业前10%，有突出表现者可适当放宽至30%。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-02",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-07",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.72,
+     "reason": "用户询问制度本身的志愿服务时长标准，未涉及个人情况，属规则查询。"
+    },
+    "timings": {
+     "route_ms": 1666,
+     "exec_ms": 1,
+     "compose_ms": 7035
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.72",
+      "latency_ms": 1666
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 1
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 7035
+     }
+    ],
+    "trace_id": "tr_20261130_a1eaecaa"
+   },
+   "cite_titles": [
+    "关于开展2026年国家奖学金、国家励志奖学金评选工作的通知",
+    "厦门大学航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法（2025 修订版）"
+   ]
+  },
+  {
+   "case_id": "ga-ns-09",
+   "service_id": "national-scholarship",
+   "question": "志愿时长不足能用竞赛替代吗？",
+   "expected": "explain",
+   "pass": false,
+   "why": "解释类回答没有引用条款",
+   "route": "规则查询｜置信 0.82｜用户问的是制度层面志愿时长能否用竞赛替代，属于规则查询而非个人资格判断。",
+   "ms": 3254,
+   "reply": "现有条款未涉及志愿时长能否用竞赛替代，无法据此判断。相关要求为：国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%（C-03）；国家励志奖学金申请者成绩排名应位于同年级本专业前 50%（C-04）。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-02",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-07",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.82,
+     "reason": "用户问的是制度层面志愿时长能否用竞赛替代，属于规则查询而非个人资格判断。"
+    },
+    "timings": {
+     "route_ms": 2001,
+     "exec_ms": 1,
+     "compose_ms": 1093
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.82",
+      "latency_ms": 2001
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 1
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 1093
+     }
+    ],
+    "trace_id": "tr_20261130_cd896e82"
+   },
+   "cite_titles": [
+    "关于开展2026年国家奖学金、国家励志奖学金评选工作的通知",
+    "厦门大学航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法（2025 修订版）"
+   ]
+  },
+  {
+   "case_id": "ga-ns-10",
+   "service_id": "national-scholarship",
+   "question": "国奖和国励能同时拿吗？",
+   "expected": "eligible",
+   "pass": false,
+   "why": "该判合格却给了否定结论",
+   "route": "规则查询｜置信 0.93｜用户在问两项奖学金能否兼得的制度规则，不涉及个人资格判断，走规则查询。",
+   "ms": 4745,
+   "reply": "不能。国家奖学金与国家励志奖学金在同一学年内不能同时兼得；此外，国家奖学金只能与文庆、本栋、亚南三大奖之外的校级奖学金兼得。\n\n原文依据：C-07规定“国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。”此外，C-02规定两类奖学金的奖励对象均为在校二年级以上（含二年级）的本科学生。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-07",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-02",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.93,
+     "reason": "用户在问两项奖学金能否兼得的制度规则，不涉及个人资格判断，走规则查询。"
+    },
+    "timings": {
+     "route_ms": 2856,
+     "exec_ms": 3,
+     "compose_ms": 1799
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.93",
+      "latency_ms": 2856
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 3
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 1799
+     }
+    ],
+    "trace_id": "tr_20261130_e39e17bb"
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  },
+  {
+   "case_id": "ga-ns-11",
+   "service_id": "national-scholarship",
+   "question": "国奖和校级奖学金能同时拿吗？",
+   "expected": "explain",
+   "pass": false,
+   "why": "解释类回答没有引用条款",
+   "route": "规则查询｜置信 0.93｜问两项奖学金能否同时拿，属制度兼得规则而非个人资格判断，走规则查询。",
+   "ms": 5219,
+   "reply": "国家奖学金与除文庆、本栋、亚南三大奖之外的校级奖学金，在同一学年内不能同时兼得；国家奖学金与国家励志奖学金也不能同时兼得（C-07）。此外，国家奖学金奖励对象为在校二年级以上（含二年级）本科生（C-02），申请者成绩排名应位于同年级本专业前10%，有突出表现者可适当放宽至30%（C-03）。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-07",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-02",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.93,
+     "reason": "问两项奖学金能否同时拿，属制度兼得规则而非个人资格判断，走规则查询。"
+    },
+    "timings": {
+     "route_ms": 2437,
+     "exec_ms": 2,
+     "compose_ms": 2708
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.93",
+      "latency_ms": 2437
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 2
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 2708
+     }
+    ],
+    "trace_id": "tr_20261130_a835f95f"
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  },
+  {
+   "case_id": "ga-ns-12",
+   "service_id": "national-scholarship",
+   "question": "国奖和国家助学金能同时拿吗？",
+   "expected": "explain",
+   "pass": true,
+   "why": "",
+   "route": "规则查询｜置信 0.92｜用户询问两项资助能否同时获得，属制度兼得规则而非个人资格判断。",
+   "ms": 5909,
+   "reply": "现有依据只规定了国家奖学金与国家励志奖学金的兼得限制：两者不能同时兼得；国家奖学金与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内也不能同时兼得。原文依据为[C-07]。上述依据未涉及国家助学金，因此不能据此判断国奖与国家助学金能否同时获得。另可参考[C-02]：国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "national-scholarship",
+    "conclusion": null,
+    "citations": [
+     {
+      "clause_id": "C-07",
+      "heading": "兼得限制",
+      "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-02",
+      "heading": "评审对象",
+      "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-03",
+      "heading": "国家奖学金排名",
+      "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-04",
+      "heading": "国家励志奖学金排名",
+      "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     },
+     {
+      "clause_id": "C-06",
+      "heading": "家庭经济困难认定",
+      "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "rule_id": "xmu-national-scholarship-2026",
+      "version": "2026.2"
+     }
+    ],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.92,
+     "reason": "用户询问两项资助能否同时获得，属制度兼得规则而非个人资格判断。"
+    },
+    "timings": {
+     "route_ms": 2888,
+     "exec_ms": 3,
+     "compose_ms": 2943
+    },
+    "verifier": {
+     "ok": true,
+     "repaired": false,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.92",
+      "latency_ms": 2888
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 5 条条款",
+      "latency_ms": 3
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 2943
+     }
+    ],
+    "trace_id": "tr_20261130_c769a4f4"
+   },
+   "cite_titles": [
+    "2026 年下半年国家奖学金、国家励志奖学金"
+   ]
+  }
+ ]
+}

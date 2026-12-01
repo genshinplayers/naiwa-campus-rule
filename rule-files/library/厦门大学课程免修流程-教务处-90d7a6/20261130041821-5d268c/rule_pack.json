@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "厦门大学课程免修流程-教务处-90d7a6",
+  "title": "厦门大学课程免修流程（教务处）",
+  "matter_type": "unknown",
+  "service_id": "exam-adjustment",
+  "issuer": "",
+  "version": "20261130041821-5d268c",
+  "effective_from": "2026-11-30",
+  "effective_to": null,
+  "status": "review",
+  "source": {
+    "file": "厦门大学课程免修流程（教务处）.txt",
+    "sha256": "b60fe2445a665878"
+  },
+  "clauses": [
+    {
+      "clause_id": "C-01",
+      "article": "一、",
+      "heading": "办理前提",
+      "text": "一、办理前提\n学生符合课程免修要求后，方可申请课程免修。",
+      "conditions": [
+        {
+          "cond_id": "C-01-01",
+          "subject": "student",
+          "label": "符合课程免修要求",
+          "op": "eq",
+          "value": null,
+          "unit": "",
+          "source": "system",
+          "applies_to": "both",
+          "discretion": false
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-02",
+      "article": "二、",
+      "heading": "判断课程是否属于培养方案内确定课程",
+      "text": "二、判断课程是否属于培养方案内确定课程\n学生先判断该课程是否是培养方案内确定课程。\n方案内确定课程：指通过培养方案能找到明确课程名和课程号的课程。此类课程不需要选课，可在「免听选课办理」的「方案课程」中直接选择。\n非方案内课程（选课课程）：需要先通过选课再申请免修，可在选课后通过「免听选课办理」的「选课课程」进行选择。",
+      "conditions": [
+        {
+          "cond_id": "C-02-01",
+          "subject": "course",
+          "label": "属于培养方案内确定课程",
+          "op": "eq",
+          "value": null,
+          "unit": "",
+          "source": "document",
+          "applies_to": "both",
+          "discretion": false
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-03",
+      "article": "三、",
+      "heading": "提交申请",
+      "text": "三、提交申请\n方案内课程：从「方案课程」直接选择后提交免修申请。\n方案外课程：从「选课课程」选择选课数据后提交免修申请。",
+      "conditions": [
+        {
+          "cond_id": "C-03-01",
+          "subject": "application",
+          "label": "提交免修申请",
+          "op": "eq",
+          "value": null,
+          "unit": "",
+          "source": "user",
+          "applies_to": "both",
+          "discretion": false
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-04",
+      "article": "四、",
+      "heading": "审核流程",
+      "text": "四、审核流程\n学生提交申请后，依次经学院教学秘书审核、学院副院长审核、开课单位审核。任一环节不通过即退回；全部通过后，成绩单生成免修成绩，流程结束。",
+      "conditions": [
+        {
+          "cond_id": "C-04-01",
+          "subject": "application",
+          "label": "审核通过",
+          "op": "eq",
+          "value": null,
+          "unit": "",
+          "source": "system",
+          "applies_to": "both",
+          "discretion": false
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-05",
+      "article": "五、",
+      "heading": "附件说明",
+      "text": "五、附件说明\n附件《方案内课程免修.jpg》：教务系统「申请免修课程」页面「方案课程」页签截图，含课程号、课程名检索与「免修申请」入口。\n附件《方案外课程免修.jpg》：教务系统「申请免修课程」页面「选课课程」页签截图，含课程名、课程号、课序号、开课单位、上课教师检索与「免修申请」入口。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    }
+  ],
+  "conflicts": [],
+  "alternatives": [],
+  "extracted_by": "llm",
+  "enriched_clauses": 4
+}

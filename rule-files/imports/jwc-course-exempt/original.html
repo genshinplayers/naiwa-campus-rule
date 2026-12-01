@@ -1,0 +1,379 @@
+﻿<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <title>课程免修流程-厦门大学教务处</title><meta name="pageType" content="3">
+<meta name="pageTitle" content="课程免修流程">
+
+
+<META Name="keywords" Content="厦门大学教务处,办事指南,免修,课程,流程" />
+
+    <link href="../../css/layout-v4.css?3" rel="stylesheet">
+    <link href="../../css/news-detail.css?v10" rel="stylesheet">
+    <link href="../../css/calendar-v1.css" rel="stylesheet">
+    <link href="../../css/select2.min.css" rel="stylesheet">
+    <script src="../../js/jQuery.js"></script>
+    <script src="../../js/select2.min.js"></script>
+    <script src="../../js/dateChange.js"></script>
+    <style>
+    a {
+    text-decoration: none !important;}
+    </style>
+<!--Announced by Visual SiteBuilder 9-->
+<script language="javascript" src="../../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307778465750545742000400024e5c -->
+<link rel="stylesheet" type="text/css" href="../../detail-v2.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(2161,'/detail-v2.jsp',62771,1850577293)</script>
+</head>
+
+<body>
+    <header>
+        <div class="wrapper">
+        <a href="javascript:;">
+                <img src="../../imgs/logo_562x99.png" class="logo">
+            </a>
+            <div class="search-area">
+                <!-- 3.1.3版本 -->
+
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><script language="javascript" src="/system/resource/openapp/search/js/containsHtmlTags.js"></script><script language="javascript" src="/system/resource/openapp/search/layui/layui.js"></script><style>
+#appu0 .searcher{
+ position: relative;}
+    #appu0 .qwss{
+        height: 31px;
+        font-size: 12px;
+        width: 150px;
+        margin-top: -15px;
+        outline: none;
+        padding-left: 10px;
+        padding-right: 72px;
+        border-radius: 2px;
+        border: 1px solid #e4e7ed;}
+    #appu0 .tj{
+        padding-left: 6px;
+        letter-spacing: 5px;
+        color: white;
+        min-width: 53px;
+        max-width: 150px;
+        height: 32px;
+        border: 0;
+        border-radius: 2px;
+        background-color: #1890FF;
+        position: absolute;
+        top: 12.4px;
+        right: 2px;
+        width: 69px;
+        margin-top: -15px;}
+</style>
+<div id="divu0" class="mr-16"></div>
+<script type="text/html" id="htmlu0">
+    <div id="appu0">
+        <div class="searcher" v-if="!isError">
+            <input type="text" class="qwss" placeholder="全文搜索" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+            <input class="tj" name="submit_button" type="button" value="搜索" v-on:click="onSubmit()"/>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu0").html($("#htmlu0").text());
+</script>
+<script>
+    var appOwner = "1850577293";
+    var token = 'tourist';
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu0",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/aop_views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+
+<script>
+   var appElementu0 = document.querySelector("#appu0");
+   if (appElementu0 && appElementu0.__vue__) {
+
+   } else {
+      $("#divu0").html($("#htmlu0").text());
+      var appOwner = "1850577293";   
+      var urlPrefix = "/aop_component/";
+      var ifLogin="";
+      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';
+      if (containsHtmlTags(token) || !token) { 
+         token = 'tourist';
+      }
+      jQuery.support.cors = true;
+      $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+      });
+      var queryInfou0 = {
+        query: {
+            keyWord: "",//搜索关键词
+            owner: appOwner,
+            token: token,
+            urlPrefix: urlPrefix,
+            lang:"i18n_zh_CN"
+        },
+        isError: false
+      };
+      function keyUpFunu0(e){
+        var theEvent = e || window.event;
+        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;
+        if(keyCode == 13){
+          onSubmitu0();
+        }
+      };
+
+      function onSubmitu0(e) {
+        queryInfou0.query.keyWord= $("#appu0  .qwss").val();
+        
+        var url = "/aop_views/search/modules/resultpc/soso.html";      
+        if ("10" == "1" || "10" == "2") {
+           url = "" + url;
+        }
+        var query = queryInfou0.query;
+        if (url.indexOf("?") > -1) {
+            url = url.split("?")[0];
+        }
+        if (query.keyWord) {
+            var query = new Base64().encode(JSON.stringify(query));
+            window.open(url + "?query=" + query);
+        } else {
+            alert("请填写搜索内容")
+        }
+      };
+   }
+</script>
+            </div>
+        </div>
+    </header>
+    <nav>
+        <div class="wrapper"><ul class="nav-list">      
+<li class="" tag="首页">
+    <a href="../../index.htm">首页</a>
+</li>     
+<li class="" tag="概况">
+    <a href="../../detail-v2.jsp?urltype=news.NewsContentUrl&wbtreeid=2571&wbnewsid=53881">概况</a>
+</li>     
+<li class="" tag="信息公开">
+    <a href="../../xxgk/zysz.htm">信息公开</a>
+</li>     
+<li class="cur" tag="学籍学务">
+    <a href="../../xjxw.htm">学籍学务</a>
+</li>     
+<li class="" tag="教学运行">
+    <a href="../../jxyx.htm">教学运行</a>
+</li>     
+<li class="" tag="实践教学">
+    <a href="../../sjjx.htm">实践教学</a>
+</li>     
+<li class="" tag="创新创业">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=1761">创新创业</a>
+</li>     
+<li class="" tag="质量保障">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=1971">质量保障</a>
+</li>     
+<li class="" tag="教学改革">
+    <a href="../../jxgg.htm">教学改革</a>
+</li>     
+<li class="" tag="党建家园">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=2071">党建家园</a>
+</li>     
+</ul></div>
+    </nav>
+    <div class="main-section">
+        <div class="news-detail-wrapper">
+            <div class="category">
+                <div class="menu-list"><ul>                 
+<li class="menu-title">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=2151" title="规章制度">
+        规章制度
+    </a>
+</li> 
+ <li class="menu-item sub-item">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=2211" title="上级政策">
+        上级政策
+    </a>
+</li>
+ <li class="menu-item sub-item">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=2221" title="学校文件">
+        学校文件
+    </a>
+</li>
+<li class="menu-title">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=2261" title="通知公告">
+        通知公告
+    </a>
+</li> 
+<li class="menu-title">
+    <a href="../../xjxw/bszn.htm" title="办事指南">
+        办事指南
+    </a>
+</li> 
+<li class="menu-title">
+    <a href="../../list-v2.jsp?urltype=tree.TreeTempUrl&wbtreeid=2371" title="文件下载">
+        文件下载
+    </a>
+</li> 
+</ul></div>  
+            </div>
+            <div class="details">
+                <div class="position"><div class="local-text">
+                  
+<table cellspacing="0" cellpadding="0"><tr><td nowrap>当前位置：   
+<a href="../../index.htm"><span>首页</span></a><span class="splitflagstyle1060627">>></span><a href="../../xjxw.htm"><span>学籍学务</span></a><span class="splitflagstyle1060627">>></span><a href="../../xjxw/bszn.htm"><span>办事指南</span></a></td></tr></table></div></div>
+                <div id="content">
+
+<script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="../../_dwr/interface/NewsvoteDWR.js"></script><script language="javascript" src="../../_dwr/engine.js"></script><script language="javascript" src="/system/resource/js/news/newscontent.js"></script><script language="javascript" src="/system/resource/js/news/zepto.min.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><LINK href="/system/resource/js/photoswipe/photoswipe.css" type="text/css" rel="stylesheet"><LINK href="/system/resource/js/photoswipe/default-skin.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/js/photoswipe/photoswipe.min.js"></script><script language="javascript" src="/system/resource/js/photoswipe/photoswipe-ui-default.min.js"></script><script language="javascript" src="/system/resource/contentImgPreview/js/preview.js"></script>
+<script>window.addEventListener('load', function(){getImages('#vsb_content')})</script>
+<form name="_newscontent_fromname">
+
+<div class="title">
+    课程免修流程
+</div>
+<div class="infos">
+    发布时间：2023年07月12日 09:45
+</div>
+<div class="contents">
+<div id="vsb_content"><div class="v_news_content">
+<p style="text-indent: 0"><script>var vsb_pdf_image_data = ["/virtual_attach_file.vsb?afc=MM8UosLzA2nmMVUul-DL7LsoR6fL7UU4MRvsn7V7MzTkU4N0gihFp2hmCIa0LkyioSybLYyiUN7bLN7YnNV2U4f2nRNDMNWkLzfVLRf7nRMFU4QRLzv4n7MFLl-iLRCJqjfjo4OeoDXsCYhXptQ0g4-PMm70Mm-sM47Jqdnnx&oid=1850577293&tid=2161&nid=62771&e=.jpg"];try{showVsbpdfIframe("/virtual_attach_file.vsb?afc=MnzMo2L4lYLzM7MuNCPL4Nsoz74nmUUZnz74nzlPozUPnmv0gihFp2hmCIa0L1ysMSyZn1y4UzAkUzvbLRn2LN7YMmV7Ul7bozn2oRAfLzfFM7UsM4GsMR6FMNUYMYbaQ2Ceo4Oeqj6mgDTJQty0Lm7DLSyDLmvsLSbw62n8c&oid=1850577293&tid=2161&nid=62771&e=.pdf","100%","1200","0","border:1px solid #DDDDDD",vsb_pdf_image_data);}catch(e){}</script></p><p style="text-indent: 0"><br></p>
+</div></div>
+</div>
+
+
+<p>
+    <UL style="list-style-type:none;">
+        <li>附件【<a href="/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1850577293&wbfileid=05DC212131902B61D7772AEF93DE11FC" target="_blank">方案内课程免修.jpg</a>】已下载<span id="nattach12146440"><script language="javascript">getClickTimes(12146440,1850577293,"wbnewsfile","attach")</script></span>次</li>
+        <li>附件【<a href="/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1850577293&wbfileid=8E6C24A896A72E1B94B1A7ACDE726C33" target="_blank">方案外课程免修.jpg</a>】已下载<span id="nattach12146441"><script language="javascript">getClickTimes(12146441,1850577293,"wbnewsfile","attach")</script></span>次</li>
+    </UL>
+</p>
+
+
+</form>
+
+</div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <div class="row">
+            <img class="icon" src="../../imgs/logo_562x99.png">
+            <div class="contact">
+                电话：0592-2186251
+                <br />
+                邮箱：jwc@xmu.edu.cn
+                <br />
+                邮编：361005
+                <br />
+                福建省厦门市思明区思明南路422号
+            </div>
+            <div class="qr">
+                <div class="mr10">
+                    <img src="../../imgs/qr1.jpg" class="mr10">
+                    <span>厦门大学本科生教育</span>
+                </div>
+                <div class="">
+                    <img src="../../imgs/qr2.jpg">
+                    <span>厦门大学本科生科创竞赛</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyrightText">
+            &copy; 2021 厦门大学教务处
+        </div>
+    </div>
+    <script src="../../js/menu-ani.js"></script>
+    <script src="../../js/svg-loader.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,369 @@
+/* 奶蛙桌面宠物：透明背景，只保留角色与互动面板 */
+#petLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+#petLayer[hidden] { display: none !important; }
+
+#petCharacter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: var(--pet-h, clamp(90px, 13vh, 138px));
+  width: 0;
+  pointer-events: none;
+  transform: translate3d(var(--pet-x, 80vw), var(--pet-y, 60vh), 0);
+  will-change: transform;
+}
+#petCharacter.walking { transition: none; }
+#petCharacter.dragging #petImg { cursor: grabbing; }
+#petCharacter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: calc(var(--pet-h, 120px) * .58);
+  height: calc(var(--pet-h, 120px) * .12);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(40, 65, 100, .24), rgba(40, 65, 100, 0) 72%);
+  pointer-events: none;
+}
+
+#petImg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+  transform: translateX(-50%) scaleX(var(--pet-face, 1));
+  transform-origin: 50% 100%;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 7px 9px rgba(30, 58, 95, .20));
+}
+
+#petBubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: min(72vw, 260px);
+  padding: 8px 12px;
+  transform: translateX(-50%) translateY(5px) scale(.92);
+  border: 1px solid rgba(0, 63, 136, .14);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--ink, #1b2b46);
+  box-shadow: 0 8px 22px rgba(0, 43, 92, .13);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+#petBubble[hidden] { display: none !important; }
+#petBubble.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+#petMenu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 5px;
+  border: 1px solid rgba(0, 63, 136, .13);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 14px 34px rgba(0, 43, 92, .18), 0 2px 8px rgba(0, 43, 92, .08);
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity .16s ease, transform .16s ease;
+}
+#petMenu[hidden] { display: none !important; }
+#petMenu.show { opacity: 1; transform: translateX(-50%); }
+.pet-menu-title {
+  grid-column: 1 / -1;
+  padding: 1px 4px 3px;
+  color: var(--muted, #60708c);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.pet-menu-hint {
+  grid-column: 1 / -1;
+  padding: 4px 4px 0;
+  color: var(--muted-2, #8b98ad);
+  font-size: 10px;
+  line-height: 1.4;
+}
+#petMenu button {
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid rgba(0, 63, 136, .10);
+  border-radius: 9px;
+  background: #f5f9ff;
+  color: var(--brand, #003f88);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+#petMenu button:hover {
+  background: #e8f3ff;
+  border-color: rgba(0, 120, 212, .34);
+}
+#petMenu button:active { transform: scale(.96); }
+
+#petCharacter.pet-shake #petImg { animation: petShake .5s ease-in-out 2; }
+#petCharacter.pet-nod #petImg { animation: petNod .5s ease-in-out 3; }
+#petCharacter.pet-squat #petImg { animation: petSquat .9s ease-in-out; }
+#petCharacter.pet-jump #petImg { animation: petJump .55s ease-out; }
+@keyframes petShake {
+  0%, 100% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) rotate(0); }
+  25% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) rotate(-5deg); }
+  75% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) rotate(5deg); }
+}
+@keyframes petSquat {
+  0%, 100% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) scaleY(1); }
+  35% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) scaleY(.88); }
+  65% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) scaleY(1.03); }
+}
+@keyframes petNod {
+  0%, 100% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) translateY(0) rotate(0); }
+  50% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) translateY(2%) rotate(2deg); }
+}
+@keyframes petJump {
+  0%, 100% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) translateY(0); }
+  45% { transform: translateX(-50%) scaleX(var(--pet-face, 1)) translateY(-18%); }
+}
+
+/* 左侧栏底部开关：与五个工具入口同排同样式 */
+.side-tools .pet-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2, #3f506b);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.side-tools .pet-toggle:hover { background: rgba(255, 255, 255, .66); color: var(--brand, #003f88); }
+.side-tools .pet-toggle .tool-ico { flex: none; }
+.pet-toggle .pet-toggle-label { flex: 1; }
+.pet-toggle .switch {
+  width: 32px;
+  height: 18px;
+  flex: none;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 999px;
+  background: #c9d5e6;
+  transition: background .18s ease;
+}
+.pet-toggle .switch i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 30, 70, .22);
+  transition: transform .18s ease;
+}
+.side-tools .pet-toggle.on { background: rgba(232, 244, 255, .62); color: var(--brand, #003f88); }
+.pet-toggle.on .switch { background: #0078d4; }
+.pet-toggle.on .switch i { transform: translateX(14px); }
+
+/* 智能体头像切换菜单 */
+.agent-avatar { position: relative; cursor: pointer; }
+.agent-avatar:focus-visible { outline: 2px solid #8fd8ff; outline-offset: 2px; }
+.agent-avatar.nw-avatar-active > svg { display: none; }
+.agent-avatar img.nw-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+}
+#nwAvatarMenu {
+  position: fixed;
+  z-index: 130;
+  min-width: 168px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid rgba(0, 63, 136, .14);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(0, 43, 92, .18);
+}
+#nwAvatarMenu[hidden] { display: none !important; }
+#nwAvatarMenu .nw-avatar-title {
+  padding: 4px 8px 5px;
+  color: var(--muted-2, #8b98ad);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#nwAvatarMenu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2, #3f506b);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+}
+#nwAvatarMenu button:hover { background: #f2f8ff; color: var(--brand, #003f88); }
+#nwAvatarMenu button.is-current { background: #e8f3ff; color: var(--brand, #003f88); font-weight: 700; }
+#nwAvatarMenu button small { color: var(--muted-2, #8b98ad); font-size: 10px; font-weight: 500; }
+
+@media (max-width: 680px) {
+  #petMenu { grid-template-columns: repeat(2, minmax(64px, 1fr)); }
+  #petBubble { max-width: min(72vw, 220px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #petCharacter, #petMenu, #petBubble, #petImg { transition: none !important; animation: none !important; }
+}
+/* 聊天气泡中的智能体头像（“奶”）也可切换为奶蛙 / 奶蛋 */
+.msg-avatar.nw-avatar-active {
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+}
+.msg-avatar.nw-avatar-active img.nw-avatar-img,
+.agent-avatar img.nw-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+}
+.msg-avatar.nw-avatar-active img.nw-avatar-img { object-fit: contain; }
+.msg-avatar-agent { cursor: pointer; }
+#petSourceHost {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+#petSourceHost[hidden] { display: none !important; }
+
+/* 主站智能体头像：切换入口与原包式点击互动 */
+.agent-avatar, .msg-avatar { position: relative; }
+.msg-avatar { overflow: visible !important; }
+.msg-avatar.nw-avatar-active img.nw-avatar-img { border-radius: inherit; }
+.nw-avatar-more {
+  position: absolute; right: -4px; bottom: -4px; z-index: 2;
+  width: 16px; height: 16px; padding: 0;
+  border: 1px solid rgba(0, 63, 136, .18); border-radius: 50%;
+  background: #fff; color: #5a6b85; font: 11px/1 system-ui, sans-serif;
+  cursor: pointer; box-shadow: 0 2px 5px rgba(0, 30, 70, .18);
+}
+.msg-avatar .nw-avatar-more { width: 13px; height: 13px; font-size: 9px; right: -3px; bottom: -3px; }
+.nw-avatar-more:hover { color: var(--brand, #003f88); background: #eef7ff; }
+.agent-avatar.nw-ava-hop, .msg-avatar.nw-ava-hop { animation: nwAvaHop .52s cubic-bezier(.3,1.4,.5,1); }
+.agent-avatar.nw-ava-nod, .msg-avatar.nw-ava-nod { animation: nwAvaNod .8s cubic-bezier(.4,0,.5,1); }
+.agent-avatar.nw-ava-shake, .msg-avatar.nw-ava-shake { animation: nwAvaShake .6s ease-in-out; }
+.agent-avatar.nw-ava-hot, .msg-avatar.nw-ava-hot { box-shadow: 0 0 0 4px rgba(255, 112, 128, .28); }
+@keyframes nwAvaHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  26% { transform: translateY(-8px) scale(1.06, .94); }
+  52% { transform: translateY(0) scale(.95, 1.06); }
+  74% { transform: translateY(-3px) scale(1.02, .98); }
+}
+@keyframes nwAvaNod {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  34% { transform: translateY(4px) rotate(2deg) scaleY(.94); }
+  62% { transform: translateY(-1px) rotate(-.6deg) scaleY(1.015); }
+}
+@keyframes nwAvaShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-4px) rotate(-5deg); }
+  45% { transform: translateX(4px) rotate(5deg); }
+  70% { transform: translateX(-2.5px) rotate(-3deg); }
+  88% { transform: translateX(1.5px) rotate(1.5deg); }
+}
+#nwAvaBubble {
+  position: fixed; z-index: 140; max-width: 210px; padding: 7px 11px;
+  border: 1px solid rgba(0, 63, 136, .14); border-radius: 12px;
+  background: #fffdf6; color: #5b4a35; font-size: 12px; line-height: 1.4;
+  box-shadow: 0 8px 22px rgba(0, 43, 92, .16);
+  opacity: 0; transform: translateY(5px) scale(.94); pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease;
+}
+#nwAvaBubble.show { opacity: 1; transform: translateY(0) scale(1); }
+.agent-avatar .nw-avatar-more { color: #fff; background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.4); }
+.agent-avatar .nw-avatar-more:hover { background: rgba(255,255,255,.9); color: var(--brand, #003f88); }
+
+#nwAvaActions {
+  position: fixed; z-index: 145; min-width: 150px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  border: 1px solid rgba(0, 63, 136, .14); border-radius: 13px;
+  background: #fff; box-shadow: 0 14px 32px rgba(0, 43, 92, .18);
+}
+#nwAvaActions[hidden] { display: none !important; }
+#nwAvaActions .nw-avatar-title {
+  padding: 4px 8px 5px; color: var(--muted-2, #8b98ad);
+  font-size: 10px; font-weight: 700; letter-spacing: .08em;
+}
+#nwAvaActions button {
+  padding: 8px 9px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--ink-2, #3f506b); font: inherit; font-size: 12.5px;
+  cursor: pointer; text-align: left;
+}
+#nwAvaActions button:hover { background: #f2f8ff; color: var(--brand, #003f88); }
+.agent-avatar.nw-ava-sleep, .msg-avatar.nw-ava-sleep { filter: grayscale(.35) brightness(.92); }
+
+/* 奶蛋头像睡觉：使用原包 egg_sleep.png + 呼吸动画 */
+.agent-avatar.nw-avatar-asleep, .msg-avatar.nw-avatar-asleep {
+  animation: nwAvaEggBreath 3.8s ease-in-out infinite alternate;
+}
+.nw-ava-zzz {
+  position: absolute; right: -12px; top: -9px; z-index: 4;
+  color: #6c9fc9; font: 700 10px/1 Georgia, serif; pointer-events: none;
+  text-shadow: 0 0 4px #fff, 0 1px 0 #fff;
+  animation: nwAvaZzz 2.6s ease-in-out infinite;
+}
+@keyframes nwAvaZzz {
+  0%, 100% { opacity: .45; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes nwAvaEggBreath {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}

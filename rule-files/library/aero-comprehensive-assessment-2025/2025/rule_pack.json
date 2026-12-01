@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "status": "active",
+  "conflicts": [],
+  "alternatives": [],
+  "rule_id": "aero-comprehensive-assessment-2025",
+  "title": "厦门大学航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法（2025 版）",
+  "matter_type": "assessment",
+  "issuer": "厦门大学航空航天学院",
+  "version": "2025",
+  "effective_from": "2025-10-09",
+  "effective_to": "",
+  "scope": {
+    "college": "航空航天学院",
+    "batch_year": null,
+    "batch": "2025—2026 学年起评优"
+  },
+  "source": {
+    "file": "",
+    "url": "https://aerospace.xmu.edu.cn/info/2763/64594.htm",
+    "note": "2026 年评优工作通知附件 4《…（2025 版）》，官网 PDF 文本"
+  },
+  "extraction_notes": "由 AI 从官网附件文本抽取并结构化；条款序号与原文一致。第四条（五）政治思想分与各加分细则为评审裁量项，不作自动判定。",
+  "clauses": [
+    {
+      "clause_id": "A-01",
+      "article": "第四条",
+      "heading": "不得参评当年度奖学金或荣誉称号的情形",
+      "text": "第四条 参评年度内有下列情况之一者，不得参评当年度奖学金或荣誉称号：（一）违反学院或学校纪律规定，或触犯《厦门大学学生违纪处分规定（2024 年修订）》相关规定；（二）必修课或专业选修课有挂科者（未重修通过）；（三）在校园网等网络媒体发布或转发不当言论，引发负面影响者；（四）受学校或学院通报批评 1 次以上（含 1 次）者；（五）政治思想素质与纪律意识总分未达到 2 分以上者。",
+      "conditions": [
+        {
+          "cond_id": "A-01-a",
+          "subject": "discipline_violation",
+          "label": "参评年度无违纪、无网络不当言论、未被通报批评",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "cond_id": "A-01-b",
+          "subject": "failed_required_courses",
+          "label": "必修课或专业选修课无挂科（未重修通过）",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "A-02",
+      "article": "第五条",
+      "heading": "通报批评三次以上取消在学期间资格",
+      "text": "第五条 受学院通报批评 3 次以上（含 3 次）者，取消在学期间评奖评优资格。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "A-03",
+      "article": "第十九条",
+      "heading": "荣誉称号参评前置条件：应修课程全部合格",
+      "text": "第十九条 凡参评“优秀毕业生”、“优秀三好学生”、“三好学生”、“优秀学生干部”的本科生除了应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下评选条件：",
+      "conditions": [
+        {
+          "cond_id": "A-03-a",
+          "subject": "required_courses_passed",
+          "label": "应修课程（含往年应重修课程，全校性选修课不计）全部合格",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "A-04",
+      "article": "第十九条（一）",
+      "heading": "优秀毕业生",
+      "text": "（一）优秀毕业生 1.学习成绩优良，推免年级排名（以教学秘书提供的排名为依据）应居于同年级本专业前 30%；2.在校期间获得“优秀共产党员”、“优秀三好学生”、“三好学生”、“优秀学生干部”、“优秀共青团员”、“优秀团总支书记”或“优秀团支部书记”等校级以上荣誉称号两次及以上。或者获得上述校级以上荣誉称号一次，且获得国家奖学金或校级奖学金一次及以上；",
+      "conditions": [
+        {
+          "cond_id": "A-04-a",
+          "subject": "academic_rank_percentile",
+          "label": "推免年级排名前 30%",
+          "op": "lte",
+          "value": 30,
+          "unit": "%",
+          "applies_to": "excellent_graduate"
+        },
+        {
+          "cond_id": "A-04-b",
+          "subject": "honor_award_count",
+          "label": "校级以上荣誉称号两次及以上（或一次 + 国家/校级奖学金一次）",
+          "op": "gte",
+          "value": 2,
+          "applies_to": "excellent_graduate"
+        }
+      ],
+      "exceptions": [
+        {
+          "exception_id": "A-04-ex1",
+          "when": [
+            {
+              "subject": "honor_award_count",
+              "op": "gte",
+              "value": 1,
+              "applies_to": "excellent_graduate"
+            },
+            {
+              "subject": "national_or_school_scholarship",
+              "op": "eq",
+              "value": true,
+              "applies_to": "excellent_graduate"
+            }
+          ],
+          "then": "校级以上荣誉称号一次，且获得国家奖学金或校级奖学金一次及以上，同样满足条件"
+        }
+      ],
+      "checklist": [],
+      "deadline": null,
+      "applies_to": "excellent_graduate"
+    },
+    {
+      "clause_id": "A-05",
+      "article": "第十九条（二）",
+      "heading": "优秀三好学生",
+      "text": "（二）优秀三好学生 1.学习成绩优秀，课程成绩排名应居于同年级本专业前 10%；2.在学习、生活和各项活动中起表率作用，表现突出，有健康的身体、良好的卫生习惯及较强的心理素质。3.体质健康测试成绩达到良好及以上，方有资格申请综合性奖项，体质健康测试评审成绩以上一学年的测试成绩为准。",
+      "conditions": [
+        {
+          "cond_id": "A-05-a",
+          "subject": "academic_rank_percentile",
+          "label": "课程成绩排名前 10%",
+          "op": "lte",
+          "value": 10,
+          "unit": "%",
+          "applies_to": "excellent_triple"
+        },
+        {
+          "cond_id": "A-05-b",
+          "subject": "pe_test_good",
+          "label": "上一学年体质健康测试良好及以上",
+          "op": "eq",
+          "value": true,
+          "applies_to": "excellent_triple"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null,
+      "applies_to": "excellent_triple"
+    },
+    {
+      "clause_id": "A-06",
+      "article": "第十九条（三）",
+      "heading": "三好学生",
+      "text": "（三）三好学生 1.学习成绩优良，课程成绩排名应居于同年级本专业前 30%；2.在学习、生活和各项活动中表现优秀，有健康的身体、良好的卫生习惯及较强的心理素质。3.体质健康测试成绩达到良好及以上，方有资格申请综合性奖项，体质健康测试评审成绩以上一学年的测试成绩为准。",
+      "conditions": [
+        {
+          "cond_id": "A-06-a",
+          "subject": "academic_rank_percentile",
+          "label": "课程成绩排名前 30%",
+          "op": "lte",
+          "value": 30,
+          "unit": "%",
+          "applies_to": "triple"
+        },
+        {
+          "cond_id": "A-06-b",
+          "subject": "pe_test_good",
+          "label": "上一学年体质健康测试良好及以上",
+          "op": "eq",
+          "value": true,
+          "applies_to": "triple"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null,
+      "applies_to": "triple"
+    },
+    {
+      "clause_id": "A-07",
+      "article": "第十九条（四）",
+      "heading": "优秀学生干部",
+      "text": "（四）优秀学生干部 1.学习成绩良好，课程成绩排名应居于同年级本专业前 50%；2.担任学生干部一年以上，工作积极主动，认真负责，有较强的责任心和奉献精神，在同学中有较高威信，工作取得一定成绩。",
+      "conditions": [
+        {
+          "cond_id": "A-07-a",
+          "subject": "academic_rank_percentile",
+          "label": "课程成绩排名前 50%",
+          "op": "lte",
+          "value": 50,
+          "unit": "%",
+          "applies_to": "cadre"
+        },
+        {
+          "cond_id": "A-07-b",
+          "subject": "cadre_tenure_years",
+          "label": "担任学生干部一年以上",
+          "op": "gte",
+          "value": 1,
+          "applies_to": "cadre",
+          "unit": "年"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null,
+      "applies_to": "cadre"
+    },
+    {
+      "clause_id": "A-08",
+      "article": "第十八条",
+      "heading": "荣誉称号不得兼得",
+      "text": "第十八条 “优秀三好学生”、“三好学生”、“优秀学生干部”在同一学年度评优工作中不能同时兼得，校级“优秀三好学生”、“三好学生”、“优秀学生干部”在同一学年度评优工作中与院级荣誉称号不能同时兼得。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "A-09",
+      "article": "第二十条",
+      "heading": "评选依据",
+      "text": "第二十条 “优秀三好学生”、“三好学生”根据前三个学期的综测排名作为评选依据；“优秀毕业生”为在学期间综测成绩的累加。“优秀学生干部”由符合条件的学生干部提交申请，以综测中社会工作单项得分排名作为评选依据。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "A-10",
+      "article": "第二十一条",
+      "heading": "评选比例",
+      "text": "第二十一条 各项荣誉称号的评选比例为：（一）优秀毕业生：可参评学生数的 10%；（二）优秀三好学生：可参评学生数的 2%；（三）三好学生：可参评学生数的 8%；（四）优秀学生干部：可参评学生数的 2%。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "A-11",
+      "article": "第六条、第七条",
+      "heading": "综测计分构成",
+      "text": "第六条 ……本办法从学业成绩和综合表现两部分对学生进行评定，按百分制计分。……第七条 学业成绩（总 70 分）学业成绩=过去一学年平均绩点成绩/4.0×70（绩点满分为 4.0）。注：平均绩点=∑[各科绩点×各科学分]/∑各科学分。……第八条 综合表现（加分上限为 30 分）",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "A-12",
+      "article": "第二十六条",
+      "heading": "弄虚作假",
+      "text": "第二十六条 对参评学生要严格要求，宁缺毋滥：（一）在评奖评优过程中，凡发现弄虚作假者，取消评奖评优资格，视情节给予纪律处分，并不得参加下一学年度的评奖评优。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    }
+  ]
+}

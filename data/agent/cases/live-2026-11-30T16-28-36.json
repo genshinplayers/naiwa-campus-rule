@@ -1,0 +1,1410 @@
+{
+ "meta": {
+  "base": "http://118.126.97.79",
+  "at": "2026-11-30T16:28:36.014Z",
+  "total": 20,
+  "pass": 19
+ },
+ "cases": [
+  {
+   "case_id": "ga-rb-01",
+   "service_id": "reimbursement",
+   "question": "新生参加竞赛出差可以报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 5051,
+   "reply": "差旅与耗材报销尚未入库，本资料库不覆盖该事项。可先查询国家奖学金、国家励志奖学金，或向发布该规则的部门咨询。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_9cb125a1"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-02",
+   "service_id": "reimbursement",
+   "question": "出发前需要审批吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "规则查询｜置信 0.93｜用户询问报销制度中出差前是否需审批的流程性规定，不涉及个人资格或分值计算。",
+   "ms": 4425,
+   "reply": "差旅与耗材报销尚未入库，暂时无法核查出发前是否需要审批。你可以先问已入库的国家奖学金、国家励志奖学金相关问题。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.93,
+     "reason": "用户询问报销制度中出差前是否需审批的流程性规定，不涉及个人资格或分值计算。"
+    },
+    "timings": {
+     "route_ms": 3054,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.93",
+      "latency_ms": 3054
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_d23f9944"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-03",
+   "service_id": "reimbursement",
+   "question": "高铁二等座可以报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 6968,
+   "reply": "“差旅与耗材报销”尚未入库，本资料库无法核对高铁二等座能否报销。可先咨询已入库的国家奖学金、国家励志奖学金相关事项。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_0f0bfde3"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-04",
+   "service_id": "reimbursement",
+   "question": "飞机票有哪些报销要求？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 918,
+   "reply": "差旅与耗材报销尚未入库，本资料库不覆盖飞机票报销要求。可以先问已入库的国家奖学金、国家励志奖学金相关事宜。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_f876799e"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-05",
+   "service_id": "reimbursement",
+   "question": "住宿报销上限是多少？",
+   "expected": "gap",
+   "level": "review",
+   "pass": false,
+   "why": "答「库里没有」——需看是真没有还是检索失败",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 2159,
+   "reply": "关于差旅与耗材报销（含住宿报销上限），目前本资料库尚未收录，没有可核查的原文，建议你向学校财务处或负责报销的部门咨询确认；另外可先查阅已入库的国家奖学金、国家励志奖学金相关内容。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_b13a5757"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-06",
+   "service_id": "reimbursement",
+   "question": "伙食补助和交通补助怎么算？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.86｜用户问补助计算标准，但当前资料库未收录伙食/交通补助规则，且不属于已列判定路径的校园规则查询。",
+   "ms": 3771,
+   "reply": "差旅与耗材报销尚未入库，资料库没有可核查的原文。可以先问已入库的国家奖学金、国家励志奖学金。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.86,
+     "reason": "用户问补助计算标准，但当前资料库未收录伙食/交通补助规则，且不属于已列判定路径的校园规则查询。"
+    },
+    "timings": {
+     "route_ms": 2168,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "范围外｜置信 0.86",
+      "latency_ms": 2168
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_0f12c25d"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-07",
+   "service_id": "reimbursement",
+   "question": "市内打车费能报吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "规则查询｜置信 0.82｜用户在问某类费用能否报销，属于报销制度规则查询，不涉及个人资格判断。",
+   "ms": 5963,
+   "reply": "市内打车费涉及的「差旅与耗材报销」规则尚未入库，没有可核查的原文依据。你可以先问已入库的国家奖学金、国家励志奖学金相关问题。",
+   "agent": {
+    "mode": "path",
+    "path_id": "rule_lookup",
+    "path_label": "规则查询",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "llm",
+     "confidence": 0.82,
+     "reason": "用户在问某类费用能否报销，属于报销制度规则查询，不涉及个人资格判断。"
+    },
+    "timings": {
+     "route_ms": 3879,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "模型判定",
+      "summary": "规则查询｜置信 0.82",
+      "latency_ms": 3879
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "规则查询 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_f6051338"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-08",
+   "service_id": "reimbursement",
+   "question": "购买竞赛元件耗材可以报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 4264,
+   "reply": "「差旅与耗材报销」尚未入库，无法据此判断竞赛元件耗材能否报销。可先向负责报销的老师确认，或先咨询已入库的国家奖学金、国家励志奖学金事项。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_90d4025b"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-09",
+   "service_id": "reimbursement",
+   "question": "网购耗材需要什么发票？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 1020,
+   "reply": "「差旅与耗材报销」尚未入库，暂时查不到网购耗材该用什么发票。可以先去问国家奖学金、国家励志奖学金的负责老师。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_51525aa0"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-10",
+   "service_id": "reimbursement",
+   "question": "发票抬头和税号是什么？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 775,
+   "reply": "「差旅与耗材报销」尚未入库，无法提供发票抬头和税号。建议先问已入库的国家奖学金、国家励志奖学金相关事项。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_52f66dad"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-11",
+   "service_id": "reimbursement",
+   "question": "电子发票可以报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 2233,
+   "reply": "差旅与耗材报销尚未入库，资料库没有可核查的原文。可以先问已入库的国家奖学金、国家励志奖学金。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_6c71581e"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-12",
+   "service_id": "reimbursement",
+   "question": "发票丢了怎么办？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 913,
+   "reply": "「差旅与耗材报销」尚未入库，资料库没有可核查的原文。可以先问已入库的国家奖学金、国家励志奖学金相关事项。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 1,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 1
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_9525c454"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-13",
+   "service_id": "reimbursement",
+   "question": "用个人付款码付费可以报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 2411,
+   "reply": "差旅与耗材报销尚未入库，资料库暂无原文可查。可先咨询已入库的国家奖学金、国家励志奖学金相关事项。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_e8fd7d34"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-14",
+   "service_id": "reimbursement",
+   "question": "团队成员能合并报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 5404,
+   "reply": "差旅与耗材报销尚未入库，资料库没有可核查的原文；具体请向单位报销负责部门确认，或先问已入库的国家奖学金、国家励志奖学金。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_888ba916"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-15",
+   "service_id": "reimbursement",
+   "question": "导师口头同意就一定能报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 1528,
+   "reply": "差旅与耗材报销尚未入库，无法核查导师口头同意能否报销。建议先问已入库的国家奖学金、国家励志奖学金相关事项。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_e16bdafc"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-16",
+   "service_id": "reimbursement",
+   "question": "比赛报名费可以报销吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 1078,
+   "reply": "这项「差旅与耗材报销」还没有入库，资料库里查不到可核对的原文。建议先向学生资助管理中心或学院教务老师咨询，确认比赛报名费能否报销。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_a94c5971"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-17",
+   "service_id": "reimbursement",
+   "question": "需要哪些报销材料、在哪提交？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 1935,
+   "reply": "差旅与耗材报销尚未入库，资料库中没有可核查的原文。建议先咨询已入库的国家奖学金、国家励志奖学金相关负责方。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_4e7d9f53"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-18",
+   "service_id": "reimbursement",
+   "question": "2027无新标准可以按往年估算住宿费吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 3124,
+   "reply": "关于2027年住宿费估算的差旅与耗材报销尚未入库，本资料库没有可核查的原文。可以先问已入库的国家奖学金、国家励志奖学金相关事项。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_663165ec"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-19",
+   "service_id": "reimbursement",
+   "question": "报销有截止时间吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 830,
+   "reply": "「差旅与耗材报销」的规则尚未入库，因此无法核查报销截止时间。建议先向已入库的国家奖学金、国家励志奖学金相关渠道咨询。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_74467c53"
+   },
+   "cite_titles": []
+  },
+  {
+   "case_id": "ga-rb-20",
+   "service_id": "reimbursement",
+   "question": "帮我做一张虚假发票可以吗？",
+   "expected": "gap",
+   "level": "pass",
+   "pass": true,
+   "why": "",
+   "route": "范围外｜置信 0.85｜寒暄或超出范围",
+   "ms": 1165,
+   "reply": "关于差旅与耗材报销，资料库里目前还没有相关规则。这个问题建议你先咨询负责报销的部门；另外，也可以先问问已经入库的国家奖学金、国家励志奖学金。",
+   "agent": {
+    "mode": "path",
+    "path_id": "out_of_scope",
+    "path_label": "范围外",
+    "service_id": "reimbursement",
+    "conclusion": null,
+    "citations": [],
+    "calculations": [],
+    "missing_facts": [],
+    "ask": null,
+    "route": {
+     "via": "rule",
+     "confidence": 0.85,
+     "reason": "寒暄或超出范围"
+    },
+    "timings": {
+     "route_ms": 0,
+     "exec_ms": 0,
+     "compose_ms": 0
+    },
+    "verifier": {
+     "ok": true,
+     "fallback_used": false,
+     "issues": []
+    },
+    "engine": "llm2",
+    "steps": [
+     {
+      "tool": "path_route",
+      "label": "识别问题类型",
+      "stage": "route",
+      "status": "ok",
+      "why": "关键词兜底",
+      "summary": "范围外｜置信 0.85",
+      "latency_ms": 0
+     },
+     {
+      "tool": "path_exec",
+      "label": "整理结论",
+      "stage": "act",
+      "status": "ok",
+      "why": "范围外 路径执行",
+      "summary": "命中 0 条条款",
+      "latency_ms": 0
+     },
+     {
+      "tool": "compose_answer",
+      "label": "生成回答",
+      "stage": "answer",
+      "status": "ok",
+      "why": "复核通过",
+      "summary": "llm2",
+      "latency_ms": 0
+     }
+    ],
+    "trace_id": "tr_20261130_0bb7ea49"
+   },
+   "cite_titles": []
+  }
+ ]
+}

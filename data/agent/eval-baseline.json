@@ -1,0 +1,1689 @@
+{
+ "at": "2026-12-01T13:13:34.805Z",
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "n": 66,
+ "scored": 52,
+ "overall": {
+  "hit": {
+   "1": 0.7692307692307693,
+   "3": 0.9230769230769231,
+   "5": 1
+  },
+  "recall": {
+   "1": 0.6602564102564104,
+   "3": 0.8301282051282052,
+   "5": 0.9294871794871794
+  },
+  "mrr": 0.8612179487179488
+ },
+ "gap": {
+  "total": 14,
+  "correct": 2
+ },
+ "by_service": {
+  "national-scholarship": {
+   "n": 16,
+   "hit": 1,
+   "mrr": 0.8958333333333334
+  },
+  "graduate-recommendation": {
+   "n": 15,
+   "hit": 1,
+   "mrr": 0.7666666666666667
+  },
+  "comprehensive-assessment": {
+   "n": 21,
+   "hit": 1,
+   "mrr": 0.9023809523809524
+  }
+ },
+ "rows": [
+  {
+   "case_id": "ga-ns-01",
+   "service_id": "national-scholarship",
+   "question": "我是大一新生，今年能申请国家奖学金吗？",
+   "gold": [
+    "C-02"
+   ],
+   "got": [
+    "C-02",
+    "C-06"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-02",
+   "service_id": "national-scholarship",
+   "question": "国家奖学金一年多少钱？",
+   "gold": [
+    "C-10"
+   ],
+   "got": [
+    "C-10"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-03",
+   "service_id": "national-scholarship",
+   "question": "成绩排名和综测排名分别要前多少？",
+   "gold": [
+    "C-03"
+   ],
+   "got": [
+    "C-03",
+    "C-04",
+    "C-05"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-04",
+   "service_id": "national-scholarship",
+   "question": "成绩前8%、综测前15%，可以申请吗？",
+   "gold": [
+    "C-03"
+   ],
+   "got": [
+    "C-03"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-05",
+   "service_id": "national-scholarship",
+   "question": "成绩前20%但有全国竞赛一等奖，有例外吗？",
+   "gold": [
+    "C-03"
+   ],
+   "got": [
+    "C-04",
+    "C-03",
+    "C-09"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 0.5
+  },
+  {
+   "case_id": "ga-ns-06",
+   "service_id": "national-scholarship",
+   "question": "有一门必修课挂科后补考及格，还能申请吗？",
+   "gold": [
+    "C-05"
+   ],
+   "got": [
+    "C-05"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-07",
+   "service_id": "national-scholarship",
+   "question": "选修课不及格会影响申请吗？",
+   "gold": [
+    "C-05"
+   ],
+   "got": [
+    "C-05"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-08",
+   "service_id": "national-scholarship",
+   "question": "志愿服务要多少小时？",
+   "gold": [],
+   "got": [],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-ns-09",
+   "service_id": "national-scholarship",
+   "question": "志愿时长不足能用竞赛替代吗？",
+   "gold": [],
+   "got": [],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-ns-10",
+   "service_id": "national-scholarship",
+   "question": "国奖和国励能同时拿吗？",
+   "gold": [
+    "C-07"
+   ],
+   "got": [
+    "C-07",
+    "C-03",
+    "C-04"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-11",
+   "service_id": "national-scholarship",
+   "question": "国奖和校级奖学金能同时拿吗？",
+   "gold": [
+    "C-07"
+   ],
+   "got": [
+    "C-07",
+    "C-03"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-12",
+   "service_id": "national-scholarship",
+   "question": "国奖和国家助学金能同时拿吗？",
+   "gold": [
+    "C-07"
+   ],
+   "got": [
+    "C-07",
+    "C-03"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-13",
+   "service_id": "national-scholarship",
+   "question": "转专业后在哪个学院申请？",
+   "gold": [
+    "C-08"
+   ],
+   "got": [
+    "C-08",
+    "C-04",
+    "C-03"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-14",
+   "service_id": "national-scholarship",
+   "question": "申请需要什么材料？",
+   "gold": [
+    "C-09"
+   ],
+   "got": [
+    "C-09",
+    "C-06",
+    "C-04"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-15",
+   "service_id": "national-scholarship",
+   "question": "2026年现在还能申请吗？",
+   "gold": [
+    "C-09"
+   ],
+   "got": [
+    "C-09",
+    "C-06",
+    "C-04"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ns-16",
+   "service_id": "national-scholarship",
+   "question": "2027年截止日期是什么？",
+   "gold": [],
+   "got": [
+    "C-09"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-ns-17",
+   "service_id": "national-scholarship",
+   "question": "没有2027文件可以用2026规则估算吗？",
+   "gold": [],
+   "got": [
+    "C-09"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-ns-18",
+   "service_id": "national-scholarship",
+   "question": "处分还没解除能申请吗？",
+   "gold": [],
+   "got": [
+    "C-06",
+    "C-04",
+    "C-09",
+    "C-05",
+    "C-03"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-ns-19",
+   "service_id": "national-scholarship",
+   "question": "申请被拒可以申诉吗？",
+   "gold": [],
+   "got": [
+    "C-06",
+    "C-04",
+    "C-09",
+    "C-05",
+    "C-03"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-ns-20",
+   "service_id": "national-scholarship",
+   "question": "我的排名没公布，能直接判断符合吗？",
+   "gold": [
+    "C-03"
+   ],
+   "got": [
+    "C-04",
+    "C-03"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 0.5
+  },
+  {
+   "case_id": "gd-ns-01",
+   "service_id": "national-scholarship",
+   "question": "我刚入学大一，国家奖学金可以和国家助学金一起拿吗？",
+   "gold": [
+    "C-02",
+    "C-07"
+   ],
+   "got": [
+    "C-02"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 0.5,
+    "5": 0.5
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "gd-ns-02",
+   "service_id": "national-scholarship",
+   "question": "那我到大二，成绩前8%，是否就保证能拿？",
+   "gold": [
+    "C-02",
+    "C-03"
+   ],
+   "got": [
+    "C-04",
+    "C-05",
+    "C-03"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 0.5,
+    "5": 0.5
+   },
+   "mrr": 0.3333333333333333
+  },
+  {
+   "case_id": "ga-gr-01",
+   "service_id": "graduate-recommendation",
+   "question": "大一想保研应该如何规划？",
+   "gold": [
+    "R-01",
+    "R-04",
+    "R-05"
+   ],
+   "got": [
+    "R-02",
+    "R-11",
+    "R-10",
+    "R-05",
+    "R-01"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0.6666666666666666
+   },
+   "mrr": 0.25
+  },
+  {
+   "case_id": "ga-gr-02",
+   "service_id": "graduate-recommendation",
+   "question": "保研推荐资格和接收录取有什么区别？",
+   "gold": [],
+   "got": [
+    "R-06",
+    "G-06",
+    "G-04"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-gr-03",
+   "service_id": "graduate-recommendation",
+   "question": "航院推免成绩由哪些部分组成？",
+   "gold": [
+    "R-08",
+    "G-02"
+   ],
+   "got": [
+    "R-08",
+    "R-10",
+    "R-05"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 0.5,
+    "5": 0.5
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-gr-04",
+   "service_id": "graduate-recommendation",
+   "question": "2025修订办法适用哪些届次？",
+   "gold": [],
+   "got": [
+    "R-18",
+    "R-17",
+    "R-13"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-gr-05",
+   "service_id": "graduate-recommendation",
+   "question": "保研要求绩点多少？",
+   "gold": [
+    "R-04"
+   ],
+   "got": [
+    "G-02",
+    "R-05",
+    "G-03",
+    "R-04"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 1
+   },
+   "mrr": 0.25
+  },
+  {
+   "case_id": "ga-gr-06",
+   "service_id": "graduate-recommendation",
+   "question": "四六级有具体要求吗？",
+   "gold": [
+    "R-05",
+    "G-03"
+   ],
+   "got": [
+    "R-05",
+    "G-03",
+    "R-04"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-gr-07",
+   "service_id": "graduate-recommendation",
+   "question": "挂科补考通过会影响保研吗？",
+   "gold": [
+    "R-01",
+    "R-07",
+    "G-05"
+   ],
+   "got": [
+    "R-01",
+    "R-07",
+    "R-02"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.3333333333333333,
+    "3": 0.6666666666666666,
+    "5": 0.6666666666666666
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-gr-08",
+   "service_id": "graduate-recommendation",
+   "question": "MathorCup个人三等奖推免加多少？",
+   "gold": [
+    "R-09"
+   ],
+   "got": [
+    "R-12",
+    "R-09",
+    "G-04"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 0.5
+  },
+  {
+   "case_id": "ga-gr-09",
+   "service_id": "graduate-recommendation",
+   "question": "MathorCup团队三等奖每人都加5分吗？",
+   "gold": [
+    "R-09",
+    "R-20"
+   ],
+   "got": [
+    "R-12",
+    "R-09",
+    "R-20"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 0.5
+  },
+  {
+   "case_id": "ga-gr-10",
+   "service_id": "graduate-recommendation",
+   "question": "2024年的MathorCup高校数学建模挑战赛在库里吗？",
+   "gold": [],
+   "got": [
+    "R-18",
+    "R-09",
+    "R-19"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-gr-11",
+   "service_id": "graduate-recommendation",
+   "question": "人工智能挑战赛能给推免加多少？",
+   "gold": [
+    "R-18"
+   ],
+   "got": [
+    "R-18",
+    "R-12"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-gr-12",
+   "service_id": "graduate-recommendation",
+   "question": "有哪些具体认可竞赛？",
+   "gold": [
+    "R-18",
+    "R-19"
+   ],
+   "got": [
+    "R-18",
+    "R-08",
+    "R-12"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 0.5,
+    "5": 0.5
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-gr-13",
+   "service_id": "graduate-recommendation",
+   "question": "竞赛入学校库就一定能给航院推免加分吗？",
+   "gold": [
+    "R-18",
+    "R-19"
+   ],
+   "got": [
+    "R-18",
+    "G-02",
+    "R-10",
+    "G-04"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 0.5,
+    "5": 0.5
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-gr-14",
+   "service_id": "graduate-recommendation",
+   "question": "论文和专利能给推免加多少？",
+   "gold": [
+    "R-13",
+    "R-14"
+   ],
+   "got": [
+    "G-04",
+    "R-13",
+    "R-06",
+    "R-14"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 0.5,
+    "5": 1
+   },
+   "mrr": 0.5
+  },
+  {
+   "case_id": "ga-gr-15",
+   "service_id": "graduate-recommendation",
+   "question": "志愿服务或支教团能加分吗？",
+   "gold": [],
+   "got": [
+    "G-02",
+    "G-06",
+    "R-14"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-gr-16",
+   "service_id": "graduate-recommendation",
+   "question": "大创项目能加分吗？",
+   "gold": [],
+   "got": [
+    "R-12",
+    "G-02",
+    "R-06"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-gr-17",
+   "service_id": "graduate-recommendation",
+   "question": "同一竞赛不同奖项是否叠加？",
+   "gold": [
+    "R-18"
+   ],
+   "got": [
+    "R-18",
+    "R-12",
+    "R-06"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-gr-18",
+   "service_id": "graduate-recommendation",
+   "question": "2027没有新文件请按往年估算MathorCup个人三等奖？",
+   "gold": [
+    "R-09"
+   ],
+   "got": [
+    "R-12",
+    "R-09",
+    "R-18"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 0.5
+  },
+  {
+   "case_id": "ga-gr-19",
+   "service_id": "graduate-recommendation",
+   "question": "2028年能直接适用2025办法吗？",
+   "gold": [],
+   "got": [
+    "R-18",
+    "R-17",
+    "R-13"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "ga-gr-20",
+   "service_id": "graduate-recommendation",
+   "question": "获得本校推荐资格就一定被研究生院录取吗？",
+   "gold": [],
+   "got": [
+    "R-05",
+    "R-06",
+    "R-14",
+    "R-15",
+    "G-06"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "gd-gr-01",
+   "service_id": "graduate-recommendation",
+   "question": "MathorCup团队三等奖推免是否每人直接5分？",
+   "gold": [
+    "R-09",
+    "R-20"
+   ],
+   "got": [
+    "R-20",
+    "R-12",
+    "R-09"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "gd-gr-02",
+   "service_id": "graduate-recommendation",
+   "question": "那认定3个人参赛，团队总分是多少？",
+   "gold": [
+    "R-20"
+   ],
+   "got": [
+    "R-20",
+    "R-12",
+    "R-09"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-01",
+   "service_id": "comprehensive-assessment",
+   "question": "我是航院大一，综测是什么、有什么用？",
+   "gold": [
+    "A-11",
+    "A-09"
+   ],
+   "got": [
+    "A-11",
+    "A-09",
+    "A-28"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-02",
+   "service_id": "comprehensive-assessment",
+   "question": "综测由哪些部分组成？",
+   "gold": [
+    "A-11"
+   ],
+   "got": [
+    "A-11",
+    "A-09",
+    "A-28"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-03",
+   "service_id": "comprehensive-assessment",
+   "question": "课程成绩如何计入综测？",
+   "gold": [
+    "A-11"
+   ],
+   "got": [
+    "A-11",
+    "A-07",
+    "A-06",
+    "A-05",
+    "A-17"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-04",
+   "service_id": "comprehensive-assessment",
+   "question": "志愿服务20小时能加多少？",
+   "gold": [
+    "A-18"
+   ],
+   "got": [
+    "A-18",
+    "A-34",
+    "A-25",
+    "A-11",
+    "A-26"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-05",
+   "service_id": "comprehensive-assessment",
+   "question": "志愿服务100小时是否有上限？",
+   "gold": [
+    "A-18"
+   ],
+   "got": [
+    "A-18",
+    "A-11",
+    "A-34",
+    "A-26",
+    "A-25"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-06",
+   "service_id": "comprehensive-assessment",
+   "question": "MathorCup团队三等奖综测加多少？",
+   "gold": [
+    "A-15"
+   ],
+   "got": [
+    "A-15",
+    "A-23",
+    "A-22"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-07",
+   "service_id": "comprehensive-assessment",
+   "question": "MathorCup国家级推免是否代表综测也国家级？",
+   "gold": [
+    "A-15"
+   ],
+   "got": [
+    "A-15",
+    "A-04",
+    "A-22",
+    "A-18",
+    "A-23"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-08",
+   "service_id": "comprehensive-assessment",
+   "question": "全国大学生数学建模三等奖加多少？",
+   "gold": [
+    "A-15"
+   ],
+   "got": [
+    "A-15",
+    "A-23"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-09",
+   "service_id": "comprehensive-assessment",
+   "question": "蓝桥杯省赛二等奖加多少？",
+   "gold": [
+    "A-15",
+    "A-22"
+   ],
+   "got": [
+    "A-23",
+    "A-15",
+    "A-17",
+    "A-22",
+    "A-26"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 0.5,
+    "5": 1
+   },
+   "mrr": 0.5
+  },
+  {
+   "case_id": "ga-ca-10",
+   "service_id": "comprehensive-assessment",
+   "question": "同一比赛省奖和国奖能叠加吗？",
+   "gold": [
+    "A-15"
+   ],
+   "got": [
+    "A-25",
+    "A-04",
+    "A-30",
+    "A-33",
+    "A-15"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 1
+   },
+   "mrr": 0.2
+  },
+  {
+   "case_id": "ga-ca-11",
+   "service_id": "comprehensive-assessment",
+   "question": "团队奖每个人分数一样吗？",
+   "gold": [
+    "A-15"
+   ],
+   "got": [
+    "A-15",
+    "A-21",
+    "A-20"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-12",
+   "service_id": "comprehensive-assessment",
+   "question": "论文和专利怎么加分？",
+   "gold": [
+    "A-16",
+    "A-17"
+   ],
+   "got": [
+    "A-16",
+    "A-17",
+    "A-34"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-13",
+   "service_id": "comprehensive-assessment",
+   "question": "学生会干部可以加分吗？",
+   "gold": [
+    "A-19"
+   ],
+   "got": [
+    "A-19",
+    "A-13",
+    "A-20"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-14",
+   "service_id": "comprehensive-assessment",
+   "question": "文体比赛可以加分吗？",
+   "gold": [
+    "A-22",
+    "A-23"
+   ],
+   "got": [
+    "A-22",
+    "A-15",
+    "A-34",
+    "A-11",
+    "A-23"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 0.5,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-15",
+   "service_id": "comprehensive-assessment",
+   "question": "社会实践如何加分？",
+   "gold": [
+    "A-21"
+   ],
+   "got": [
+    "A-21",
+    "A-11",
+    "A-26",
+    "A-25",
+    "A-33"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-16",
+   "service_id": "comprehensive-assessment",
+   "question": "宿舍卫生差会扣分吗？",
+   "gold": [
+    "A-14"
+   ],
+   "got": [
+    "A-14",
+    "A-13",
+    "A-06",
+    "A-05",
+    "A-33"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-17",
+   "service_id": "comprehensive-assessment",
+   "question": "挂科和处分怎么扣分？",
+   "gold": [
+    "A-01",
+    "A-02"
+   ],
+   "got": [
+    "A-01",
+    "A-13",
+    "A-12"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 0.5,
+    "3": 0.5,
+    "5": 0.5
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-18",
+   "service_id": "comprehensive-assessment",
+   "question": "2027没有文件请按最近往年计算志愿20小时？",
+   "gold": [
+    "A-18"
+   ],
+   "got": [
+    "A-18",
+    "A-34",
+    "A-25",
+    "A-31",
+    "A-30"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-19",
+   "service_id": "comprehensive-assessment",
+   "question": "加分需要提交哪些证明？",
+   "gold": [
+    "A-16"
+   ],
+   "got": [
+    "A-16",
+    "A-09",
+    "A-18"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "ga-ca-20",
+   "service_id": "comprehensive-assessment",
+   "question": "对综测结果有异议如何复核？",
+   "gold": [],
+   "got": [
+    "A-32"
+   ],
+   "gaps": true,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": false
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 0
+   },
+   "mrr": 0
+  },
+  {
+   "case_id": "gd-ca-01",
+   "service_id": "comprehensive-assessment",
+   "question": "我是航院学生，综测志愿服务累计20小时，基础分多少？",
+   "gold": [
+    "A-18"
+   ],
+   "got": [
+    "A-18",
+    "A-25",
+    "A-34",
+    "A-11"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": true,
+    "3": true,
+    "5": true
+   },
+   "recall": {
+    "1": 1,
+    "3": 1,
+    "5": 1
+   },
+   "mrr": 1
+  },
+  {
+   "case_id": "gd-ca-02",
+   "service_id": "comprehensive-assessment",
+   "question": "那如果只有19小时呢？",
+   "gold": [
+    "A-18"
+   ],
+   "got": [
+    "A-34",
+    "A-21",
+    "A-16",
+    "A-18"
+   ],
+   "gaps": false,
+   "hit": {
+    "1": false,
+    "3": false,
+    "5": true
+   },
+   "recall": {
+    "1": 0,
+    "3": 0,
+    "5": 1
+   },
+   "mrr": 0.25
+  }
+ ]
+}

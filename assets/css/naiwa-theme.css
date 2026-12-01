@@ -1,0 +1,266 @@
+/* ============================================================
+   奶龙暖黄主题层（纯视觉，不改结构与逻辑）
+   覆盖 app.css 的背景 / 卡片质感，并引入奶龙形象元素
+   ============================================================ */
+
+:root {
+  --naiwa-yellow: #F7CE55;
+  --naiwa-yellow-soft: #FFE9A9;
+  --naiwa-yellow-deep: #C6892B;
+  --naiwa-cream: #FFFBF0;
+  --bg: #FFFBF0;
+  --bg-2: #FFF3D6;
+  --surface: rgba(255, 253, 245, .88);
+  --surface-soft: rgba(255, 251, 238, .62);
+  --line: rgba(128, 92, 24, .12);
+  --line-strong: rgba(128, 92, 24, .2);
+  --gold: #E8A317;
+  --gold-deep: #A9631A;
+}
+
+/* ---------------- 背景：奶油底 + 暖光斑 ---------------- */
+body {
+  background:
+    radial-gradient(880px 560px at 6% -12%, rgba(247, 206, 85, .38), transparent 62%),
+    radial-gradient(760px 520px at 98% 2%, rgba(255, 222, 141, .46), transparent 64%),
+    radial-gradient(940px 720px at 60% 112%, rgba(244, 176, 48, .24), transparent 68%),
+    linear-gradient(165deg, #FFFCF0 0%, #FFF7E0 48%, #FFEFC6 100%);
+}
+
+.orb-1 { background: radial-gradient(circle at 36% 36%, #FFE7A6, #FFD063 58%, transparent 74%); opacity: .5; }
+.orb-2 { background: radial-gradient(circle at 60% 40%, #FFF0BF, #FFDD86 54%, transparent 74%); opacity: .46; }
+.orb-3 { background: radial-gradient(circle at 42% 58%, #FFF6D8, #FFE29B 52%, transparent 74%); opacity: .5; }
+
+/* 背景细点阵，让暖黄不只是一块平色 */
+.app-bg::after {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(rgba(168, 118, 24, .14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(76% 62% at 50% 42%, #000 0%, transparent 86%);
+  -webkit-mask-image: radial-gradient(76% 62% at 50% 42%, #000 0%, transparent 86%);
+}
+
+.topbar {
+  background: rgba(255, 250, 235, .84);
+  border-bottom: 1px solid rgba(255, 255, 255, .72);
+  box-shadow: inset 0 -1px 0 rgba(168, 118, 24, .1);
+}
+
+.sidebar,
+.conv-pane,
+.view,
+.prompt-block,
+.agent-thread,
+.service-shelf,
+.recent {
+  background-image: linear-gradient(160deg, rgba(255, 254, 248, .9), rgba(255, 249, 232, .62));
+}
+
+.view {
+  border-color: rgba(255, 253, 243, .9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 30px 70px -46px rgba(146, 98, 12, .45);
+}
+
+.sidebar { border-color: rgba(255, 253, 243, .88); box-shadow: 0 1px 0 rgba(255, 255, 255, .88) inset, 0 24px 50px -40px rgba(146, 98, 12, .42); }
+
+.agent-thread { background: linear-gradient(180deg, rgba(255, 253, 246, .82), rgba(255, 247, 228, .56)); border-color: rgba(168, 118, 24, .12); }
+.agent-thread {
+  background-image:
+    radial-gradient(rgba(196, 143, 44, .13) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 253, 246, .86), rgba(255, 247, 228, .6));
+  background-size: 22px 22px, 100% 100%;
+}
+.chat-composer { background: rgba(255, 253, 246, .92); border-color: rgba(168, 118, 24, .16); }
+
+.nav-service.active,
+.side-tools a.active {
+  background: linear-gradient(135deg, rgba(255, 238, 190, .92), rgba(255, 252, 240, .7));
+  box-shadow: inset 0 0 0 1px rgba(214, 158, 42, .32);
+}
+.nav-service:hover, .side-tools a:hover { background: rgba(255, 247, 224, .8); }
+
+.prompt-chip { background: rgba(255, 253, 243, .9); border-color: rgba(168, 118, 24, .14); }
+.prompt-chip:hover { border-color: rgba(214, 158, 42, .5); }
+
+.footer, .side-note { color: rgba(120, 92, 46, .7); }
+.side-note { border-left-color: rgba(214, 158, 42, .45); }
+
+::selection { background: rgba(247, 206, 85, .42); }
+
+/* ---------------- 登录页 ---------------- */
+.auth-screen {
+  background:
+    radial-gradient(780px 540px at 8% 2%, rgba(247, 206, 85, .42), transparent 62%),
+    radial-gradient(720px 540px at 96% 92%, rgba(255, 214, 122, .5), transparent 66%),
+    linear-gradient(150deg, #FFFCF1 0%, #FFF6DD 56%, #FFEEC4 100%);
+}
+
+.auth-story::before {
+  background-image: radial-gradient(rgba(150, 104, 20, .09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* 标题背后的暖光，压住大片留白 */
+.auth-story::after {
+  content: ""; position: absolute; left: 2%; top: 20%; width: min(620px, 52vw); height: min(460px, 46vh);
+  z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 226, 156, .62), rgba(255, 236, 190, .24) 62%, transparent 100%);
+}
+
+.auth-card {
+  background: linear-gradient(160deg, rgba(255, 255, 252, .94), rgba(255, 250, 234, .8));
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 40px 80px -44px rgba(150, 100, 10, .5);
+}
+
+.auth-tabs { background: rgba(255, 250, 234, .7); border-color: rgba(168, 118, 24, .14); }
+.auth-tabs button.active { background: #FFFDF6; }
+
+/* 登录页左栏：奶龙看书的“贴纸” */
+.auth-art {
+  position: absolute; right: clamp(0px, 2.4vw, 44px); bottom: clamp(18px, 2.2vw, 38px);
+  z-index: 0; pointer-events: none; width: clamp(170px, 16vw, 232px);
+  padding: 9px 9px 30px; border-radius: 20px;
+  background: linear-gradient(165deg, #FFFDF7, #FFF4D6);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 26px 48px -30px rgba(135, 92, 12, .55), 0 1px 0 #fff inset;
+  transform: rotate(-3.5deg);
+  animation: naiwa-float 7s ease-in-out infinite alternate;
+}
+.auth-art img { width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(150, 105, 20, .16)); }
+.auth-art span {
+  position: absolute; left: 0; right: 0; bottom: 8px; text-align: center;
+  font-size: 10.5px; letter-spacing: .04em; color: rgba(140, 96, 20, .78);
+}
+@keyframes naiwa-float { to { transform: rotate(-1.4deg) translateY(-8px); } }
+
+/* 登录卡片标题（原来的小头像已移除，避免与其它位置的奶龙重复） */
+.auth-head { position: relative; padding-right: 0; }
+.auth-head .auth-mascot { display: none; }
+
+/* ---------------- 应用内：奶龙化身 ---------------- */
+.agent-avatar { position: relative; overflow: hidden; background: rgba(255, 255, 255, .2); }
+.agent-avatar svg { display: none; }
+.agent-avatar { background-image: url("../img/naiwa/naiwa-thumb.png"); background-size: 158%; background-position: 50% 16%; background-repeat: no-repeat; }
+
+.msg-avatar-agent {
+  background-image: url("../img/naiwa/naiwa-wink.png");
+  background-size: 205%; background-position: 50% 8%; background-repeat: no-repeat;
+  color: transparent; font-size: 0; background-color: #FFE9A9;
+  border: 1px solid rgba(255, 255, 255, .8);
+}
+
+/* 回答气泡改成暖白，和奶油底一致 */
+.agent-msg:not(.user) .msg-bubble {
+  background: #FFFDF6;
+  border-color: rgba(214, 158, 42, .2);
+  box-shadow: 0 14px 30px -26px rgba(150, 105, 20, .6);
+}
+
+/* 侧边栏底部：奶龙值班卡 */
+.side-mascot {
+  display: flex; align-items: center; gap: 9px; margin-top: 14px; padding: 10px 11px 10px 8px;
+  border-radius: 16px; background: linear-gradient(150deg, #FFF7DC, #FFE9B2);
+  border: 1px solid rgba(214, 158, 42, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.side-mascot img {
+  width: 60px; height: 60px; flex: none; object-fit: cover; object-position: 50% 16%;
+  border-radius: 14px; background: #FFE9A9;
+  filter: drop-shadow(0 6px 10px rgba(150, 105, 20, .22));
+}
+.side-mascot b { display: block; font-size: 12px; color: #7A4A0A; }
+.side-mascot span { display: block; font-size: 10.5px; color: rgba(122, 74, 10, .72); line-height: 1.5; }
+
+/* 登录页右上的奶龙问候小卡 */
+.auth-chip {
+  position: absolute; right: clamp(12px, 5vw, 76px); top: clamp(120px, 17vh, 210px);
+  z-index: 0; pointer-events: none; display: flex; align-items: center; gap: 6px;
+  transform: rotate(3deg);
+  animation: naiwa-float 8s ease-in-out infinite alternate;
+}
+.auth-chip img {
+  height: clamp(92px, 9.6vw, 138px); width: auto;
+  filter: drop-shadow(0 12px 18px rgba(150, 105, 20, .22));
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+}
+.auth-chip p {
+  margin: 0; padding: 10px 14px; border-radius: 16px 16px 16px 6px;
+  background: rgba(255, 253, 244, .94); border: 1px solid rgba(214, 158, 42, .28);
+  font-size: 11.5px; line-height: 1.7; color: #8A5A14;
+  box-shadow: 0 16px 30px -22px rgba(150, 105, 20, .7);
+}
+
+/* 问答主卡片内的暖光，替代平铺白，让大块留白有层次 */
+#view-home,
+#view-service {
+  background-image:
+    radial-gradient(520px 380px at 102% -8%, rgba(255, 219, 132, .32), transparent 68%),
+    radial-gradient(460px 420px at -6% 104%, rgba(255, 231, 172, .28), transparent 70%),
+    linear-gradient(160deg, rgba(255, 254, 248, .9), rgba(255, 249, 232, .62));
+}
+
+/* ---------------- 品牌位：奶龙头像 + 奶娃办事处 ---------------- */
+.brand-mark svg { display: none; }
+.brand-mark,
+.auth-brand .brand-mark {
+  background: none;
+  background-image: url("../img/naiwa/naiwa-brand.png");
+  background-size: contain;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(150, 105, 20, .3));
+}
+.brand-mark svg { width: 0; height: 0; }
+.brand-text,
+.auth-brand-text { justify-content: center; }
+.brand-text b { font-size: 18px; letter-spacing: .06em; }
+.auth-brand-text b { font-size: 19px; letter-spacing: .06em; }
+.brand-text small,
+.auth-brand-text small { display: none; }
+
+/* 对话列表空状态：奶龙叼吸管的头像，补足空白 */
+.conv-empty {
+  text-align: center;
+  margin: 10px 8px 2px;
+}
+.conv-empty::before {
+  content: "";
+  display: block; width: 78px; height: 78px; margin: 0 auto 8px;
+  background: url("../img/naiwa/naiwa-milk-head.png") center bottom / contain no-repeat;
+  opacity: .95;
+}
+
+/* ---------------- 适配 ---------------- */
+@media (max-width: 1180px) {
+  .auth-art { width: clamp(180px, 22vw, 260px); padding-bottom: 26px; }
+  .auth-chip { right: 3vw; top: 12vh; transform: scale(.9) rotate(3deg); }
+}
+@media (max-width: 980px) {
+  .auth-art { display: none; }
+  .auth-chip { display: none; }
+  .side-mascot { display: none; }
+}
+@media (max-height: 860px) {
+  .auth-art { display: none; }
+}
+@media (max-width: 680px) {
+  .auth-head { padding-right: 54px; }
+  .auth-head .auth-mascot { width: 46px; height: 46px; border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-art { animation: none; }
+}
+
+/* ---------------- 头像切换与奶龙底图互斥 ----------------
+ * avatar-switch.js 在切到「奶蛙头像 / 奶蛋头像」时会给头像加 .nw-avatar-active 并插入 <img>。
+ * 本主题又给 .agent-avatar / .msg-avatar-agent 铺了奶龙底图，两者同时存在就会出现两层叠在一起。
+ * 有切换时底图让位，只留 <img>。 */
+.agent-avatar.nw-avatar-active,
+.msg-avatar.nw-avatar-active { background-image: none; }

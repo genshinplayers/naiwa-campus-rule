@@ -1,0 +1,1090 @@
+{
+ "schema": "xmu-competition-bank",
+ "version": "2021",
+ "title": "厦门大学本科生学业竞赛项目库（2021 年修订）",
+ "issuer": "厦门大学教务处",
+ "source": "https://jwc.xmu.edu.cn/info/1951/50001.htm",
+ "count": 135,
+ "items": [
+  {
+   "no": 1,
+   "name": "中国国际“互联网+”大学生创新创业大赛",
+   "level": "international",
+   "level_raw": "国际级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 2,
+   "name": "Willem C. Vis 国际商事仲裁模拟仲裁庭辩论赛",
+   "level": "international",
+   "level_raw": "国际级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 3,
+   "name": "国际机器人实作竞赛",
+   "level": "international",
+   "level_raw": "国际级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 4,
+   "name": "国际遗传工程机器大赛（iGEM Competition）",
+   "level": "international",
+   "level_raw": "国际级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 5,
+   "name": "国际生物分子设计大赛（Biomolecular Design Competition）",
+   "level": "international",
+   "level_raw": "国际级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 6,
+   "name": "中美青年创客大赛",
+   "level": "international",
+   "level_raw": "国际级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 7,
+   "name": "国际太阳能十项全能竞赛",
+   "level": "international",
+   "level_raw": "国际级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 8,
+   "name": "ELSA WTO 模拟法庭竞赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 9,
+   "name": "Philip C. Jessup 国际法模拟法庭竞赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 10,
+   "name": "美国大学生数学建模竞赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 11,
+   "name": "国际空中机器人大赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 12,
+   "name": "亚太大学生机器人大赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 13,
+   "name": "国际水中机器人大赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 14,
+   "name": "ACM-ICPC 国际大学生程序设计竞赛（全球总决赛）",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 15,
+   "name": "国际太阳能建筑设计竞赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 16,
+   "name": "东元 Green Tech 国际创意竞赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 17,
+   "name": "中国国际钢琴比赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 18,
+   "name": "WDC 世界杯国际标准舞世界公开赛",
+   "level": "international",
+   "level_raw": "国际级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 19,
+   "name": "“挑战杯”全国大学生课外学术科技作品竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 20,
+   "name": "“挑战杯”中国大学生创业计划大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 21,
+   "name": "ACM-ICPC 国际大学生程序设计竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 22,
+   "name": "全国大学生数学建模竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 23,
+   "name": "全国大学生电子设计竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 24,
+   "name": "全国大学生化学实验邀请赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 25,
+   "name": "中国大学生医学技术技能大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 26,
+   "name": "全国大学生机械创新设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 27,
+   "name": "全国大学生结构设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 28,
+   "name": "全国大学生广告艺术大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 29,
+   "name": "全国大学生智能汽车竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 30,
+   "name": "全国大学生交通科技大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 31,
+   "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 32,
+   "name": "全国大学生节能减排社会实践与科技竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 33,
+   "name": "全国大学生工程训练综合能力竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 34,
+   "name": "全国大学生物流设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 35,
+   "name": "“外研社杯”全国大学生英语系列赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 36,
+   "name": "全国大学生创新创业训练计划年会展示",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 37,
+   "name": "全国大学生机器人大赛 RoboMaster / RoboCon / RoboTaC",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 38,
+   "name": "“西门子杯”中国智能制造挑战赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 39,
+   "name": "全国大学生化工设计竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 40,
+   "name": "全国大学生先进成图技术与产品信息建模创新大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 41,
+   "name": "全国三维数字化创新设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 42,
+   "name": "中国大学生计算机设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 43,
+   "name": "全国大学生市场调查与分析大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 44,
+   "name": "中国大学生服务外包创新创业大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 45,
+   "name": "两岸新锐设计竞赛“华灿奖”",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 46,
+   "name": "中国高校计算机大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 47,
+   "name": "中国机器人大赛暨 RoboCup 机器人世界杯中国赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 48,
+   "name": "全国大学生信息安全竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 49,
+   "name": "全国周培源大学生力学竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 50,
+   "name": "中国大学生机械工程创新创意大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 51,
+   "name": "蓝桥杯全国软件和信息技术专业人才大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 52,
+   "name": "全国大学生金相技能大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 53,
+   "name": "“中国软件杯”大学生软件设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 54,
+   "name": "全国大学生光电设计竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 55,
+   "name": "全国高校数字艺术设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 56,
+   "name": "全国大学生地质技能竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 57,
+   "name": "米兰设计周-中国高校设计学科师生优秀作品展",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 58,
+   "name": "全国大学生集成电路创新创业大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 59,
+   "name": "中国机器人及人工智能大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 60,
+   "name": "全国高校商业精英挑战赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 61,
+   "name": "中国好创意暨全国数字艺术设计大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 62,
+   "name": "“学创杯”全国大学生创业综合模拟大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 63,
+   "name": "“大唐杯”全国大学生移动通信 5G 技术大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 64,
+   "name": "全国大学生物理实验竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 65,
+   "name": "全国高校 BIM 毕业设计创新大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 66,
+   "name": "RoboCom 机器人开发者大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 67,
+   "name": "全国大学生生命科学竞赛（CULSC）",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 68,
+   "name": "华为 ICT 大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 69,
+   "name": "中国高校智能机器人创意大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 70,
+   "name": "全国大学生嵌入式芯片与系统设计竞赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 71,
+   "name": "“英特尔杯”全国大学生软件创新大赛",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 72,
+   "name": "“中国 WTO 模拟法庭竞赛”",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 73,
+   "name": "全国美术作品展览",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 74,
+   "name": "中国大学生物理学术竞赛（CUPT）",
+   "level": "national",
+   "level_raw": "国家级顶级赛事",
+   "tier": "top",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 75,
+   "name": "中国大学生公共关系策划大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 76,
+   "name": "全国高校俄语大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 77,
+   "name": "“外研社杯”全国高校法语演讲比赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 78,
+   "name": "全国高校大学生德语辩论赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 79,
+   "name": "中华全国日语演讲比赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 80,
+   "name": "全国法语人才竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 81,
+   "name": "海峡两岸口译大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 82,
+   "name": "全国西班牙语演讲大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 83,
+   "name": "全国大学生英语竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 84,
+   "name": "Philip C. Jessup 国际法模拟法庭竞赛中国选拔赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 85,
+   "name": "国际刑事法院中文模拟法庭比赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 86,
+   "name": "全国高校海洋法模拟法庭邀请赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 87,
+   "name": "“贸仲杯”国际商事模拟仲裁庭辩论赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 88,
+   "name": "“清华杯”国际投资仲裁模拟仲裁庭辩论赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 89,
+   "name": "“工商银行杯”全国大学生金融创意设计大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 90,
+   "name": "“毕马威杯”管理案例分析全国十强邀请赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 91,
+   "name": "“尖烽时刻”酒店管理模拟大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 92,
+   "name": "“尖烽时刻”商业模拟大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 93,
+   "name": "全国高校密码数学挑战赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 94,
+   "name": "全国大学生数学竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 95,
+   "name": "中国国际飞行器设计挑战赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 96,
+   "name": "“台达杯”高教自动化设计大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 97,
+   "name": "全国虚拟仪器大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 98,
+   "name": "三菱电机杯全国大学生电气与自动化大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 99,
+   "name": "科研类全国航空航天模型锦标赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 100,
+   "name": "中国机器人技能大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 101,
+   "name": "国际无人飞行器创新大奖赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 102,
+   "name": "全国大学生化工安全设计大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 103,
+   "name": "全国大学生化工实验大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 104,
+   "name": "“北斗杯”全国青少年科技创新大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 105,
+   "name": "全国大学生海洋知识竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 106,
+   "name": "OI 中国水下机器人比赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 107,
+   "name": "全国大学生物联网设计竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 108,
+   "name": "全国大学生智能互联创新大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 109,
+   "name": "“华为杯”中国大学生智能设计竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 110,
+   "name": "“慧医谷杯”全国中医大学生临床能力大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 111,
+   "name": "全国大学生基础医学创新研究暨实验设计论坛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 112,
+   "name": "全国医药院校药学/中药学专业大学生实验技能竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 113,
+   "name": "全国大学生数字建造与管理创新竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 114,
+   "name": "国际建协世界大学生设计竞赛（UIA Student Competition）",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 115,
+   "name": "全国大学生可持续建筑设计竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 116,
+   "name": "全国高等院校学生“斯维尔杯”BIM-CIM 创新大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 117,
+   "name": "全国大学生混凝土材料设计大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 118,
+   "name": "“中联杯”大学生建筑设计国际竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 119,
+   "name": "TEAM20 两岸建筑与规划新人奖",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 120,
+   "name": "全国高校大学生金相大赛和材料综合技能大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 121,
+   "name": "中国青年志愿服务项目大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 122,
+   "name": "中国高等院校设计艺术大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 123,
+   "name": "全国美术设计展览",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 124,
+   "name": "全国漆画展",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 125,
+   "name": "全国青年美术作品展",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 126,
+   "name": "中国音乐金钟奖",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 127,
+   "name": "长江钢琴·全国高校钢琴大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 128,
+   "name": "WUPENiCity 城市设计国际竞赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 129,
+   "name": "全国大学生创新方法应用大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 130,
+   "name": "“河仁杯”全国大学生社会调查技能大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 131,
+   "name": "中国大学生医学技术技能大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 132,
+   "name": "全国大学生统计建模大赛",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 133,
+   "name": "全国大学生艺术节",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 134,
+   "name": "文华艺术院校奖",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  },
+  {
+   "no": 135,
+   "name": "全国普通高等学校音乐、美术教育专业本科学生基本功展示",
+   "level": "national",
+   "level_raw": "国家级赛事",
+   "tier": "general",
+   "bank": "校级学业竞赛项目库"
+  }
+ ]
+}

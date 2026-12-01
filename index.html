@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF3D6">
+<title>奶蛙 · 校园事务规则助手</title>
+<link rel="stylesheet" href="./assets/js/vendor/katex-0.19.1/katex.min.css">
+<link rel="stylesheet" href="./assets/css/app.css?v=20261201-rm5">
+<link rel="stylesheet" href="./assets/css/pet.css?v=20261201-rm5">
+<link rel="stylesheet" href="./assets/css/naiwa-theme.css?v=20261201-rm5">
+</head>
+<body>
+
+<!-- ============================ 登录 ============================ -->
+<div id="authScreen" class="auth-screen" hidden>
+  <section class="auth-story">
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M6.2 18.6c0-5.7 4.3-10.2 9.8-10.2s9.8 4.5 9.8 10.2c0 4.6-4.3 7.6-9.8 7.6S6.2 23.2 6.2 18.6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12.3" cy="16.3" r="1.55" fill="currentColor"/><circle cx="19.7" cy="16.3" r="1.55" fill="currentColor"/><path d="M13.2 21.1c1.7 1.25 4 1.25 5.7 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.2 10.3 7.4 8.5M22.8 10.3l1.8-1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="auth-brand-text"><b>奶娃办事处</b></span>
+    </div>
+
+    <div class="auth-copy">
+      <span class="eyebrow"><i></i>厦门大学 · 本科生事务</span>
+      <h1>先预检，<br><em>再办事。</em></h1>
+      <p class="auth-lead">一份文件，一句准话。</p>
+      <ul class="auth-points">
+        <li><b>能不能办</b><span>直接给结论</span></li>
+        <li><b>有原文</b><span>每条附条款号</span></li>
+        <li><b>会更新</b><span>规则随文件更新</span></li>
+      </ul>
+    </div>
+
+    <p class="auth-foot">以学校认定为准</p>
+
+    <figure class="auth-art" aria-hidden="true">
+      <img src="./assets/img/naiwa/naiwa-read.png" alt="">
+      <span>奶龙 · 边读边答</span>
+    </figure>
+
+    <div class="auth-chip" aria-hidden="true">
+      <img src="./assets/img/naiwa/naiwa-laugh.png" alt="">
+      <p>今天办什么？</p>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-head">
+        <span class="eyebrow">SIGN IN</span>
+        <h2>进入工作台</h2>
+        <p>使用邮箱或管理员账号登录。</p>
+      </div>
+      <div class="auth-tabs">
+        <button data-auth-tab="login" class="active" type="button">登录</button>
+        <button data-auth-tab="register" type="button">注册学生账号</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label class="field"><span>邮箱</span><input id="loginUsername" autocomplete="username" placeholder="name@stu.xmu.edu.cn"></label>
+        <label class="field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码"></label>
+        <button class="primary" type="submit" id="loginBtn">进入校园</button>
+        <p class="auth-msg" id="authMsg"></p>
+        <p class="auth-note">学生可用邮箱自助注册；管理员账号由后台分配。</p>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label class="field"><span>邮箱</span><input id="regEmail" type="email" autocomplete="email" placeholder="name@stu.xmu.edu.cn"></label>
+        <label class="field" id="regCodeField"><span>邮箱验证码</span>
+          <span class="code-row">
+            <input id="regCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位数字">
+            <button type="button" class="ghost" id="sendCodeBtn">获取验证码</button>
+          </span>
+        </label>
+        <label class="field"><span>密码</span><input id="regPassword" type="password" autocomplete="new-password" placeholder="至少 6 位"></label>
+        <label class="field"><span>昵称</span><input id="regName" placeholder="可留空，不填就用邮箱前缀"></label>
+        <label class="field"><span>学院</span><input id="regCollege" placeholder="如 航空航天学院"></label>
+        <button class="primary" type="submit" id="registerBtn">注册并登录</button>
+        <p class="auth-msg" id="regMsg"></p>
+        <p class="auth-note">注册后可用邮箱登录；邮箱仅用于登录与账号找回，不会公开展示。</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============================ 应用 ============================ -->
+<div id="appShell" hidden>
+<div class="app-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span><span class="grain"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M6.2 18.6c0-5.7 4.3-10.2 9.8-10.2s9.8 4.5 9.8 10.2c0 4.6-4.3 7.6-9.8 7.6S6.2 23.2 6.2 18.6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12.3" cy="16.3" r="1.55" fill="currentColor"/><circle cx="19.7" cy="16.3" r="1.55" fill="currentColor"/><path d="M13.2 21.1c1.7 1.25 4 1.25 5.7 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text"><b>奶娃办事处</b></span>
+  </a>
+  <nav class="top-nav" aria-label="主导航">
+    <a href="#/" data-route="home">服务大厅</a>
+    <a href="#/rules" data-route="rules">规则库</a>
+    <a href="#/sources" data-route="sources">依据来源</a>
+  </nav>
+  <div class="top-actions">
+    <span id="modeBadge" class="badge">检测环境中…</span>
+    <div id="userBox" class="user-box" hidden>
+      <span id="userName" class="user-name"></span>
+      <span id="userRole" class="user-role"></span>
+      <button id="logoutBtn" class="ghost-btn" type="button">退出</button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-head"><span>服务导航</span><span class="side-count" id="sideCount"></span></div>
+    <div class="side-search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input id="serviceSearch" type="search" placeholder="搜索服务，如 国奖 / 综测">
+    </div>
+    <nav id="serviceNav" class="service-nav"></nav>
+    <div class="side-tools">
+      <a data-route="rules" href="#/rules"><span class="tool-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h9l5 5v10H5v-15Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 4.5v5h5M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>规则库与上传</span><em>→</em></a>
+      <a data-route="admin" id="adminLink" href="#/admin" hidden><span class="tool-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6v5.4c0 4.6-3 7.6-7 9.1-4-1.5-7-4.5-7-9.1V6l7-2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>审核工作台</span><em>→</em></a>
+      <a data-route="sources" href="#/sources"><span class="tool-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v13H5v-13Z" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 9h7M8.5 12h7M8.5 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>依据来源</span><em>→</em></a>
+      <a data-route="export" href="#/export"><span class="tool-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v10M8.5 10.5 12 14l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5v3h14v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>导出</span><em>→</em></a>
+      <button id="petToggle" class="pet-toggle" type="button" aria-pressed="false">
+        <span class="tool-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20c-3.6 0-6-2.2-6-5.1 0-2 1.4-3.4 2.6-4.2M12 20c3.6 0 6-2.2 6-5.1 0-2-1.4-3.4-2.6-4.2" stroke="currentColor" stroke-width="1.6"/><ellipse cx="7" cy="8.2" rx="1.7" ry="2.3" stroke="currentColor" stroke-width="1.5"/><ellipse cx="11" cy="6.4" rx="1.6" ry="2.2" stroke="currentColor" stroke-width="1.5"/><ellipse cx="15.2" cy="6.9" rx="1.6" ry="2.2" stroke="currentColor" stroke-width="1.5"/><ellipse cx="18.4" cy="10" rx="1.5" ry="2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span class="pet-toggle-label">启动奶蛙宠物</span>
+        <span class="switch" aria-hidden="true"><i></i></span>
+      </button>
+    </div>
+    <div class="side-mascot" aria-hidden="true">
+      <img src="./assets/img/naiwa/naiwa-call.png" alt="">
+      <div><b>奶龙值班中</b><span>规则问题直接问我，先预检再办事</span></div>
+    </div>
+    <div class="side-note">只做资格预检，不做审批；结论以主管部门为准。</div>
+  </aside>
+
+  <aside class="conv-pane">
+    <div id="convPane" class="conv-pane-inner"></div>
+  </aside>
+
+  <main id="main">
+    <!-- 服务大厅 -->
+    <section id="view-home" class="view view-home">
+      <div class="agent-head">
+        <div class="agent-identity">
+          <span class="agent-avatar" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M6.2 18.6c0-5.7 4.3-10.2 9.8-10.2s9.8 4.5 9.8 10.2c0 4.6-4.3 7.6-9.8 7.6S6.2 23.2 6.2 18.6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12.3" cy="16.3" r="1.55" fill="currentColor"/><circle cx="19.7" cy="16.3" r="1.55" fill="currentColor"/><path d="M13.2 21.1c1.7 1.25 4 1.25 5.7 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <div class="agent-meta">
+            <h2>奶蛙 <em>Agent</em></h2>
+            <p>校园事务规则助手 · 先预检，再办事</p>
+          </div>
+          <span class="agent-online"><i></i>在线</span>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="hero-stat"><b>11</b><span>项服务</span></div>
+          <div class="hero-stat"><b>6</b><span>大领域</span></div>
+          <div class="hero-stat"><b>2</b><span>项已接入</span></div>
+          <div class="hero-stat"><b>5</b><span>态判定</span></div>
+        </div>
+      </div>
+
+      <div class="agent-thread" id="homeThread" aria-live="polite"></div>
+      <p id="homeChatStorageStatus" class="hint" role="status" hidden>浏览器无法完整保存或读取聊天记录。请检查本地存储设置或可用空间。</p>
+
+      <div class="prompt-block compact agent-prompts">
+        <div class="prompt-head"><strong>你可以这样问</strong><span>点一下填入输入框</span></div>
+        <div class="prompt-bar" id="promptBar"></div>
+      </div>
+
+      <div class="chat-attach-list" id="chatAttachList" hidden></div>
+      <div class="chat-composer agent-composer">
+        <input id="chatFile" type="file" accept=".docx,.md,.txt,.html,.htm" hidden>
+        <button id="chatAttach" class="chat-attach-btn" type="button" title="上传文件给 AI 阅读（.docx / .md / .txt / .html）"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.4 11.6 12.2 19.8a4.6 4.6 0 0 1-6.5-6.5l8.4-8.4a3.1 3.1 0 0 1 4.4 4.4l-8.3 8.3a1.6 1.6 0 0 1-2.2-2.2l7.4-7.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>附件</span></button>
+        <textarea id="chatInput" rows="2" placeholder="例如：航空航天学院大三，专业前 15%，没有挂科，也没获得其他奖学金。还能申请国奖吗？"></textarea>
+        <button id="chatSend" class="primary" type="button">发送<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="composer-meta">
+        <div class="model-select" id="homeModelSelect">
+          <button id="homeModelBtn" class="model-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="model-dot"></span>
+            <span id="homeModelLabel">自动选择</span>
+            <span class="model-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="homeModelMenu" class="model-menu" role="listbox" hidden></div>
+        </div>
+        <span class="model-note">只显示实测可用模型</span>
+      </div>
+
+      <details class="service-shelf">
+        <summary>浏览全部服务</summary>
+        <div class="domain-grid" id="domainCards"></div>
+      </details>
+
+      <div class="section-head"><h3>最近使用</h3><span>只保留本机</span></div>
+      <div class="recent" id="recentList"></div>
+    </section>
+
+    <!-- 服务页 -->
+    <section id="view-service" class="view" hidden>
+      <div class="service-head">
+        <div>
+          <div class="breadcrumb" id="breadcrumb"></div>
+          <h2 id="svcTitle">服务</h2>
+          <p id="svcSummary"></p>
+        </div>
+        <div class="service-badges">
+          <span id="svcStatus" class="badge">—</span>
+          <span id="svcAudience" class="badge">—</span>
+        </div>
+      </div>
+      <div class="tabs" id="svcTabs">
+        <button data-tab="precheck" class="active" type="button">资格预检</button>
+        <button data-tab="rules" type="button">规则与依据</button>
+        <button data-tab="materials" type="button">材料与时限</button>
+      </div>
+
+      <div class="tab-panel" id="tab-precheck">
+        <div class="agent-service-bar">
+          <div class="agent-identity small">
+            <span class="agent-avatar" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M6.2 18.6c0-5.7 4.3-10.2 9.8-10.2s9.8 4.5 9.8 10.2c0 4.6-4.3 7.6-9.8 7.6S6.2 23.2 6.2 18.6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12.3" cy="16.3" r="1.55" fill="currentColor"/><circle cx="19.7" cy="16.3" r="1.55" fill="currentColor"/><path d="M13.2 21.1c1.7 1.25 4 1.25 5.7 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div class="agent-meta">
+              <h3>奶蛙 <em>Agent</em></h3>
+              <p id="svcAgentSub">本服务资格预检</p>
+            </div>
+            <span class="agent-online"><i></i>在线</span>
+          </div>
+        </div>
+
+        <div class="agent-thread" id="serviceThread" aria-live="polite"></div>
+        <p id="serviceChatStorageStatus" class="hint" role="status" hidden>浏览器无法完整保存或读取聊天记录。请检查本地存储设置或可用空间。</p>
+
+        <div class="prompt-block compact agent-prompts">
+          <div class="prompt-head"><strong>你可以这样问</strong><span>点一下填入输入框</span></div>
+          <div class="prompt-bar" id="svcPromptBar"></div>
+        </div>
+
+        <div class="chat-attach-list" id="serviceChatAttachList" hidden></div>
+        <div class="chat-composer agent-composer">
+          <input id="serviceChatFile" type="file" accept=".docx,.md,.txt,.html,.htm" hidden>
+          <button id="serviceChatAttach" class="chat-attach-btn" type="button" title="上传文件给 AI 阅读（.docx / .md / .txt / .html）"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.4 11.6 12.2 19.8a4.6 4.6 0 0 1-6.5-6.5l8.4-8.4a3.1 3.1 0 0 1 4.4 4.4l-8.3 8.3a1.6 1.6 0 0 1-2.2-2.2l7.4-7.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>附件</span></button>
+          <textarea id="serviceChatInput" rows="2" placeholder="描述你的情况，我来帮你逐条核对…"></textarea>
+          <button id="serviceChatSend" class="primary" type="button">发送<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="composer-meta">
+          <div class="model-select" id="serviceModelSelect">
+            <button id="serviceModelBtn" class="model-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="model-dot"></span>
+              <span id="serviceModelLabel">自动选择</span>
+              <span class="model-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="serviceModelMenu" class="model-menu" role="listbox" hidden></div>
+          </div>
+          <span class="model-note">只显示实测可用模型</span>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-rules" hidden>
+        <div id="svcRuleList"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-materials" hidden>
+        <div id="svcMaterials"></div>
+      </div>
+    </section>
+
+    <!-- 规则库 -->
+    <section id="view-rules" class="view" hidden>
+      <div class="service-head"><div><div class="breadcrumb">工具 / 规则库</div><h2>规则库与上传</h2><p>上传规范性文件，解析为条款并生成 Skill；上传只更新规则版本，不改变左侧菜单。</p></div></div>
+      <p class="source-disclaimer">查看已发布规则、导入资料的核验状态及适用范围。导入核验供查阅，自动预检按已发布规则执行。</p>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" multiple accept=".docx,.pdf,.md,.txt,.html">
+        <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4M8 8l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5v4h15v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <strong>拖拽文件到这里，或点击选择</strong>
+        <span>支持 .docx / .pdf / .md / .txt / .html，单文件 ≤ 20MB</span>
+      </div>
+      <details class="atomgit">
+        <summary>AtomGit 发布配置（token 只存本机）</summary>
+        <div class="facts-grid">
+          <label class="field"><span>owner</span><input id="agOwner" placeholder="如 xuhuaxiao"></label>
+          <label class="field"><span>repo</span><input id="agRepo" placeholder="如 milk_folk"></label>
+          <label class="field"><span>branch</span><input id="agBranch" value="main"></label>
+          <label class="field wide"><span>access token</span><input id="agToken" type="password" placeholder="只存 sessionStorage，不写入仓库"></label>
+        </div>
+        <div class="actions"><button id="checkAtomgit" class="ghost" type="button">检查连接</button><span class="hint" id="atomgitHint">未配置时，文件只保存在本地 rules/ 目录。</span></div>
+      </details>
+      <div class="list" id="ruleList"></div>
+      <div class="upload-log" id="uploadLog"></div>
+    </section>
+
+    <!-- 依据来源 -->
+    <section id="view-sources" class="view" hidden>
+      <div class="service-head"><div><div class="breadcrumb">工具 / 依据来源</div><h2>公开资料与适用范围</h2><p>查找航空航天学院的综测、评优、奖学金与保研资料。</p></div></div>
+      <div class="source-filters" aria-label="筛选公开资料">
+        <label class="field"><span>搜索资料</span><input id="sourceQuery" type="search" placeholder="例如 综测、保研、竞赛库"></label>
+        <label class="field"><span>发布日期</span><select id="sourceYear"><option value="">全部年份</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2021">2021</option></select></label>
+        <label class="field"><span>主题</span><select id="sourceTopic"><option value="">全部主题</option><option>综合素质测评</option><option>荣誉称号</option><option>优秀学生奖学金</option><option>国家奖学金</option><option>国家励志奖学金</option><option>校级奖学金</option><option>专项奖项</option><option>保研推免</option><option>学业竞赛</option><option>科研活动</option></select></label>
+      </div>
+      <p class="source-disclaimer" id="sourceNote" aria-live="polite"></p>
+      <div class="source-list" id="sourceList"></div>
+      <details class="source-more" id="sourceLegacy"><summary>其他校院依据与历史链接</summary><div class="source-list" id="sourceLegacyList"></div></details>
+    </section>
+
+    <!-- 导出 -->
+    <section id="view-export" class="view" hidden>
+      <div class="service-head"><div><div class="breadcrumb">工具 / 导出</div><h2>导出</h2><p>导出当前判定报告、结果 JSON、规则包 JSON。</p></div></div>
+      <div class="actions">
+        <button id="exportMd" class="primary" type="button">导出报告 .md</button>
+        <button id="exportJson" class="ghost" type="button">导出结果 .json</button>
+        <button id="exportPack" class="ghost" type="button">导出规则包 .json</button>
+      </div>
+      <pre class="export-preview" id="exportPreview">导出预览会显示在这里。</pre>
+    </section>
+
+    <!-- 管理员审核工作台 -->
+    <section id="view-admin" class="view" hidden>
+      <div class="service-head"><div><div class="breadcrumb">管理 / 审核工作台</div><h2>规则文件审核</h2><p>上传文件按审核流程处理。官网批量导入的文件可在「导入资料核验」查看原文与结论。</p></div><span id="adminCount" class="badge">0 条待审核</span></div>
+      <div class="actions">
+        <button class="ghost" data-admin-filter="imports" type="button">导入资料核验</button>
+        <button class="ghost" data-admin-filter="pending" type="button">待审核</button>
+        <button class="ghost" data-admin-filter="approved" type="button">已通过</button>
+        <button class="ghost" data-admin-filter="ready" type="button">条款待核验</button>
+        <button class="ghost" data-admin-filter="published" type="button">已发布</button>
+        <button class="ghost" data-admin-filter="users" type="button">账号管理</button>
+        <button class="ghost" data-admin-filter="all" type="button">全部</button>
+      </div>
+      <p class="hint" id="adminImportNotice" hidden>核验结论供查阅。自动预检需另行验证条件，并按服务发布。</p>
+      <div class="admin-list" id="adminList"></div>
+      <div id="adminUsers" hidden>
+        <div class="actions">
+          <input id="adminUserSearch" class="search" placeholder="搜索用户名 / 邮箱 / 昵称 / 学院">
+          <button class="ghost" type="button" id="adminUserRefresh">刷新</button>
+          <span class="hint" id="adminUserHint">停用或改密会立即踢掉该账号的在线会话。</span>
+        </div>
+        <div class="admin-list" id="adminUserList"></div>
+      </div>
+      <div class="admin-feedback-block" id="adminFeedback"></div>
+      <pre class="export-preview" id="adminLog">操作日志会显示在这里。</pre>
+    </section>
+
+    <footer class="footer">资格预检，非审批结果；每条结论附条款依据，最终认定以学校主管部门为准。</footer>
+  </main>
+</div>
+
+  <!-- 原始奶蛙宠物包：Shadow DOM 内保留完整动作、拖动与头像互动 -->
+  <div id="petSourceHost" hidden></div>
+</div>
+
+<script src="./assets/js/data.js?v=20261201-rm5"></script>
+<script src="./assets/js/services.js?v=20261201-rm5"></script>
+<script src="./assets/js/sources.js"></script>
+<script src="./assets/js/official-sources.js?v=20261201-rm5"></script>
+<script src="./shared/engine-core.js?v=20261201-rm5"></script>
+<script src="./assets/js/engine.js?v=20261201-rm5"></script>
+<script src="./assets/js/scholarship.js?v=20261201-rm5"></script>
+<script src="./assets/js/vendor/markdown-it-15.0.3.min.js"></script>
+<script src="./assets/js/vendor/katex-0.19.1/katex.min.js"></script>
+<script src="./assets/js/chat-markdown.js?v=20261201-rm5"></script>
+<script src="./assets/js/agent-client.js?v=20261201-rm5"></script>
+<script src="./assets/js/conversations.js?v=20261201-rm5"></script>
+<script src="./assets/js/app.js?v=20261201-rm5"></script>
+<script src="./assets/js/avatar-switch.js?v=20261201-rm5"></script>
+<script src="./assets/js/pet-source.js?v=20261201-rm5"></script>
+</body>
+</html>
+

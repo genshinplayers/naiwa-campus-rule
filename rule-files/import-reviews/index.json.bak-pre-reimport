@@ -1,0 +1,228 @@
+[
+  {
+    "rule_id": "关于-2026-年校庆期间校级奖学金评奖工作的通知-9f451b",
+    "version": "20261128130914-6812e3-source-review1",
+    "title": "关于 2026 年校庆期间校级奖学金评奖工作的通知",
+    "service": "school-scholarship",
+    "status": "verified",
+    "scope": "全校 · 2026 年校庆批次",
+    "note": "已对照学生处正文和本地归档附件，核对 40 项奖学金、航院本科名额、限制条件及报送材料。附件 6 列出非海外本科生的志愿服务及排名门槛。研究生名额表首行沿用 2021 年标题，内表写 2026 年建议方案，具体研究生名额需以校方确认版为准。",
+    "url": "https://xsc.xmu.edu.cn/info/1017/109042.htm",
+    "links": [],
+    "previous_version": "20261128130914-6812e3"
+  },
+  {
+    "rule_id": "创新学分认定-转发教务处通知-2024-届毕业班-57377b",
+    "version": "20261128130811-b364e0-source-review1",
+    "title": "创新学分认定（转发教务处通知，2024 届毕业班）",
+    "service": "credit-transfer",
+    "status": "reference",
+    "scope": "海洋与地球学院转发 · 2024 届本科毕业班",
+    "note": "原草稿错用了大创结题通知。已换为创新学分原通知，核对申请、学院审核和冲抵流程。2024 届的时间窗及旧竞赛库供历史查阅。",
+    "url": "https://coe.xmu.edu.cn/info/2321/122550.htm",
+    "links": [],
+    "previous_version": "20261128130811-b364e0"
+  },
+  {
+    "rule_id": "数学科学学院本科课程重修实施细则-厦大数学-2016-13-号-9e5aed",
+    "version": "20261128130708-7e8cc9-source-review1",
+    "title": "数学科学学院本科课程重修实施细则（厦大数学〔2016〕13 号）",
+    "service": "exam-adjustment",
+    "status": "reference",
+    "scope": "数学科学学院 · 自 2016–2017 学年第二学期施行的文件",
+    "note": "已核对八条正文，包括重修对象、申请及毕业前安排。文件限数学科学学院，当前是否仍适用须以该院最新安排为准。",
+    "url": "https://math.xmu.edu.cn/info/1079/7769.htm",
+    "links": [],
+    "previous_version": "20261128130708-7e8cc9"
+  },
+  {
+    "rule_id": "厦门大学课程免修流程-教务处-52bab6",
+    "version": "20261128130605-e83367-source-review1",
+    "title": "厦门大学课程免修流程（教务处）",
+    "service": "exam-adjustment",
+    "status": "partial",
+    "scope": "教务处 · 方案内／方案外课程免修",
+    "note": "官网正文提供两个流程图。原草稿误把页脚等内容抽成条款；已移除这些条款。流程图下载返回验证页，办理步骤尚未核验。",
+    "url": "https://jwc.xmu.edu.cn/info/2161/62771.htm",
+    "links": [],
+    "previous_version": "20261128130605-e83367"
+  },
+  {
+    "rule_id": "厦门大学信息公开-学生奖学金-助学金-学费减免-助学贷款-勤工俭学管理规定-2aab17",
+    "version": "20261128130546-68e529-source-review1",
+    "title": "厦门大学信息公开：学生奖学金、助学金、学费减免、助学贷款、勤工俭学管理规定",
+    "service": "",
+    "status": "reference",
+    "scope": "学校信息公开 · 政策索引",
+    "note": "页面是多个资助政策的索引。已标为目录参考，移除导航类草稿条款。办理条件应以链接中的具体文件为准。",
+    "url": "https://gk.xmu.edu.cn/xxgkml/xsglfwxx/xsjxj_zxj_xfjm_zxdk_qgjxdsqyglgd.htm",
+    "links": [],
+    "previous_version": "20261128130546-68e529"
+  },
+  {
+    "rule_id": "经济学科-2026-下半年校级奖学金评奖通知-9d1fbe",
+    "version": "20261128130502-affb1c-source-review1",
+    "title": "经济学科 2026 下半年校级奖学金评奖通知",
+    "service": "school-scholarship",
+    "status": "partial",
+    "scope": "经济学科 · 2026 年下半年校级奖学金",
+    "note": "已核对院内批次公告。名额、评分细则和材料另有附件，下载返回验证页。经济学科安排只用于本学科。",
+    "url": "https://soe.xmu.edu.cn/info/1861/1066935.htm",
+    "links": [],
+    "previous_version": "20261128130502-affb1c"
+  },
+  {
+    "rule_id": "新闻传播学院-2026-下半年本科生优秀学生奖学金评奖通知-a05fe2",
+    "version": "20261128130359-55061c-source-review1",
+    "title": "新闻传播学院 2026 下半年本科生优秀学生奖学金评奖通知",
+    "service": "excellent-student-scholarship",
+    "status": "reference",
+    "scope": "新闻传播学院 · 2026 年下半年 · 本科生",
+    "note": "原草稿仅提取前两部分。已用完整院级通知重建摘录，补上评审与材料安排。历史批次的表单和日期按官网原通知核对。",
+    "url": "https://comm.xmu.edu.cn/info/2231/68682.htm",
+    "links": [],
+    "previous_version": "20261128130359-55061c"
+  },
+  {
+    "rule_id": "法学院本科生校级奖学金评审实施细则-62197b",
+    "version": "20261128130316-dd1d01-source-review1",
+    "title": "法学院本科生校级奖学金评审实施细则",
+    "service": "school-scholarship",
+    "status": "reference",
+    "scope": "法学院 · 2017 年公布 · 本科二年级及以上",
+    "note": "已核对 30 条院级细则，原草稿只生成 27 段；正文包括成绩、创新实践、评审、公示和申诉，当前批次须另看法学院通知。",
+    "url": "https://law.xmu.edu.cn/info/2121/292021.htm",
+    "links": [],
+    "previous_version": "20261128130316-dd1d01"
+  },
+  {
+    "rule_id": "管理学院本科生综合素质考核条例等评奖评优修订文件-631c96",
+    "version": "20261128130213-59cb6c-source-review1",
+    "title": "管理学院本科生综合素质考核条例等评奖评优修订文件",
+    "service": "comprehensive-assessment",
+    "status": "partial",
+    "scope": "管理学院 · 2023 年修订公告",
+    "note": "已核对发布公告。具体的综测分值和评奖规则在附件，下载返回验证页。保留公告和附件说明，暂缺附件内容核验。",
+    "url": "https://sm.xmu.edu.cn/info/2605/44564.htm",
+    "links": [],
+    "previous_version": "20261128130213-59cb6c"
+  },
+  {
+    "rule_id": "航空航天学院-2026-年评优工作通知-含-2025-版综测-PDF-78d4b5",
+    "version": "20261128130137-f28ed4-source-review1",
+    "title": "航空航天学院 2026 年评优工作通知（含 2025 版综测 PDF）",
+    "service": "comprehensive-assessment",
+    "status": "verified",
+    "scope": "航空航天学院 · 2026 年下半年评优 · 本科生与研究生",
+    "note": "原草稿错用了候选公示。已换回正式评优通知，核对发布后 5 日内登记意向、荣誉称号兼得限制与欠费要求。本科综测按该批次附件核对，精确截止及班级要求由院级群通知补充。",
+    "url": "https://aerospace.xmu.edu.cn/info/2763/64594.htm",
+    "links": [
+      {
+        "label": "该批次本科综测附件 PDF",
+        "url": "https://aerospace.xmu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1547319849&wbfileid=3E9319239707B1A395ECAECF0AAD7B44"
+      }
+    ],
+    "previous_version": "20261128130137-f28ed4"
+  },
+  {
+    "rule_id": "航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法-2025-修订版-c9871d",
+    "version": "0.1-source-review1",
+    "title": "航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法（2025 修订版）",
+    "service": "comprehensive-assessment",
+    "status": "verified",
+    "scope": "航空航天学院 · 正式注册的全日制在校本科生 · 2025 修订版",
+    "note": "原草稿错用了联合培养招生。已用 2025 年 10 月独立发布的官方 PDF 重建，按原 PDF 页码核对适用对象、不得参评情形、学业成绩 70 分及综合表现上限 30 分。2026 年评优通知附带版本应按该批次核对。",
+    "url": "https://aerospace.xmu.edu.cn/info/2803/61224.htm",
+    "links": [
+      {
+        "label": "2025 年独立发布版 PDF",
+        "url": "https://aerospace.xmu.edu.cn/virtual_attach_file.vsb?afc=inNUDsLRTkLRvZnszLanR9PM4-DMzlZiUzv8LRvaMRr2UlU0gihFp2hmCIa0LSyiLYyPoSyYn7L4M4NDUzrVoRNbozL4U4V2UN7ZMllbL4fFMl-4nN7ZolrFM4NPM49Jv2nto4OeoDVTvth4v2VmQShXptQ0g4-ZLRL0Mm7YLmUJqdbnx&oid=1547319849&tid=2803&nid=61224&e=.pdf"
+      }
+    ],
+    "previous_version": "0.1"
+  },
+  {
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1",
+    "title": "厦门大学本科生学籍管理规定（含转专业、缓考、重修、免修）",
+    "service": "transfer-major",
+    "status": "reference",
+    "scope": "厦门大学 · 2005 年学籍管理规定 · 历史文件",
+    "note": "已核对学校院系网站转载的历史文本及其施行日期。现行转专业、缓考、重修和免修要求须分别以最新教务规定及当年通知为准。",
+    "url": "https://eed.xmu.edu.cn/info/1005/1258.htm",
+    "links": [],
+    "previous_version": "0.1"
+  },
+  {
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1",
+    "title": "厦门大学本科生学分认定和转换管理办法（厦大教〔2022〕23 号）",
+    "service": "credit-transfer",
+    "status": "verified",
+    "scope": "厦门大学 · 校级本科生课程学分认定与转换",
+    "note": "已核对厦大教〔2022〕23 号的正式 PDF 文本，覆盖适用对象、申请条件、材料与审核流程。具体受理时间和材料仍看学生所在单位通知。",
+    "url": "https://gk.xmu.edu.cn/virtual_attach_file.vsb?afc=SnlLzinRCiMz74ollUYU49bU4UaoRUriLlCsUm7YozGsoz70gihFp2hmCIa0oSyaMky8LYyYnlCiMzvDoRn2MNWfnmnVMN-iMln2LmnRMmMFnmNbnzCbMmVFozTVLmUJv2nto4OeoD6KgDTJQty0LzGDMSyYMzL8LSbw62I8c&e=.pdf&nid=25341&tid=1065",
+    "links": [],
+    "previous_version": "0.1"
+  },
+  {
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1",
+    "title": "厦门大学校级奖学金（本科生）评审办法（2022 修订，厦大学〔2022〕99 号）",
+    "service": "school-scholarship",
+    "status": "verified",
+    "scope": "厦门大学 · 校级奖学金 · 普通全日制本科二年级及以上",
+    "note": "已核对 19 条校级办法，自 2023 年 9 月 1 日施行。具体奖项附加限制、申报名额、窗口和报送渠道需结合当批通知及附件。",
+    "url": "https://xsc.xmu.edu.cn/info/1014/26711.htm",
+    "links": [],
+    "previous_version": "0.1"
+  },
+  {
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1",
+    "title": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法（2019 修订，厦大学〔2019〕45 号）",
+    "service": "financial-aid",
+    "status": "reference",
+    "scope": "厦门大学 · 2019 年修订 · 全日制本科生",
+    "note": "已核对学校学生处正文。认定标准、程序与动态管理见原文；当前学年认定时间、材料和受理渠道以当年通知为准。",
+    "url": "https://xsc.xmu.edu.cn/info/1051/12819.htm",
+    "links": [],
+    "previous_version": "0.1"
+  },
+  {
+    "rule_id": "厦门大学本科生国家奖学金-国家励志奖学金管理暂行办法-2020-修订-4bd083",
+    "version": "0.1-source-review1",
+    "title": "厦门大学本科生国家奖学金、国家励志奖学金管理暂行办法（2020 修订）",
+    "service": "national-scholarship",
+    "status": "reference",
+    "scope": "厦门大学 · 2020 年修订 · 原文标明适用 2020 级及以后学生",
+    "note": "原草稿抓的是政策目录。已换为学生处正式原文，保留校级制度供查阅。申请门槛及例外需和现行专项办法及学院当期通知核对。",
+    "url": "https://xsc.xmu.edu.cn/info/1014/9350.htm",
+    "links": [],
+    "previous_version": "0.1"
+  },
+  {
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1",
+    "title": "厦门大学本科生优秀学生奖学金评定暂行管理办法（厦大学〔2013〕19 号）",
+    "service": "excellent-student-scholarship",
+    "status": "reference",
+    "scope": "厦门大学 · 本科优秀学生奖学金 · 校级基础文件",
+    "note": "原草稿错抓了 2023 年评奖通知。已换为厦大学〔2013〕19 号原文，核对奖项分类、兼得限制与奖励条件。名额、校院通知和当期截止时间单独核对。",
+    "url": "https://xsc.xmu.edu.cn/info/1014/9402.htm",
+    "links": [],
+    "previous_version": "0.1"
+  },
+  {
+    "rule_id": "厦门大学学生表彰奖励暂行规定-厦大学-2013-18-号-297723",
+    "version": "0.1-source-review1",
+    "title": "厦门大学学生表彰奖励暂行规定（厦大学〔2013〕18 号）",
+    "service": "honor-title",
+    "status": "reference",
+    "scope": "厦门大学 · 全日制在校本科生和研究生 · 校级基础文件",
+    "note": "原草稿抓的是政策目录。已换为厦大学〔2013〕18 号原文，核对个人、集体荣誉及评选框架。当期荣誉评选资格和流程仍按具体批次通知。",
+    "url": "https://xsc.xmu.edu.cn/info/1014/9394.htm",
+    "links": [],
+    "previous_version": "0.1"
+  }
+]

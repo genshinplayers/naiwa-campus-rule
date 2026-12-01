@@ -1,0 +1,17 @@
+[Unit]
+Description=Naiwa Campus Rule Assistant
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/naiwa-campus-rule
+Environment=PORT=8787
+Environment=NODE_ENV=production
+EnvironmentFile=-/opt/naiwa-campus-rule/.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+User=ubuntu
+
+[Install]
+WantedBy=multi-user.target

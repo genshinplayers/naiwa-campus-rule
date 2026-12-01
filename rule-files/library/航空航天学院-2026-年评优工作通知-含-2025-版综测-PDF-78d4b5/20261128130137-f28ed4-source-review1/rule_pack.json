@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "航空航天学院-2026-年评优工作通知-含-2025-版综测-PDF-78d4b5",
+  "title": "航空航天学院 2026 年评优工作通知（含 2025 版综测 PDF）",
+  "matter_type": "unknown",
+  "service_id": "comprehensive-assessment",
+  "issuer": "",
+  "version": "20261128130137-f28ed4-source-review1",
+  "effective_from": "2026-11-28",
+  "effective_to": null,
+  "status": "review",
+  "source": {
+    "file": "source.md",
+    "sha256": "c1b5448c9dd1cac95737071230797c1388d06089062f0302c0b4ec8c8d65a04e",
+    "url": "https://aerospace.xmu.edu.cn/info/2763/64594.htm"
+  },
+  "clauses": [
+    {
+      "clause_id": "C-01",
+      "article": "",
+      "heading": "各位同学：",
+      "text": "各位同学：\n2026年下半年评优工作已启动。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-02",
+      "article": "",
+      "heading": "一、本、研荣誉称号",
+      "text": "一、本、研荣誉称号\n符合评选条件、有意向申请荣誉称号的同学请及时(本通知起发布5日内)向班级负责人登记报名意向。院级细化的评优通知近期将在班级群发布，有意向申请的同学务必关注消息。报名的同学结合院级通知于7月底-8月初（具体时间详见院级细化通知，逾期不候）按通知要求准备申报材料提交给各班级负责人。各班级按要求做好拟推荐候选人评选排序、拟推荐上会审议名单的班级公示等，并完成拟推荐名单报送。\n学校通知链接：《关于组织开展2026-2027学年评优工作的通知》https://xsc.xmu.edu.cn/info/1017/111052.htm\n备注：\n评选实行申请制，凡符合条件的学生均可提出申请，由于学生本人在申请过程中的疏漏造成其未获评优的，由学生本人负责。\n本科生报名评奖评优的同学需按学院评奖评优文件的要求提前做好综测计算。\n评选工作中“优秀三好学生”“三好学生”“优秀学生干部”不能同时兼得，只能获得其中一项。\n根据学校通知要求，尚欠学费的学生，均不得参加本次评优（请申请人务必提前核实自己是否有欠费）。\n请有意向申请同学务必及时关注班级的相关消息，注意报名时间节点。\n评选中未尽事宜，由团总支相关学生负责人负责沟通解释。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-03",
+      "article": "",
+      "heading": "二、评优文件",
+      "text": "二、评优文件\n航院：见附件，修订版评奖评优文件\n萨院：详见https://sbd.xmu.edu.cn/info/1058/9199.htm",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-04",
+      "article": "",
+      "heading": "三、评优联系人",
+      "text": "三、评优联系人\n（一）本科生学生负责人\n团总支（航院）：夏祎晗, 邮箱：[官网联系信息];\n（二）研究生学生负责人\n团总支（航院）：林扬超, 邮箱：[官网联系信息]; 张佳晟，邮箱：[官网联系信息]\n团总支（萨院）：孙国强，邮箱：[官网联系信息]\n附件：修订版评奖评优文件\n院学生工作组\n2026年7月29日",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    }
+  ],
+  "conflicts": [],
+  "alternatives": [],
+  "extracted_by": "source-review",
+  "llm_error": null,
+  "scope": {
+    "description": "航空航天学院 · 2026 年下半年评优 · 本科生与研究生"
+  }
+}

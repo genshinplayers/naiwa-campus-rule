@@ -1,0 +1,18 @@
+{
+  "name": "naiwa-campus-rule-assistant",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "校园事务规则助手：上传规范性文件，自动解析为规则包与 Skill，并在前端做五态资格预检",
+  "scripts": {
+    "start": "node server/index.js",
+    "export": "node scripts/export-builtin.mjs",
+    "import:sources": "node scripts/import-sources.mjs",
+    "publish": "node scripts/publish-atomgit.mjs",
+    "test": "node tools/test-engine.mjs && node tools/test-agent.mjs && node tools/test-agent-client.mjs",
+    "test:agent": "node tools/test-agent.mjs && node tools/test-agent-client.mjs && node tools/test-chat-stream.mjs && node tools/eval-agent.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

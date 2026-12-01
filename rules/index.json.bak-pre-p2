@@ -1,0 +1,196 @@
+{
+  "updated_at": "2026-11-27T15:45:47.995Z",
+  "rules": [
+    {
+      "rule_id": "关于-2026-年校庆期间校级奖学金评奖工作的通知-9f451b",
+      "title": "关于 2026 年校庆期间校级奖学金评奖工作的通知",
+      "version": "20261128130914-6812e3-source-review1",
+      "status": "review",
+      "service_id": "school-scholarship",
+      "clause_count": 6,
+      "path": "rule-files/library/关于-2026-年校庆期间校级奖学金评奖工作的通知-9f451b/20261128130914-6812e3-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:09:14.116Z"
+    },
+    {
+      "rule_id": "创新学分认定-转发教务处通知-2024-届毕业班-57377b",
+      "title": "创新学分认定（转发教务处通知，2024 届毕业班）",
+      "version": "20261128130811-b364e0-source-review1",
+      "status": "review",
+      "service_id": "credit-transfer",
+      "clause_count": 5,
+      "path": "rule-files/library/创新学分认定-转发教务处通知-2024-届毕业班-57377b/20261128130811-b364e0-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:08:11.094Z"
+    },
+    {
+      "rule_id": "数学科学学院本科课程重修实施细则-厦大数学-2016-13-号-9e5aed",
+      "title": "数学科学学院本科课程重修实施细则（厦大数学〔2016〕13 号）",
+      "version": "20261128130708-7e8cc9-source-review1",
+      "status": "review",
+      "service_id": "exam-adjustment",
+      "clause_count": 9,
+      "path": "rule-files/library/数学科学学院本科课程重修实施细则-厦大数学-2016-13-号-9e5aed/20261128130708-7e8cc9-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:07:08.070Z"
+    },
+    {
+      "rule_id": "厦门大学课程免修流程-教务处-52bab6",
+      "title": "厦门大学课程免修流程（教务处）",
+      "version": "20261128130605-e83367-source-review1",
+      "status": "review",
+      "service_id": "exam-adjustment",
+      "clause_count": 0,
+      "path": "rule-files/library/厦门大学课程免修流程-教务处-52bab6/20261128130605-e83367-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:06:05.011Z"
+    },
+    {
+      "rule_id": "厦门大学信息公开-学生奖学金-助学金-学费减免-助学贷款-勤工俭学管理规定-2aab17",
+      "title": "厦门大学信息公开：学生奖学金、助学金、学费减免、助学贷款、勤工俭学管理规定",
+      "version": "20261128130546-68e529-source-review1",
+      "status": "review",
+      "service_id": "",
+      "clause_count": 0,
+      "path": "rule-files/library/厦门大学信息公开-学生奖学金-助学金-学费减免-助学贷款-勤工俭学管理规定-2aab17/20261128130546-68e529-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:05:46.387Z"
+    },
+    {
+      "rule_id": "经济学科-2026-下半年校级奖学金评奖通知-9d1fbe",
+      "title": "经济学科 2026 下半年校级奖学金评奖通知",
+      "version": "20261128130502-affb1c-source-review1",
+      "status": "review",
+      "service_id": "school-scholarship",
+      "clause_count": 4,
+      "path": "rule-files/library/经济学科-2026-下半年校级奖学金评奖通知-9d1fbe/20261128130502-affb1c-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:05:02.113Z"
+    },
+    {
+      "rule_id": "新闻传播学院-2026-下半年本科生优秀学生奖学金评奖通知-a05fe2",
+      "title": "新闻传播学院 2026 下半年本科生优秀学生奖学金评奖通知",
+      "version": "20261128130359-55061c-source-review1",
+      "status": "review",
+      "service_id": "excellent-student-scholarship",
+      "clause_count": 6,
+      "path": "rule-files/library/新闻传播学院-2026-下半年本科生优秀学生奖学金评奖通知-a05fe2/20261128130359-55061c-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:03:59.094Z"
+    },
+    {
+      "rule_id": "法学院本科生校级奖学金评审实施细则-62197b",
+      "title": "法学院本科生校级奖学金评审实施细则",
+      "version": "20261128130316-dd1d01-source-review1",
+      "status": "review",
+      "service_id": "school-scholarship",
+      "clause_count": 31,
+      "path": "rule-files/library/法学院本科生校级奖学金评审实施细则-62197b/20261128130316-dd1d01-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:03:16.495Z"
+    },
+    {
+      "rule_id": "管理学院本科生综合素质考核条例等评奖评优修订文件-631c96",
+      "title": "管理学院本科生综合素质考核条例等评奖评优修订文件",
+      "version": "20261128130213-59cb6c-source-review1",
+      "status": "review",
+      "service_id": "comprehensive-assessment",
+      "clause_count": 6,
+      "path": "rule-files/library/管理学院本科生综合素质考核条例等评奖评优修订文件-631c96/20261128130213-59cb6c-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:02:13.471Z"
+    },
+    {
+      "rule_id": "航空航天学院-2026-年评优工作通知-含-2025-版综测-PDF-78d4b5",
+      "title": "航空航天学院 2026 年评优工作通知（含 2025 版综测 PDF）",
+      "version": "20261128130137-f28ed4-source-review1",
+      "status": "review",
+      "service_id": "comprehensive-assessment",
+      "clause_count": 4,
+      "path": "rule-files/library/航空航天学院-2026-年评优工作通知-含-2025-版综测-PDF-78d4b5/20261128130137-f28ed4-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T13:01:37.006Z"
+    },
+    {
+      "rule_id": "航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法-2025-修订版-c9871d",
+      "title": "航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法（2025 修订版）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "comprehensive-assessment",
+      "clause_count": 22,
+      "path": "rule-files/library/航空航天学院本科生综合素质测评细则暨学生表彰奖励评定办法-2025-修订版-c9871d/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:58:50.950Z"
+    },
+    {
+      "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+      "title": "厦门大学本科生学籍管理规定（含转专业、缓考、重修、免修）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "transfer-major",
+      "clause_count": 60,
+      "path": "rule-files/library/厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:57:50.940Z"
+    },
+    {
+      "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+      "title": "厦门大学本科生学分认定和转换管理办法（厦大教〔2022〕23 号）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "credit-transfer",
+      "clause_count": 13,
+      "path": "rule-files/library/厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:56:50.927Z"
+    },
+    {
+      "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+      "title": "厦门大学校级奖学金（本科生）评审办法（2022 修订，厦大学〔2022〕99 号）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "school-scholarship",
+      "clause_count": 19,
+      "path": "rule-files/library/厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:55:50.919Z"
+    },
+    {
+      "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+      "title": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法（2019 修订，厦大学〔2019〕45 号）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "financial-aid",
+      "clause_count": 18,
+      "path": "rule-files/library/厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:54:50.908Z"
+    },
+    {
+      "rule_id": "厦门大学本科生国家奖学金-国家励志奖学金管理暂行办法-2020-修订-4bd083",
+      "title": "厦门大学本科生国家奖学金、国家励志奖学金管理暂行办法（2020 修订）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "national-scholarship",
+      "clause_count": 16,
+      "path": "rule-files/library/厦门大学本科生国家奖学金-国家励志奖学金管理暂行办法-2020-修订-4bd083/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:53:50.897Z"
+    },
+    {
+      "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+      "title": "厦门大学本科生优秀学生奖学金评定暂行管理办法（厦大学〔2013〕19 号）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "excellent-student-scholarship",
+      "clause_count": 18,
+      "path": "rule-files/library/厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:53:08.592Z"
+    },
+    {
+      "rule_id": "厦门大学学生表彰奖励暂行规定-厦大学-2013-18-号-297723",
+      "title": "厦门大学学生表彰奖励暂行规定（厦大学〔2013〕18 号）",
+      "version": "0.1-source-review1",
+      "status": "review",
+      "service_id": "honor-title",
+      "clause_count": 23,
+      "path": "rule-files/library/厦门大学学生表彰奖励暂行规定-厦大学-2013-18-号-297723/0.1-source-review1/rule_pack.json",
+      "updated_at": "2026-11-28T12:52:17.805Z"
+    },
+    {
+      "rule_id": "xmu-national-scholarship-2026",
+      "title": "2026 年下半年国家奖学金、国家励志奖学金",
+      "version": "2026.2",
+      "status": "active",
+      "matter_type": "scholarship",
+      "clause_count": 8,
+      "path": "rule-files/library/xmu-national-scholarship-2026/2026.2/rule_pack.json",
+      "skill_path": "skills/xmu-national-scholarship-2026/SKILL.md",
+      "source": "rule-files/library/xmu-national-scholarship-2026/2026.2/source.docx"
+    }
+  ]
+}

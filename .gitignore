@@ -1,0 +1,38 @@
+# ---------- 依赖与构建 ----------
+node_modules/
+*.log
+
+# ---------- 密钥（绝不入库；.env.bak-* 里是真实 key，必须一起挡掉）----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+deploy/*.key
+deploy/*.pem
+deploy/*.tar.gz
+
+# ---------- 运行态上传与临时产物 ----------
+uploads/
+refs/
+spike/
+spike-out/
+_tmp*
+*.tmp-*
+
+# ---------- 用户数据（隐私）：只放行规则库与评测资产 ----------
+data/*
+!data/published-rules.json
+!data/agent/
+data/agent/*
+!data/agent/cases/
+!data/agent/catalogs/
+!data/agent/eval-baseline.json
+!data/agent/retrieval-gold.json
+
+# ---------- 原始材料（个人文件）----------
+要求.docx
+实践1-题目指导书(1).html
+奶蛙+*.docx
+dot-naiwa-0204.png
+_auth-test.html

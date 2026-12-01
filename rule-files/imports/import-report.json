@@ -1,0 +1,34 @@
+[
+  {
+    "id": "xsc-2026-school-scholarship",
+    "title": "关于 2026 年校庆期间校级奖学金评奖工作的通知",
+    "download": {
+      "id": "xsc-2026-school-scholarship",
+      "title": "关于 2026 年校庆期间校级奖学金评奖工作的通知",
+      "url": "https://xsc.xmu.edu.cn/info/1017/109042.htm",
+      "chosen_url": "https://xsc.xmu.edu.cn/info/1017/109042.htm",
+      "original": "rule-files/imports/xsc-2026-school-scholarship/original.html",
+      "content_type": "text/html",
+      "text_length": 2797,
+      "service_id": "school-scholarship",
+      "ok": true
+    },
+    "ingest": {
+      "id": "xsc-2026-school-scholarship",
+      "ok": true,
+      "status": 200,
+      "rule_id": "关于-2026-年校庆期间校级奖学金评奖工作的通知-9f451b",
+      "version": "20261128130914-6812e3",
+      "title": "关于 2026 年校庆期间校级奖学金评奖工作的通知",
+      "service_id": "school-scholarship",
+      "clauses": 5,
+      "skill_path": "skills/关于-2026-年校庆期间校级奖学金评奖工作的通知-9f451b/SKILL.md",
+      "pack_path": "rule-files/library/关于-2026-年校庆期间校级奖学金评奖工作的通知-9f451b/20261128130914-6812e3/rule_pack.json",
+      "original_path": "rule-files/inbox/1795871354114-关于 2026 年校庆期间校级奖学金评奖工作的通知.txt",
+      "local": true,
+      "commit_url": null,
+      "atomgit": null,
+      "extracted_by": "rules"
+    }
+  }
+]

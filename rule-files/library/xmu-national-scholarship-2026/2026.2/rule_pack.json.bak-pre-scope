@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "xmu-national-scholarship-2026",
+  "title": "2026 年下半年国家奖学金、国家励志奖学金",
+  "matter_type": "scholarship",
+  "issuer": "厦门大学航空航天学院团委",
+  "doc_no": "2026-09-19 通知",
+  "version": "2026.2",
+  "effective_from": "2026-09-19",
+  "effective_to": "2027-09-30",
+  "status": "active",
+  "source": {
+    "file": "rules/library/xmu-national-scholarship-2026/2026.2/source.docx",
+    "sha256": "notice"
+  },
+  "clauses": [
+    {
+      "clause_id": "C-02",
+      "article": "二、评审对象",
+      "heading": "评审对象",
+      "text": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+      "conditions": [
+        {
+          "cond_id": "C-02-a",
+          "subject": "grade_year",
+          "label": "二年级及以上",
+          "op": "gte",
+          "value": 2,
+          "unit": "年级",
+          "source": "user",
+          "applies_to": "both"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-03",
+      "article": "四、注意事项 2",
+      "heading": "国家奖学金排名",
+      "text": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+      "conditions": [
+        {
+          "cond_id": "C-03-a",
+          "subject": "academic_rank_percentile",
+          "label": "成绩排名前 10%",
+          "op": "lte",
+          "value": 10,
+          "unit": "%",
+          "source": "user",
+          "applies_to": "national"
+        }
+      ],
+      "exceptions": [
+        {
+          "exception_id": "C-03-ex1",
+          "when": [
+            {
+              "subject": "academic_rank_percentile",
+              "op": "lte",
+              "value": 30
+            },
+            {
+              "subject": "has_exceptional_evidence",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "then": "排名在前 10%–30% 且能提供突出表现证明，可按放宽条款参评"
+        }
+      ],
+      "checklist": [
+        {
+          "item": "突出表现证明材料（排名 10%–30% 时）",
+          "format": "原件+学院审查证明",
+          "channel": "学院审核盖章",
+          "required": false
+        }
+      ],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-04",
+      "article": "四、注意事项 3",
+      "heading": "国家励志奖学金排名",
+      "text": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+      "conditions": [
+        {
+          "cond_id": "C-04-a",
+          "subject": "academic_rank_percentile",
+          "label": "成绩排名前 50%",
+          "op": "lte",
+          "value": 50,
+          "unit": "%",
+          "source": "user",
+          "applies_to": "inspirational"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-05",
+      "article": "四、注意事项 2",
+      "heading": "课程合格",
+      "text": "申请者在校期间应修课程含往年应当重修的课程和全校性校选课全部合格（不包含辅修）。",
+      "conditions": [
+        {
+          "cond_id": "C-05-a",
+          "subject": "failed_courses_count",
+          "label": "应修课程全部合格",
+          "op": "eq",
+          "value": 0,
+          "unit": "门",
+          "source": "user",
+          "applies_to": "both"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [
+        {
+          "item": "成绩单（推优版本，一式一份）",
+          "format": "纸质",
+          "channel": "学生事务大厅打印",
+          "required": true
+        }
+      ],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-06",
+      "article": "四、注意事项 4",
+      "heading": "家庭经济困难认定",
+      "text": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+      "conditions": [
+        {
+          "cond_id": "C-06-a",
+          "subject": "family_financial_hardship",
+          "label": "已通过家庭经济困难认定",
+          "op": "eq",
+          "value": true,
+          "unit": "",
+          "source": "user",
+          "applies_to": "inspirational"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [
+        {
+          "item": "家庭经济困难认定结果",
+          "format": "电子",
+          "channel": "学工系统",
+          "required": true
+        }
+      ],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-07",
+      "article": "四、注意事项 5-6",
+      "heading": "兼得限制",
+      "text": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+      "conditions": [
+        {
+          "cond_id": "C-07-a",
+          "subject": "other_scholarship",
+          "label": "无冲突奖学金",
+          "op": "in",
+          "value": [
+            "none",
+            "wenqing",
+            "bendong",
+            "yanan"
+          ],
+          "unit": "",
+          "source": "user",
+          "applies_to": "both"
+        }
+      ],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-08",
+      "article": "四、注意事项 1",
+      "heading": "转专业",
+      "text": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [],
+      "deadline": null
+    },
+    {
+      "clause_id": "C-09",
+      "article": "三、工作进度",
+      "heading": "材料与时限",
+      "text": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。",
+      "conditions": [],
+      "exceptions": [],
+      "checklist": [
+        {
+          "item": "班级民主评议表（纸质一式一份）",
+          "format": "纸质",
+          "channel": "班级负责人",
+          "required": true
+        },
+        {
+          "item": "国家奖学金申请审批表（电子+纸质一式两份）",
+          "format": "电子/纸质",
+          "channel": "正反面打印",
+          "required": true
+        },
+        {
+          "item": "国家励志奖学金申请表（纸质一式一份）",
+          "format": "纸质",
+          "channel": "班级负责人",
+          "required": false
+        },
+        {
+          "item": "初审名单汇总表（电子）",
+          "format": "Excel",
+          "channel": "班级负责人",
+          "required": true
+        },
+        {
+          "item": "成绩单（推优版本）",
+          "format": "纸质",
+          "channel": "学生事务大厅",
+          "required": true
+        }
+      ],
+      "deadline": {
+        "window": "2026-09-19 至 2026-09-22 20:00",
+        "place": "各系团总支 / 学术部",
+        "note": "转专业同学另发一份到学术部邮箱"
+      }
+    }
+  ],
+  "conflicts": [],
+  "alternatives": [
+    {
+      "rule_id": "xmu-college-scholarship-2026",
+      "title": "院级 / 优秀学生奖学金",
+      "reason": "排名要求通常更宽，可先走院级通道"
+    }
+  ]
+}

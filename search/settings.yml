@@ -1,0 +1,34 @@
+use_default_settings:
+  engines:
+    keep_only:
+      - baidu
+      - bing
+
+general:
+  instance_name: "naiwa-campus-search"
+  debug: false
+
+server:
+  secret_key: "cff91ba9bdb9f227f9f6e7d61d2883e66cac006072feb42519356f5d836a78a3"
+  bind_address: "127.0.0.1"
+  port: 8888
+  limiter: false
+  public_instance: false
+  image_proxy: false
+
+search:
+  safe_search: 0
+  default_lang: "zh-CN"
+  formats:
+    - html
+    - json
+
+ui:
+  static_use_hash: true
+
+engines:
+  - name: baidu
+    disabled: false
+  - name: bing
+    disabled: false
+    base_url: https://cn.bing.com

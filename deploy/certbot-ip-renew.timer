@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Let's Encrypt IP certificate renewal twice daily
+
+[Timer]
+OnCalendar=*-*-* 03,15:17:00
+RandomizedDelaySec=1800
+Persistent=true
+Unit=certbot-ip-renew.service
+
+[Install]
+WantedBy=timers.target

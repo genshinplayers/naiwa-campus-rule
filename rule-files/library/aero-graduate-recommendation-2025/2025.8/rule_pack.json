@@ -1,0 +1,350 @@
+{
+ "schema_version": "1.0",
+ "status": "active",
+ "conflicts": [],
+ "alternatives": [],
+ "rule_id": "aero-graduate-recommendation-2025",
+ "title": "厦门大学航空航天学院推荐优秀应届本科毕业生免试攻读研究生工作实施办法（2025 年 7 月修订，2025.8 补全分值表与考核细则）",
+ "matter_type": "recommendation",
+ "issuer": "厦门大学航空航天学院",
+ "version": "2025.8",
+ "effective_from": "2025-07-01",
+ "effective_to": "2027-08-31",
+ "scope": {
+  "college": "航空航天学院",
+  "batch_year": null,
+  "batch": "2025—2027 年推免工作"
+ },
+ "source": {
+  "file": "assets/data/aero-recommend-2025.pdf",
+  "url": "",
+  "note": "官方 PDF 为扫描件，条款经 OCR 后人工校正明显识别错误",
+  "files": [
+   "厦门大学航空航天学院推荐优秀应届本科毕业生免试攻读硕士学位研究生.docx",
+   "航空航天学院推荐优秀应届本科毕业生免试攻读研究生学业竞赛等级认定库（2025年-2026年）.xls"
+  ]
+ },
+ "extraction_notes": "由 AI 从官方 PDF 抽取并结构化；条款序号与原文一致，数值以原文为准。 2025.8：按《实施办法（试行）》原文补全学业竞赛三档分值表（新增市赛/校赛 1/0.5/0），补齐科研成果、专利、综合表现、计分限制、竞赛级别认定口径；赛事级别以《学业竞赛等级认定库（2025年-2026年）》为准。",
+ "clauses": [
+  {
+   "clause_id": "R-01",
+   "article": "第八条 1",
+   "heading": "应届毕业生且无应修未修课程",
+   "text": "所有参加推免的学生应具备以下条件：1. 拥护中国共产党的领导，遵纪守法、德智体美劳全面发展、身心健康、学习成绩良好的应届本科毕业生，在参加推免当年（截止为推免工作报名时）没有应当修读而未修读、需要重修的课程（游泳课除外）。",
+   "conditions": [
+    {
+     "cond_id": "R-01-a",
+     "subject": "grade_year",
+     "label": "推免当年须为应届本科毕业生（大三按下一学年预检）",
+     "op": "gte",
+     "value": 3
+    },
+    {
+     "cond_id": "R-01-b",
+     "subject": "has_unretaken_courses",
+     "label": "没有应修未修、需要重修的课程",
+     "op": "eq",
+     "value": false
+    }
+   ],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-02",
+   "article": "第八条 2",
+   "heading": "无作弊记录与纪律处分",
+   "text": "2. 无任何考试作弊、剽窃他人学术成果记录。受过学校记过纪律处分以下（不含记过处分）的学生，推免工作开始（日期以学校发文为准，下同）前处分已解除的，不受原处分的影响。",
+   "conditions": [
+    {
+     "cond_id": "R-02-a",
+     "subject": "cheating_record",
+     "label": "无考试作弊、剽窃他人学术成果记录",
+     "op": "eq",
+     "value": false
+    },
+    {
+     "cond_id": "R-02-b",
+     "subject": "discipline_record",
+     "label": "无记过及以上处分（记过以下处分须在推免工作开始前已解除）",
+     "op": "in",
+     "value": [
+      "none",
+      "below_demerit_removed"
+     ]
+    }
+   ],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-03",
+   "article": "第八条 5",
+   "heading": "毕业后无出国留学或就业计划",
+   "text": "5. 本科毕业后无出国留学或参加就业的计划。",
+   "conditions": [
+    {
+     "cond_id": "R-03-a",
+     "subject": "post_grad_plan",
+     "label": "本科毕业后无出国留学或参加就业的计划",
+     "op": "eq",
+     "value": "none"
+    }
+   ],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-04",
+   "article": "第九条",
+   "heading": "学业成绩专业排名",
+   "text": "学业成绩的具体要求：专业排名为前 50%。",
+   "conditions": [
+    {
+     "cond_id": "R-04-a",
+     "subject": "academic_rank_percentile",
+     "label": "专业排名前 50%",
+     "op": "lte",
+     "value": 50,
+     "unit": "%"
+    }
+   ],
+   "exceptions": [
+    {
+     "exception_id": "R-04-ex1",
+     "when": [
+      {
+       "subject": "has_special_talent_certified",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "subject": "academic_rank_percentile",
+       "op": "lte",
+       "value": 70
+      }
+     ],
+     "then": "已通过特殊学术专长认定（三名以上本专业教授联名推荐并经学院专家审核），不受综合排名限制，学业成绩专业排名可放宽至前 70% [第十一条]"
+    }
+   ],
+   "checklist": [
+    {
+     "item": "三名以上本专业教授联名推荐信及科研成果、论文、竞赛证明（特殊专长通道）",
+     "format": "教授签字推荐信 + 成果原件",
+     "channel": "提交学院专家审核小组审核并公开答辩",
+     "only_on_exception": true,
+     "required": true
+    }
+   ],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-05",
+   "article": "第九条",
+   "heading": "外语水平",
+   "text": "外语水平的具体要求：全国大学英语四级（含网考）成绩>500 分，或六级（含网考）成绩>425 分，或 TOEFL（IBT）成绩>90 分（两年有效），或 GRE 成绩>204 分（五年有效），或雅思（学术类）>6.0 分（两年有效）。第一外语为其它语种的，需提供等同全国大学外语四、六级考试的成绩证明。外语成绩证明应于推免当年 8 月 31 日前获得。",
+   "conditions": [
+    {
+     "cond_id": "R-05-a",
+     "subject": "english_level",
+     "label": "外语水平达标（四级>500 / 六级>425 / 托福>90 / GRE>204 / 雅思>6.0）",
+     "op": "in",
+     "value": [
+      "cet4_500",
+      "cet6_425",
+      "toefl_90",
+      "gre_204",
+      "ielts_6",
+      "other_equivalent"
+     ]
+    }
+   ],
+   "exceptions": [
+    {
+     "exception_id": "R-05-ex1",
+     "when": [
+      {
+       "subject": "has_special_talent_certified",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "then": "已通过特殊学术专长认定，不受外语水平限制 [第十一条]"
+    }
+   ],
+   "checklist": [
+    {
+     "item": "外语成绩证明（须在推免当年 8 月 31 日前获得）",
+     "format": "成绩单原件或官方成绩截图",
+     "channel": "按学院推免通知提交",
+     "required": true
+    }
+   ],
+   "deadline": {
+    "window": "推免当年 8 月 31 日前",
+    "place": "学院推免工作小组（以当年通知为准）",
+    "note": "外语成绩证明、科研成果与竞赛获奖均以 8 月 31 日为截止"
+   }
+  },
+  {
+   "clause_id": "R-06",
+   "article": "第十一条",
+   "heading": "特殊学术专长通道",
+   "text": "对有特殊学术专长或具有突出的培养潜质而未达到本办法第九条规定的推免条件者，如满足以下条件之一，并由三名以上本专业教授联名推荐（需提供教授推荐信）的，学院结合学科特点，成立专家审核小组，对申请推免资格学生的科研创新成果、论文、竞赛获奖奖项及内容进行审核鉴定……通过认定后学生可以不受综合排名和外语水平限制，学业成绩专业排名可放宽至前 70%。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-07",
+   "article": "第十二条",
+   "heading": "重修成绩计分",
+   "text": "第十二条 在涉及成绩排名计算时，重修通过的成绩按 60 分（百分制）计算。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-08",
+   "article": "第十三条、第十五条",
+   "heading": "综合排名成绩构成",
+   "text": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-09",
+   "article": "第十七条 2",
+   "heading": "学业竞赛个人基准分（国际/全国、区域/省、市/校三档）",
+   "text": "根据竞赛等级（以学院年度公示为准），分别认定团队个人分数。国际/全国赛：一等奖 5 分、二等奖 4 分、三等奖 3 分；区域/省赛：一等奖 3 分、二等奖 2 分、三等奖 1 分；市赛/校赛：一等奖 1 分、二等奖 0.5 分、三等奖 0 分。……单项竞赛中的各级别赛事获奖（如国家级、省级、校级），不累计加分，取最高级别加分计算。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-10",
+   "article": "第十四条",
+   "heading": "学业成绩依据",
+   "text": "推免成绩以教学秘书出具并公示 3 天以上的入学以来主修专业 8 个学期的成绩为准。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-11",
+   "article": "第二十三条",
+   "heading": "推免诚信承诺书",
+   "text": "申请参加推免的学生应与学院签订推免诚信承诺书并履行相关承诺。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [
+    {
+     "item": "推免诚信承诺书",
+     "format": "签字原件",
+     "channel": "与学院签订",
+     "required": true
+    }
+   ],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-12",
+   "article": "",
+   "heading": "互联网+与挑战杯专项基准分",
+   "text": "获得中国国际大学生创新大赛（原中国国际“互联网+”大学生创新创业大赛）、“挑战杯”全国大学生课外学术科技作品竞赛、“挑战杯”中国大学生创业计划大赛奖项，按专项表认定团队个人分数：国际/全国赛特等奖（金奖）10 分、一等奖（银奖）8 分、二等奖（铜奖）6 分、三等奖 5 分；区域/省赛特等奖 5 分、一等奖 4 分、二等奖 3 分、三等奖 2 分；市赛/校赛特等奖 2 分、一等奖 1.5 分、二等奖 1 分、三等奖 0.5 分。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-13",
+   "article": "",
+   "heading": "科研成果计分（论文）",
+   "text": "科研成果占考核成绩 20%（满分 20 分），所有成果须提交专家考核小组认定，截止推免当年 8 月 31 日。以第一作者在 SCI（一区、二区、三区）发表论文加 10 分；SCI（四区）、EI 期刊加 5 分；其他北大核心期刊加 3 分。论文所属权须为厦门大学；共同一作（不含导师）按总加分数除以共同作者数；发表指已出版或具有录用通知书。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-14",
+   "article": "",
+   "heading": "科研成果计分（专利与软著）",
+   "text": "获得国家发明专利授权，第一作者加 5 分；发明专利获得公开号、实用新型专利获授权、软件著作权授权，第一作者加 1 分。此项每位同学累计加分上限为 10 分。专利（著作权）所有权须为厦门大学。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-15",
+   "article": "",
+   "heading": "省部级科研成果奖计分",
+   "text": "获得省部级以上科研成果奖、发明奖，排名第一加 6 分，排名第二加 4 分，排名第三加 2 分，排名第四、第五加 1 分，排名第五以后不加分，此项累计上限 6 分。学生前面如有教师，计算学生排名时相应前移一位。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-16",
+   "article": "",
+   "heading": "研发实践课程计分",
+   "text": "参加本学院重点推荐的研发实践课程且考核优秀的同学加 3 分。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-17",
+   "article": "",
+   "heading": "本科期间综合表现计分",
+   "text": "综合表现占考核成绩 20%（满分 20 分）。被评为国家级（以国务院、教育部、共青团中央公章为准）优秀三好学生、优秀团员、“自强之星”等荣誉称号，加 10 分；被评为省级（以省教育厅、团省委、省政府等公章为准）优秀三好学生、优秀学生干部、优秀团员、优秀团支部书记等荣誉称号，加 5 分；被评为校级及以上的同类荣誉称号按校级标准计分。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-18",
+   "article": "",
+   "heading": "学业竞赛计分限制",
+   "text": "单项奖、优秀奖等不在《学业竞赛等级认定库（2025年-2026年）》内的奖项不予加分。同一单项竞赛中的各级别赛事获奖不累计，取最高级别；既设单项奖又设团体奖且团体奖仅依据单项奖评定的，只计单项奖。除顶级重点赛事库外，同质化赛事累计不超过 3 项，第三项计分权重为 0.5。校级赛事不设指导老师认定加分，直接按基准分加分，且最多可选两项参与加分。单人得分原则上不超过个人基准分 200%，突破须公开答辩并公示。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-19",
+   "article": "",
+   "heading": "竞赛级别认定口径",
+   "text": "竞赛级别以竞赛主办单位级别（以获奖证书公章及教育部等部门认定为准）与参赛对象范围划分：主办单位为教育部、共青团中央、各专业学位教育教学指导委员会、各专业方向主要一级学会且参赛对象为全国的，认定为国际/全国性赛事；主办单位为省级政府及教育部门、专业学会且参赛对象为某行政区或区域内多个行政区的，认定为区域/省级赛事；主办单位为某高等学校且参赛对象为某高校或多个高校学生的，认定为市/校级赛事。主办单位不在上述范围的，以学院当年度认定的等级为准。学院已发布认定库的，以认定库所列级别为准。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  },
+  {
+   "clause_id": "R-20",
+   "article": "",
+   "heading": "竞赛团队个人加分认定",
+   "text": "每位同学的加分以竞赛直接指导教师统一认定分数为准，并出具加分细则公示。指导教师按竞赛等级与获奖名次判定每人可得分数，乘以实际参赛人数（不超过赛事规定人数上限）为团队总得分；再由指导教师按贡献与表现认定每人最终得分并签字公示。团队人数以实际参赛人数为准，年度认定以学院公示为准。",
+   "conditions": [],
+   "exceptions": [],
+   "checklist": [],
+   "deadline": null
+  }
+ ]
+}

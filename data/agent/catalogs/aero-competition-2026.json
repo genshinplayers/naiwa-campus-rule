@@ -1,0 +1,1665 @@
+{
+ "catalog_id": "aero-competition-catalog-2026",
+ "title": "航空航天学院推荐优秀应届本科毕业生免试攻读研究生学业竞赛等级认定库（2025年-2026年）",
+ "source_file": "航空航天学院推荐优秀应届本科毕业生免试攻读研究生学业竞赛等级认定库（2025年-2026年）.xls",
+ "issuer": "厦门大学航空航天学院",
+ "effective_from": "2025",
+ "effective_to": "2026",
+ "count": 108,
+ "note": "赛事级别以本库为准；库内没有的赛事按学院当年度认定等级处理，不得套用其他赛事分值。",
+ "items": [
+  {
+   "no": "1",
+   "name": "国际遗传工程机器大赛(iGEM Competition)",
+   "aliases": [
+    "iGEM Competition",
+    "国际遗传工程机器大赛",
+    "国际遗传工程机器大赛(iGEM Competition)"
+   ],
+   "level": "international",
+   "level_raw": "国际级",
+   "level_note": "",
+   "organizer": "美国麻省理工学院&iGEM_HQ",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "无",
+   "group": "本科生组"
+  },
+  {
+   "no": "2",
+   "name": "国际空中机器人大赛（亚太赛）",
+   "aliases": [
+    "亚太赛",
+    "国际空中机器人大赛",
+    "国际空中机器人大赛（亚太赛）"
+   ],
+   "level": "international",
+   "level_raw": "国际级",
+   "level_note": "",
+   "organizer": "中国民航局；中国科技部；中国工信部； 美国无人机系统学会、中国航空学会、北京航空航天大学",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "3",
+   "name": "IEEE IRHOCS国际机器人实作竞赛",
+   "aliases": [
+    "IEEE IRHOCS国际机器人实作竞赛"
+   ],
+   "level": "international",
+   "level_raw": "国际级",
+   "level_note": "",
+   "organizer": "IEEE",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "国赛",
+   "group": "机器人篮球赛"
+  },
+  {
+   "no": "4",
+   "name": "美国大学生数学建模竞赛",
+   "aliases": [
+    "美国大学生数学建模竞赛"
+   ],
+   "level": "international",
+   "level_raw": "省级(2019年之前)、国际级(2019年及之后)",
+   "level_note": "省级(2019年之前)、国际级(2019年及之后)",
+   "organizer": "美国数学及其应用联合会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "MCM/ICM"
+  },
+  {
+   "no": "5",
+   "name": "中国国际太阳能十项全能竞赛（SD China）",
+   "aliases": [
+    "SD China",
+    "中国国际太阳能十项全能竞赛",
+    "中国国际太阳能十项全能竞赛（SD China）"
+   ],
+   "level": "international",
+   "level_raw": "国际级",
+   "level_note": "",
+   "organizer": "中国国家能源局、美国能源局主办，财政部、住房和城乡建设部联合主办，团中央学校部支持，北京大学承办",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "厦大&Team Bretagne联合队电气组"
+  },
+  {
+   "no": "6",
+   "name": "天池大数据竞赛 FashionAI全球挑战赛——服饰关键点定位大赛决赛",
+   "aliases": [
+    "天池大数据竞赛 FashionAI全球挑战赛——服饰关键点定位大赛决赛"
+   ],
+   "level": "international",
+   "level_raw": "国际级",
+   "level_note": "",
+   "organizer": "阿里云天池",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "无规定",
+   "group": "无"
+  },
+  {
+   "no": "7",
+   "name": "全国大学生数学竞赛",
+   "aliases": [
+    "全国大学生数学竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国数学会普及工作委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "预赛/校赛",
+   "group": "非数学类"
+  },
+  {
+   "no": "8",
+   "name": "高教社杯全国大学生数学建模竞赛",
+   "aliases": [
+    "高教社杯全国大学生数学建模竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "全国大学生数学建模竞赛组委会",
+   "scale": "1478支队伍",
+   "award_design": "省赛一等奖203队，二等奖338队",
+   "qualifier": "省赛",
+   "group": "本科组"
+  },
+  {
+   "no": "9",
+   "name": "中国国际飞行器设计挑战赛暨科研类航空航天模型锦标赛",
+   "aliases": [
+    "中国国际飞行器设计挑战赛暨科研类航空航天模型锦标赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部、国家体育总局、中国航空运动协会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "区域",
+   "group": "限时载运空投"
+  },
+  {
+   "no": "10",
+   "name": "中国研究生未来飞行器创新大赛",
+   "aliases": [
+    "中国研究生未来飞行器创新大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部学位与研究生教育发展中心、中国科协青少年科技中心、国际宇航联合会、中国航天基金会、中国宇航学会、中国航空学会主办、欧盟QB50立方星低热层大气探测委员会中国无线电协会业余无线电管理委员会联合",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛",
+   "group": "无"
+  },
+  {
+   "no": "11",
+   "name": "中航工业杯——第三届国际无人机创新大奖赛",
+   "aliases": [
+    "中航工业杯——第三届国际无人机创新大奖赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国航空工业集团公司，中国航空学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "创意赛"
+  },
+  {
+   "no": "12",
+   "name": "全国大学生“恩智浦”杯智能汽车竞赛（2019年之前）",
+   "aliases": [
+    "2019年之前",
+    "全国大学生“恩智浦”杯智能汽车竞赛",
+    "全国大学生“恩智浦”杯智能汽车竞赛（2019年之前）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校自动化类教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "华南赛/省赛/校赛",
+   "group": "摄像头组"
+  },
+  {
+   "no": "13",
+   "name": "全国大学生“恩智浦”杯智能汽车竞赛（2019年及之后）",
+   "aliases": [
+    "2019年及之后",
+    "全国大学生“恩智浦”杯智能汽车竞赛",
+    "全国大学生“恩智浦”杯智能汽车竞赛（2019年及之后）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校自动化类教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "华南赛/省赛/校赛",
+   "group": "四轮"
+  },
+  {
+   "no": "14",
+   "name": "第四届全国虚拟仪器大赛",
+   "aliases": [
+    "第四届全国虚拟仪器大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国仪器仪表学会；教育部高等学校仪器科学与技术教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛",
+   "group": "创意孵化组等"
+  },
+  {
+   "no": "15",
+   "name": "“台达杯”高校自动化设计大赛",
+   "aliases": [
+    "“台达杯”高校自动化设计大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "由教育部高等学校自动化类专业教学指导委员会、中国自动化学会、工业与信息化职业教育教学指导委员会自动化专业指导委员会主办，台达集团承办的自动化应用领域的创新型科技竞赛",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛",
+   "group": "智能设备、智能机械手、智能生产制造"
+  },
+  {
+   "no": "16",
+   "name": "“唐辉电子”杯第三届中国智能仪器仪表设计大赛",
+   "aliases": [
+    "“唐辉电子”杯第三届中国智能仪器仪表设计大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国仪器仪表学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛",
+   "group": "无"
+  },
+  {
+   "no": "17",
+   "name": "西门子杯中国智能制造挑战赛",
+   "aliases": [
+    "西门子杯中国智能制造挑战赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校自动化专业教学指导分委员会（以下简称\"自动化教指委\"）、西门子（中国）有限公司（以下简称\"西门子\"）和中国系统仿真学会（以下简称\"仿真学会\"）联合主办的",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛/华东赛",
+   "group": "硬件组/虚拟仿真组/产品全生命周期管理方向/创新研发类赛项"
+  },
+  {
+   "no": "18",
+   "name": "“三菱电机杯”全国大学生电气自动化大赛",
+   "aliases": [
+    "“三菱电机杯”全国大学生电气自动化大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "三菱电机自动化（中国）有限公司",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "决赛/初赛",
+   "group": "激光打印机组"
+  },
+  {
+   "no": "19",
+   "name": "中国国际大学生创新大赛（原中国国际“互联网+”大学生创新创业大赛）",
+   "aliases": [
+    "中国国际大学生创新大赛",
+    "中国国际大学生创新大赛（原中国国际“互联网+”大学生创新创业大赛）",
+    "原中国国际“互联网+”大学生创新创业大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部与有关部委和省级人民政府",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛/校赛",
+   "group": "创意组/初创组/成长组/青年红色筑梦之旅赛道"
+  },
+  {
+   "no": "20",
+   "name": "“挑战杯”大学生课外学术科技作品竞赛",
+   "aliases": [
+    "“挑战杯”大学生课外学术科技作品竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "共青团中央、教育部、中国科协、全国学联",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛/校赛",
+   "group": "无"
+  },
+  {
+   "no": "21",
+   "name": "“创青春”全国大学生创业大赛",
+   "aliases": [
+    "“创青春”全国大学生创业大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "共青团中央、教育部、中国科协、全国学联",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛/校赛",
+   "group": "无"
+  },
+  {
+   "no": "22",
+   "name": "全国大学生电子设计竞赛",
+   "aliases": [
+    "全国大学生电子设计竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等教育司、工业和信息化部人事教育司",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛/校赛",
+   "group": "信号类等"
+  },
+  {
+   "no": "23",
+   "name": "全国大学生机器人大赛RoboMaster赛事",
+   "aliases": [
+    "全国大学生机器人大赛RoboMaster赛事"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "共青团中央、全国学联秘书处",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "分区赛、踢馆赛、竞技赛、总决赛",
+   "group": "无"
+  },
+  {
+   "no": "24",
+   "name": "全国大学生机器人大赛Robocon赛事",
+   "aliases": [
+    "全国大学生机器人大赛Robocon赛事"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "共青团中央、全国学联秘书处",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "南/北部赛、总决赛",
+   "group": "无"
+  },
+  {
+   "no": "25",
+   "name": "中国机器人大赛暨RoboCup公开赛",
+   "aliases": [
+    "中国机器人大赛暨RoboCup公开赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国自动化学会机器人竞赛工作委员会；RoboCup中国委员会；科技部高技术研究发展中心",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "篮球机器人仿真机器人项目"
+  },
+  {
+   "no": "26",
+   "name": "“软银机器人杯”中国机器人技能大赛",
+   "aliases": [
+    "“软银机器人杯”中国机器人技能大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国人工智能学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "无",
+   "group": "机器人高尔夫球项目"
+  },
+  {
+   "no": "27",
+   "name": "中美青年创客大赛",
+   "aliases": [
+    "中美青年创客大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中华人民共和国教育部、中国留学服务中心、清华大学",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "全国决赛/区域赛",
+   "group": "无"
+  },
+  {
+   "no": "28",
+   "name": "MathorCup高校数学建模挑战赛（2023年及之前）",
+   "aliases": [
+    "2023年及之前",
+    "MathorCup高校数学建模挑战赛",
+    "MathorCup高校数学建模挑战赛（2023年及之前）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国优选法统筹法与经济数学研究会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "",
+   "name": "MathorCup数学应用挑战赛",
+   "aliases": [
+    "MathorCup数学应用挑战赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国优选法统筹法与经济数学研究会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "华东赛",
+   "group": "无"
+  },
+  {
+   "no": "29",
+   "name": "全国大学生机械创新竞赛",
+   "aliases": [
+    "全国大学生机械创新竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "全国大学生机械创新设计大赛组委会；教育部高等学校机械基础课程教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "国赛/省赛/校赛",
+   "group": "智能家居组、助老机械组"
+  },
+  {
+   "no": "30",
+   "name": "全国虚拟仪器大赛",
+   "aliases": [
+    "全国虚拟仪器大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国仪器仪表学会；教育部高等学校仪器科学与技术教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛",
+   "group": "创意孵化组等"
+  },
+  {
+   "no": "31",
+   "name": "“华为杯”中国大学生智能设计竞赛",
+   "aliases": [
+    "“华为杯”中国大学生智能设计竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国人工智能学会、教育部高等学校计算机类专业教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "本科组"
+  },
+  {
+   "no": "32",
+   "name": "全国大学生嵌入式芯片与系统设计竞赛暨全国大学生智能互联创新大赛",
+   "aliases": [
+    "全国大学生嵌入式芯片与系统设计竞赛暨全国大学生智能互联创新大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校电子信息类专业教学指导委员会、中国电子教育学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛",
+   "group": "本科组"
+  },
+  {
+   "no": "33",
+   "name": "中国大学生材料热处理知识与技能大赛",
+   "aliases": [
+    "中国大学生材料热处理知识与技能大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校材料类专业教学指导委员会、中国热处理行业协会、中国机械工程学会热处理分会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛",
+   "group": "无"
+  },
+  {
+   "no": "34",
+   "name": "中国大学生计算机设计大赛",
+   "aliases": [
+    "中国大学生计算机设计大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部大学计算机课程教学指导委员会、中国大学生计算机设计大赛组织委员会",
+   "scale": "国赛/省赛/校赛",
+   "award_design": "（以下为进入决赛的队伍占比）一等奖：7%-10%，二等奖：30%，三等奖：50%",
+   "qualifier": "国赛/省赛/校赛",
+   "group": "人工智能类"
+  },
+  {
+   "no": "35",
+   "name": "中国高校计算机大赛——大数据挑战赛",
+   "aliases": [
+    "中国高校计算机大赛——大数据挑战赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校计算机类专业教学指导委员会、教育部高等学校软件工程专业教学指导委员会、教育部高等学校大学计算机课程教学指导委员会、全国高等学校计算机教育研究会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "决赛/复赛/初赛/预选赛",
+   "group": "本科组"
+  },
+  {
+   "no": "36",
+   "name": "全国大学生移动应用创新大赛（CMAIT）",
+   "aliases": [
+    "CMAIT",
+    "全国大学生移动应用创新大赛",
+    "全国大学生移动应用创新大赛（CMAIT）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国教育电视台、光明日报社、中国互联网协会、宿豫区人民政府、长治国家高新技术产业开发区",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "分区赛",
+   "group": "无"
+  },
+  {
+   "no": "37",
+   "name": "“TI杯”全国大学生电子设计竞赛",
+   "aliases": [
+    "“TI杯”全国大学生电子设计竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等教育司、工业和信息化部人事教育司",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "国赛/省赛/校赛",
+   "group": "C题-自动循迹小车等、H题-模拟电磁曲射炮等"
+  },
+  {
+   "no": "38",
+   "name": "中国（国际）传感器创新创业大赛",
+   "aliases": [
+    "中国传感器创新创业大赛",
+    "中国（国际）传感器创新创业大赛",
+    "国际"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国仪器仪表学会 教育部高等学校仪器类专业教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "华南赛",
+   "group": "创新应用类别"
+  },
+  {
+   "no": "39",
+   "name": "“航空工业杯”国际无人飞行器创新大奖赛",
+   "aliases": [
+    "“航空工业杯”国际无人飞行器创新大奖赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国航空工业集团公司、浙江省人民政府、中国航空学会、保利集团联合主办，航空大世界科技文化有限公司、浙江省安吉县人民政府、中国航空学会无人驾驶航空器系统专门委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "无",
+   "group": "固定翼第一视角"
+  },
+  {
+   "no": "40",
+   "name": "全国高校密码数学挑战赛",
+   "aliases": [
+    "全国高校密码数学挑战赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校数学类专业教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "预选赛",
+   "group": ""
+  },
+  {
+   "no": "41",
+   "name": "全国大学生创新方法应用大赛",
+   "aliases": [
+    "全国大学生创新方法应用大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部创新方法教学指导分委员会、中国高校创新创业学院联盟、中国创造学会、全国高校创新方法应用大赛组委会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "决赛终评/网络初评/学校推荐",
+   "group": "技术创新类"
+  },
+  {
+   "no": "42",
+   "name": "中国国际飞行器设计挑战赛暨科研类航空航天模型公开赛",
+   "aliases": [
+    "中国国际飞行器设计挑战赛暨科研类航空航天模型公开赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "国家体育总局航空无线电模型运动管理中心、中国航空运动协会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "科技创新评比、电动滑翔机（P21B）大学组团体"
+  },
+  {
+   "no": "43",
+   "name": "全国大学生工程实践与创新能力大赛（原全国大学生工程训练综合能力竞赛）",
+   "aliases": [
+    "全国大学生工程实践与创新能力大赛",
+    "全国大学生工程实践与创新能力大赛（原全国大学生工程训练综合能力竞赛）",
+    "原全国大学生工程训练综合能力竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等教育司、教育部工程训练教学指导委员会、全国大学生工程训练综合能力竞赛组委会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "国赛/省赛/校赛",
+   "group": "“S”组、“8”字型赛道、智能物料搬运、智能配送无人机、飞行器设计仿真"
+  },
+  {
+   "no": "44",
+   "name": "“英飞凌杯”全国高校无人机设计应用大赛",
+   "aliases": [
+    "“英飞凌杯”全国高校无人机设计应用大赛"
+   ],
+   "level": "regional",
+   "level_raw": "区域级",
+   "level_note": "",
+   "organizer": "英飞凌科技（中国）有限公司",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "决赛/复赛/初赛",
+   "group": "无"
+  },
+  {
+   "no": "45",
+   "name": "“中国电机工程学会杯”全国大学生电工数学建模竞赛",
+   "aliases": [
+    "“中国电机工程学会杯”全国大学生电工数学建模竞赛"
+   ],
+   "level": "regional",
+   "level_raw": "区域级",
+   "level_note": "",
+   "organizer": "中国电机工程学会电工数学专委会主办",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "本科组"
+  },
+  {
+   "no": "46",
+   "name": "福建省大学生数学竞赛",
+   "aliases": [
+    "福建省大学生数学竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省数学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛",
+   "group": "非数学类"
+  },
+  {
+   "no": "47",
+   "name": "福建省大学生合泰单片机应用设计竞赛",
+   "aliases": [
+    "福建省大学生合泰单片机应用设计竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省教育厅",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "复赛/初赛",
+   "group": "无"
+  },
+  {
+   "no": "48",
+   "name": "全国大学生物联网设计竞赛",
+   "aliases": [
+    "全国大学生物联网设计竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "教育部高等学校计算机类专业教学指导委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "复赛/初赛",
+   "group": "无"
+  },
+  {
+   "no": "49",
+   "name": "福建省高校大学生教育技术技能大赛",
+   "aliases": [
+    "福建省高校大学生教育技术技能大赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省高等教育学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛",
+   "group": "“3D设计”赛项"
+  },
+  {
+   "no": "50",
+   "name": "全国三维数字化创新设计大赛",
+   "aliases": [
+    "全国三维数字化创新设计大赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "中国图学学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛",
+   "group": "工业与工程设计赛项"
+  },
+  {
+   "no": "51",
+   "name": "福建省大学生程序设计竞赛",
+   "aliases": [
+    "福建省大学生程序设计竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省计算机学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "52",
+   "name": "全国大学生电子商务挑战赛",
+   "aliases": [
+    "全国大学生电子商务挑战赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省大学生电子商务“创新、创意及创业”挑战赛第八届竞赛组织委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛/校赛",
+   "group": "无"
+  },
+  {
+   "no": "53",
+   "name": "中国高校计算机网络技术挑战赛",
+   "aliases": [
+    "中国高校计算机网络技术挑战赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "教育部高等学校计算机类专业教学指导委员会、教育部高等学校软件工程专业教学指导委员会、教育部高等学校大学计算机课程教学指导委员会和全国高等学校计算机教育研究会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "资格赛/选拔赛/挑战赛",
+   "group": "创意系列(A)"
+  },
+  {
+   "no": "54",
+   "name": "“认证杯”数学中国数学建模网络挑战赛（第一阶段）",
+   "aliases": [
+    "“认证杯”数学中国数学建模网络挑战赛",
+    "“认证杯”数学中国数学建模网络挑战赛（第一阶段）",
+    "第一阶段"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "中国运筹学会计算系统生物学分会、内蒙古自治区数学学会、全球数学建模能力认证中心",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "本科组"
+  },
+  {
+   "no": "55",
+   "name": "五一数学建模竞赛",
+   "aliases": [
+    "五一数学建模竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "江苏省工业与应用数学学会、中国矿业大学、徐州市工业与应用数学学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "本科组"
+  },
+  {
+   "no": "56",
+   "name": "中青杯全国大学生数学建模竞赛",
+   "aliases": [
+    "中青杯全国大学生数学建模竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "吉林省科技教育学会、中青杯全国大学生数学建模竞赛组委会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "本科组"
+  },
+  {
+   "no": "57",
+   "name": "全国高校“人工智能+”大学生创新创业创造大赛",
+   "aliases": [
+    "全国高校“人工智能+”大学生创新创业创造大赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "全国大学生创新创业实践联盟、百度校园",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "初赛/复赛/决赛",
+   "group": ""
+  },
+  {
+   "no": "58",
+   "name": "“龙净杯”福建省机械创新设计大赛",
+   "aliases": [
+    "“龙净杯”福建省机械创新设计大赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省教育厅、福建省大学生机械创新竞赛组织委员会、福建省高等院校机械原理及机械设计教学研究会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛/校赛",
+   "group": "无"
+  },
+  {
+   "no": "59",
+   "name": "BOE创新挑战赛",
+   "aliases": [
+    "BOE创新挑战赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "京东方科技集团",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "华南赛/校赛",
+   "group": "无"
+  },
+  {
+   "no": "60",
+   "name": "厦门大学“景润杯”数学竞赛",
+   "aliases": [
+    "厦门大学“景润杯”数学竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学数学科学学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "理工组"
+  },
+  {
+   "no": "61",
+   "name": "厦门大学小型无人机技术创新竞赛",
+   "aliases": [
+    "厦门大学小型无人机技术创新竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "教务处； 航空航天学院",
+   "scale": "",
+   "award_design": "一等奖一名，二等奖两名，三等奖三名",
+   "qualifier": "否",
+   "group": "飞行器设计赛道、飞行仿真赛道、无人机FPV穿越赛道、目标识别与导航赛道"
+  },
+  {
+   "no": "62",
+   "name": "厦门大学空天文化节",
+   "aliases": [
+    "厦门大学空天文化节"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "共青团厦门大学委员会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "航空知识竞赛、飞行器设计大赛、手抛滑翔机、趣味纸飞机比赛、水火箭大赛等"
+  },
+  {
+   "no": "63",
+   "name": "厦门大学“NI杯”虚拟仪器设计大赛",
+   "aliases": [
+    "厦门大学“NI杯”虚拟仪器设计大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处/厦门大学航空航天学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "64",
+   "name": "厦门大学虚拟仪器设计大赛",
+   "aliases": [
+    "厦门大学虚拟仪器设计大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处，厦门大学航空航天学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "65",
+   "name": "厦门大学工业自动化挑战赛",
+   "aliases": [
+    "厦门大学工业自动化挑战赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处，厦门大学航空航天学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "66",
+   "name": "“挑战杯”厦门大学学生课外学术作品竞赛",
+   "aliases": [
+    "“挑战杯”厦门大学学生课外学术作品竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学共青团委员会、研究生院、教务处、科技处、社科处、现代教育技术与实践训练中心",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "决赛/复赛/初赛/立项",
+   "group": "无"
+  },
+  {
+   "no": "67",
+   "name": "厦门大学创客赛",
+   "aliases": [
+    "厦门大学创客赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "共青团员厦门大学委员会、福州美术学院创客中心",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "68",
+   "name": "厦门大学TI微控制器设计大赛",
+   "aliases": [
+    "厦门大学TI微控制器设计大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处和信科学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "无",
+   "group": "无"
+  },
+  {
+   "no": "69",
+   "name": "厦门大学“数字校园行”之电子设计大赛",
+   "aliases": [
+    "厦门大学“数字校园行”之电子设计大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "动手实践组、知识竞赛组"
+  },
+  {
+   "no": "70",
+   "name": "厦门大学机器人创意设计大赛",
+   "aliases": [
+    "厦门大学机器人创意设计大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "机器人/Arduino竞技组"
+  },
+  {
+   "no": "71",
+   "name": "厦门大学结构设计竞赛",
+   "aliases": [
+    "厦门大学结构设计竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处，厦门大学建筑与土木工程学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛/省赛",
+   "group": "专业组、非专业组"
+  },
+  {
+   "no": "72",
+   "name": "厦门大学大学物理竞赛",
+   "aliases": [
+    "厦门大学大学物理竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处、厦门大学物理科学与技术学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "73",
+   "name": "厦门大学节能减排社会实践与科技竞赛",
+   "aliases": [
+    "厦门大学节能减排社会实践与科技竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处、厦门大学、环境与生态学院、能源学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "74",
+   "name": "“飞豹杯”全国大学生航空航天知识竞赛",
+   "aliases": [
+    "“飞豹杯”全国大学生航空航天知识竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "中航工业集团第一飞机设计研究院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "75",
+   "name": "厦门大学智能制造挑战赛",
+   "aliases": [
+    "厦门大学智能制造挑战赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处，厦门大学航空航天学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "校赛",
+   "group": "无"
+  },
+  {
+   "no": "76",
+   "name": "厦门大学产品创新应用设计大赛",
+   "aliases": [
+    "厦门大学产品创新应用设计大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处、厦门大学航空航天学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "77",
+   "name": "“亿联网络”杯厦门大学嵌入式芯片与系统设计竞赛",
+   "aliases": [
+    "“亿联网络”杯厦门大学嵌入式芯片与系统设计竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "",
+   "group": ""
+  },
+  {
+   "no": "78",
+   "name": "厦门大学逻辑大赛",
+   "aliases": [
+    "厦门大学逻辑大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "初赛",
+   "group": ""
+  },
+  {
+   "no": "79",
+   "name": "厦门大学 RoboMaster 机甲大师赛",
+   "aliases": [
+    "厦门大学 RoboMaster 机甲大师赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处，厦门大学航空航天学院",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "无",
+   "group": "无"
+  },
+  {
+   "no": "80",
+   "name": "“金鹭杯”金工刀具知识竞赛",
+   "aliases": [
+    "“金鹭杯”金工刀具知识竞赛"
+   ],
+   "level": "college",
+   "level_raw": "院级",
+   "level_note": "",
+   "organizer": "厦门大学航空航天学院、厦门金鹭特种合金有限公司",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "否",
+   "group": "无"
+  },
+  {
+   "no": "81",
+   "name": "APMCM亚太地区大学生数学建模竞赛",
+   "aliases": [
+    "APMCM亚太地区大学生数学建模竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "北京图象图形学学会、亚太地区大学生数学建模竞赛组委会",
+   "scale": "782所高校2万8千多名学生报名参赛",
+   "award_design": "一等奖350支，二等1113支，三等奖2075支，成功参赛奖3477支",
+   "qualifier": "否",
+   "group": "本科组"
+  },
+  {
+   "no": "82",
+   "name": "全国大学生冰壶人工智能挑战赛",
+   "aliases": [
+    "全国大学生冰壶人工智能挑战赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "哈尔滨工业大学、中国仿真学会",
+   "scale": "18所高校的43个团队",
+   "award_design": "一等奖3个（冠军、亚军、季军），二等奖5个（第四名-第八名）",
+   "qualifier": "预选赛/初赛（小组赛）/决赛",
+   "group": "数字冰壶比赛"
+  },
+  {
+   "no": "83",
+   "name": "全国大学生生命科学创新创业大赛",
+   "aliases": [
+    "全国大学生生命科学创新创业大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "教育部高等学校生物技术、生物工程类专业教学指导委员会",
+   "scale": "302所高校，14000余名参赛学生，3687支队伍",
+   "award_design": "全国一等奖395项，二等奖544项，三等奖674项",
+   "qualifier": "初赛/公开决赛答辩",
+   "group": "创业组"
+  },
+  {
+   "no": "84",
+   "name": "“高教杯”全国大学生先进成图技术与产品信息建模创新大赛",
+   "aliases": [
+    "“高教杯”全国大学生先进成图技术与产品信息建模创新大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "全国大学生先进成图技术与产品信息建模创新大赛组委会、中国图学学会制图技术专业委员会、中国图学学会产品信息建模专业委员会",
+   "scale": "400余名参赛学生，80余支参赛队伍",
+   "award_design": "省级一等奖21个，二等奖35个，三等奖21个",
+   "qualifier": "国赛/省赛/校赛",
+   "group": "3D打印"
+  },
+  {
+   "no": "85",
+   "name": "首钢京唐杯全国大学生节能减排社会实践与科技竞赛",
+   "aliases": [
+    "首钢京唐杯全国大学生节能减排社会实践与科技竞赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "全国大学生节能减排社会实践与科技竞赛委员会",
+   "scale": "本届大赛实际参赛地区涵盖全国30个省份，参赛高校393所，正式申报作品4102件",
+   "award_design": "特等奖10件、一等奖72件、二等奖117件；此前，经专家网评及组织会评，669件作品被评为三等奖；105所院校获优秀组织奖。",
+   "qualifier": "是",
+   "group": "无"
+  },
+  {
+   "no": "86",
+   "name": "全国大学生英语竞赛（NECCS)",
+   "aliases": [
+    "NECCS",
+    "全国大学生英语竞赛",
+    "全国大学生英语竞赛（NECCS)"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "高等学校大学外语教学研究会",
+   "scale": "",
+   "award_design": "特等奖（1‰）/一等奖（5‰）/二等奖（30‰）/三等奖（50‰）",
+   "qualifier": "初赛/决赛",
+   "group": "C类"
+  },
+  {
+   "no": "87",
+   "name": "福建省高校大学生“一‘马’当先”知识竞赛",
+   "aliases": [
+    "福建省高校大学生“一‘马’当先”知识竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省委教育工委",
+   "scale": "全省各高校研究生、本科生、高职高专几万人参加初赛",
+   "award_design": "三个组别各设一等奖一名、二等奖两名、三等奖三名",
+   "qualifier": "校级选拔初赛/校级选拔决赛/省级选拔赛",
+   "group": "线上和线下答题"
+  },
+  {
+   "no": "88",
+   "name": "厦门大学“外研社·国才杯”写作大赛",
+   "aliases": [
+    "厦门大学“外研社·国才杯”写作大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处",
+   "scale": "160名参赛学生",
+   "award_design": "一等奖10人，二等奖16人，三等奖29人",
+   "qualifier": "初赛/决赛",
+   "group": "无"
+  },
+  {
+   "no": "89",
+   "name": "厦门大学“外研社·国才杯”阅读比赛",
+   "aliases": [
+    "厦门大学“外研社·国才杯”阅读比赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处",
+   "scale": "300名参赛学生",
+   "award_design": "一等奖10人，二等奖30人，三等奖40人",
+   "qualifier": "初赛/决赛",
+   "group": "无"
+  },
+  {
+   "no": "90",
+   "name": "毕马威全球思维挑战联赛厦门大学选拔赛",
+   "aliases": [
+    "毕马威全球思维挑战联赛厦门大学选拔赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学教务处",
+   "scale": "300名同学，60支队伍",
+   "award_design": "一等奖1个，二等奖2个",
+   "qualifier": "",
+   "group": ""
+  },
+  {
+   "no": "91",
+   "name": "三维数字化创新设计大赛",
+   "aliases": [
+    "三维数字化创新设计大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学",
+   "scale": "30多名参赛选手，10支队伍",
+   "award_design": "校一等奖3个，二等奖3个，三等奖4个",
+   "qualifier": "校赛",
+   "group": ""
+  },
+  {
+   "no": "92",
+   "name": "厦门大学化工技术经济知识竞赛",
+   "aliases": [
+    "厦门大学化工技术经济知识竞赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "厦门大学化学化工学院",
+   "scale": "376名参赛学生",
+   "award_design": "一等奖10人，二等奖20人，三等奖30人",
+   "qualifier": "否",
+   "group": "非专业组"
+  },
+  {
+   "no": "93",
+   "name": "中国大学生机械工程创新创意大赛（原中国大学生机械工程创新创意大赛-过程装备实践与创新赛、铸造工艺设计赛、材料热处理创新创业赛、起重机创意赛、智能创造大赛）",
+   "aliases": [
+    "中国大学生机械工程创新创意大赛",
+    "中国大学生机械工程创新创意大赛（原中国大学生机械工程创新创意大赛-过程装备实践与创新赛、铸造工艺设计赛、材料热处理创新创业赛、起重机创意赛、智能创造大赛）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国机械工程学会",
+   "scale": "本届大赛共收到来自全国25个省份、102所高校293个团队的报名。",
+   "award_design": "初赛一、二等奖90项 决赛一等奖1项，二等奖2项，三等奖5项",
+   "qualifier": "初赛/决赛",
+   "group": "本科组"
+  },
+  {
+   "no": "94",
+   "name": "“台达杯”国际高校绿色智造大赛",
+   "aliases": [
+    "“台达杯”国际高校绿色智造大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "由中国自动化学会主办，台达集团承办的自动化应用领域的绿色创新型科技竞赛",
+   "scale": "328所学校、963支队伍报名",
+   "award_design": "107支队伍入围决赛，2个特等奖、15个一等奖",
+   "qualifier": "校赛",
+   "group": "节能设备、绿色制造、绿色生活"
+  },
+  {
+   "no": "95",
+   "name": "全国大学生统计建模大赛",
+   "aliases": [
+    "全国大学生统计建模大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国统计教育学会",
+   "scale": "460所院校，5760支队伍",
+   "award_design": "省赛一等奖10%，二等奖20%，三等奖30%；全国赛一等奖10%，二等奖20%，三等奖70%",
+   "qualifier": "全国赛/省赛",
+   "group": "本科生组"
+  },
+  {
+   "no": "96",
+   "name": "智能空天飞行器创新创意大赛",
+   "aliases": [
+    "智能空天飞行器创新创意大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "哈尔滨工业大学",
+   "scale": "10余所高校的32组作品",
+   "award_design": "一等奖3个，二等奖6个，三等奖9个",
+   "qualifier": "初赛/决赛",
+   "group": "本科生组"
+  },
+  {
+   "no": "97",
+   "name": "福建省大学生智能汽车竞赛",
+   "aliases": [
+    "福建省大学生智能汽车竞赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "福建省自动化学会",
+   "scale": "",
+   "award_design": "",
+   "qualifier": "省赛",
+   "group": "四轮"
+  },
+  {
+   "no": "98",
+   "name": "海峡两岸女大学生创新创业大赛",
+   "aliases": [
+    "海峡两岸女大学生创新创业大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "福建省妇联；福建省教育厅；福建省科技厅；福建省人社厅",
+   "scale": "1563个项目",
+   "award_design": "各赛道金奖2名，银奖3名，铜奖5名",
+   "qualifier": "无",
+   "group": "无"
+  },
+  {
+   "no": "99",
+   "name": "中国飞行器设计创新大赛\n（2022年）",
+   "aliases": [
+    "2022年",
+    "中国飞行器设计创新大赛",
+    "中国飞行器设计创新大赛\n（2022年）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国航空学会",
+   "scale": "1478支队伍",
+   "award_design": "选拔赛（东部赛区）设一、二、三等奖。总决赛（国赛）设一、二、三等奖",
+   "qualifier": "无",
+   "group": "创新载重飞行"
+  },
+  {
+   "no": "",
+   "name": "中国大学生飞行器设计创新大赛\n（2023年及之后）",
+   "aliases": [
+    "2023年及之后",
+    "中国大学生飞行器设计创新大赛",
+    "中国大学生飞行器设计创新大赛\n（2023年及之后）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国航空学会",
+   "scale": "120余所院校，300支参赛团队，2000余名参赛人员",
+   "award_design": "选拔赛（东部赛区）设一、二、三等奖。总决赛（国赛）设一、二、三等奖",
+   "qualifier": "无",
+   "group": "创新载重飞行"
+  },
+  {
+   "no": "100",
+   "name": "国际先进机器人及仿真技术大赛（原国际水中机器人大赛）",
+   "aliases": [
+    "原国际水中机器人大赛",
+    "国际先进机器人及仿真技术大赛",
+    "国际先进机器人及仿真技术大赛（原国际水中机器人大赛）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国仿真学会",
+   "scale": "369所学校，1510个队伍",
+   "award_design": "一二三等奖",
+   "qualifier": "省赛、决赛",
+   "group": "27个组别，65个科目"
+  },
+  {
+   "no": "101",
+   "name": "“三菱电机杯”全国大学生电气与自动化大赛",
+   "aliases": [
+    "“三菱电机杯”全国大学生电气与自动化大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国自动化学会",
+   "scale": "全国",
+   "award_design": "一二三等奖",
+   "qualifier": "区域赛（初赛、决赛）、全国总决赛",
+   "group": "创新设计赛项"
+  },
+  {
+   "no": "102",
+   "name": "第九届“创青春”福建省青年创新创业大赛暨福建省第四届返乡大学生创新创业大赛",
+   "aliases": [
+    "第九届“创青春”福建省青年创新创业大赛暨福建省第四届返乡大学生创新创业大赛"
+   ],
+   "level": "provincial",
+   "level_raw": "省级",
+   "level_note": "",
+   "organizer": "共青团福建省委、中共福建省委网络安全和信息化委员会办公室、福建省人民政府台港澳事务办公室、福建省教育厅、福建省工业和信息化厅、福建省人力资源和社会保障厅、福建省水利厅、福建省农业农村厅、福建省商务厅、福建省文化和旅游厅、福建省广播影视集团、宁德市人民政府、兴业消费金融股份公司",
+   "scale": "省内1902个项目",
+   "award_design": "13个一等奖、26个二等奖、86个三等奖【一等奖1个（每组各1个）、二等奖26个（每组各2个）、三等奖86个（乡村振兴初创组50个，其余每组各3个）】",
+   "qualifier": "项目审查、复赛、决赛",
+   "group": "科技创新创新组、科技创新初创组、科技创新成长组，数字经济创新组、数字经济初创组、数字经济成长组，社会企业创新组、社会企业初创组、社会企业成长组，乡村振兴初创组、乡村振兴成长组、乡村振兴电商组，台湾青年创业组13个组别"
+  },
+  {
+   "no": "103",
+   "name": "中国机器人及人工智能大赛",
+   "aliases": [
+    "中国机器人及人工智能大赛"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "中国机器人及人工智能大赛组委会",
+   "scale": "全国",
+   "award_design": "国家级一等奖，二等奖，三等奖",
+   "qualifier": "省赛/全国初赛/全国总决赛",
+   "group": "创新赛、应用赛、挑战赛、竞技赛"
+  },
+  {
+   "no": "104",
+   "name": "“宁德时代杯”新能源创新大赛",
+   "aliases": [
+    "“宁德时代杯”新能源创新大赛"
+   ],
+   "level": "school",
+   "level_raw": "校级",
+   "level_note": "",
+   "organizer": "宁德时代、厦门大学",
+   "scale": "国内外",
+   "award_design": "金奖 银奖 铜奖",
+   "qualifier": "校赛",
+   "group": "无组别"
+  },
+  {
+   "no": "105",
+   "name": "SAE国际航空设计大赛（SAE Aero Design）",
+   "aliases": [
+    "SAE Aero Design",
+    "SAE国际航空设计大赛",
+    "SAE国际航空设计大赛（SAE Aero Design）"
+   ],
+   "level": "national",
+   "level_raw": "国家级",
+   "level_note": "",
+   "organizer": "美国汽车工程学会",
+   "scale": "75支队伍",
+   "award_design": "排名",
+   "qualifier": "无",
+   "group": "微型组/常规组/高级组"
+  },
+  {
+   "no": "",
+   "name": "月球基地2050国际创新大赛",
+   "aliases": [
+    "月球基地2050国际创新大赛"
+   ],
+   "level": "international",
+   "level_raw": "国际级",
+   "level_note": "",
+   "organizer": "中国宇航协会、哈尔滨工业大学、国际月球村协会",
+   "scale": "45个国家的189支队伍",
+   "award_design": "一二三等奖",
+   "qualifier": "无",
+   "group": "月球建筑/月球能源/月球机器人/月球交通与运输/宇航员生命与健康"
+  }
+ ]
+}
