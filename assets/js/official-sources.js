@@ -231,7 +231,7 @@ window.NW.OfficialSources = [
     ],
     "kind": "航院接收推免",
     "group_only": false,
-    "note": "接收报名和选拔，以航院本科生校内推荐资格计分另行核对。",
+    "note": "本通知列明接收报名和选拔安排。校内推荐计分见航空航天学院当届推荐细则。",
     "attachments": [],
     "versionYear": "2027"
   },
@@ -283,7 +283,7 @@ window.NW.OfficialSources = [
     ],
     "kind": "创新活动与学分",
     "group_only": false,
-    "note": "教务处大创项目申报通知。用于查参与机会，计分以航院当届细则为准。",
+    "note": "教务处通知列出大创项目申报机会。计分规则见航空航天学院当届推荐细则。",
     "attachments": [
       {
         "title": "2026年度第二批大创项目教师科研课题.xls",
@@ -388,7 +388,7 @@ window.NW.OfficialSources = [
     "date": "2026-03-11",
     "url": "https://aerospace.xmu.edu.cn/info/2803/62864.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "校级奖学金",
       "荣誉称号",
@@ -435,7 +435,7 @@ window.NW.OfficialSources = [
     "date": "2026-03-08",
     "url": "https://aerospace.xmu.edu.cn/info/2803/62814.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "综合素质测评",
       "校级奖学金",
@@ -451,7 +451,7 @@ window.NW.OfficialSources = [
     "date": "2026-03-06",
     "url": "https://xsc.xmu.edu.cn/info/1017/109042.htm",
     "level": "校级参考",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "校级奖学金",
       "专项奖项"
@@ -503,7 +503,7 @@ window.NW.OfficialSources = [
     "date": "2025-12-18",
     "url": "https://xsc.xmu.edu.cn/info/1017/108422.htm",
     "level": "校级参考",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "国家奖学金",
       "校级奖学金",
@@ -646,7 +646,7 @@ window.NW.OfficialSources = [
     "date": "2025-09-19",
     "url": "https://aerospace.xmu.edu.cn/info/2803/60934.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "校级奖学金",
       "荣誉称号"
@@ -661,7 +661,7 @@ window.NW.OfficialSources = [
     "date": "2025-09-18",
     "url": "https://xsc.xmu.edu.cn/info/1017/106912.htm",
     "level": "校级参考",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "优秀学生奖学金",
       "校级奖学金",
@@ -761,7 +761,7 @@ window.NW.OfficialSources = [
     ],
     "kind": "学校推荐推免",
     "group_only": false,
-    "note": "化学化工学院转载的学校文件（厦大教〔2025〕66 号）。摘录仅保留学校文件部分。",
+    "note": "化学化工学院转载了厦大教〔2025〕66 号文件。此处摘录学校文件正文。",
     "attachments": [],
     "versionYear": "2026"
   },
@@ -779,7 +779,7 @@ window.NW.OfficialSources = [
     ],
     "kind": "学业竞赛库",
     "group_only": false,
-    "note": "学校 2024 修订版竞赛库原件。用于核对入库和级别，航院推免认定须另查当届细则。",
+    "note": "学校 2024 年修订版竞赛库列出入库赛事及级别。推免认定按航空航天学院当届推荐细则执行。",
     "attachments": [
       {
         "title": "附件7.厦门大学本科生学业竞赛项目库（2024年修订）.pdf",
@@ -836,7 +836,7 @@ window.NW.OfficialSources = [
     "date": "2025-05-12",
     "url": "https://aerospace.xmu.edu.cn/info/2773/59764.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "荣誉称号",
       "专项奖项"
@@ -896,7 +896,7 @@ window.NW.OfficialSources = [
     "date": "2025-03-13",
     "url": "https://aerospace.xmu.edu.cn/info/2803/58933.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "校级奖学金",
       "专项奖项"
@@ -911,7 +911,7 @@ window.NW.OfficialSources = [
     "date": "2025-03-07",
     "url": "https://aerospace.xmu.edu.cn/info/2803/58903.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "综合素质测评",
       "校级奖学金",
@@ -927,7 +927,7 @@ window.NW.OfficialSources = [
     "date": "2025-03-06",
     "url": "https://xsc.xmu.edu.cn/info/1017/104131.htm",
     "level": "校级参考",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "校级奖学金",
       "专项奖项"
@@ -979,7 +979,7 @@ window.NW.OfficialSources = [
     "date": "2025-02-28",
     "url": "https://xsc.xmu.edu.cn/info/1017/104041.htm",
     "level": "校级参考",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "校级奖学金",
       "专项奖项"
@@ -1007,7 +1007,7 @@ window.NW.OfficialSources = [
     "date": "2025-02-28",
     "url": "https://aerospace.xmu.edu.cn/info/2803/58823.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "综合素质测评",
       "校级奖学金",
@@ -1107,7 +1107,7 @@ window.NW.OfficialSources = [
     "date": "2024-11-01",
     "url": "https://aerospace.xmu.edu.cn/info/2803/57623.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "国家奖学金",
       "国家励志奖学金",
@@ -1148,7 +1148,7 @@ window.NW.OfficialSources = [
     "date": "2024-09-14",
     "url": "https://aerospace.xmu.edu.cn/info/2803/55663.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "国家奖学金",
       "校级奖学金",
@@ -1216,7 +1216,7 @@ window.NW.OfficialSources = [
     "date": "2024-09-12",
     "url": "https://xsc.xmu.edu.cn/info/1017/101491.htm",
     "level": "校级参考",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "优秀学生奖学金",
       "校级奖学金",
@@ -1489,7 +1489,7 @@ window.NW.OfficialSources = [
     "date": "2024-03-08",
     "url": "https://aerospace.xmu.edu.cn/info/2803/55803.htm",
     "level": "院级",
-    "audience": "以通知适用范围为准",
+    "audience": "适用对象见通知正文",
     "tags": [
       "校级奖学金"
     ],
@@ -1523,7 +1523,7 @@ window.NW.OfficialSources = [
     ],
     "kind": "学校推荐推免",
     "group_only": false,
-    "note": "历史批次，发布日期早于原三年窗口，补充保留。",
+    "note": "历史批次通知，可用于对照历届申报安排。",
     "attachments": [
       {
         "title": "附件1.厦门大学2024年推免工作人员安全责任书.docx",

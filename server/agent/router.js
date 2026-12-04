@@ -12,9 +12,19 @@ const EXCLUDED = /原文|附件|下载|文件|查找.{0,5}通知|竞赛库|人�
 
 /* 与前端 app.js 的 asksScholarshipRule 保持一致：问的是制度条件，不是个人资格 */
 /* 上下文两道守卫：条数 + 字数。
- * 条数原本就截最近 8 条，但单条可以很长（学生粘贴一整份通知），
- * 总量不设上限时 prompt 会被撑爆、延迟飙升。这里对旧消息压缩、新消息给足。 */
-function budgetMessages(list, { maxItems = 8, headCap = 400, tailCap = 160, maxTotal = 1600 } = {}) {
+ * 2026-12-03 起默认放开为「完整上下文」：24 条 / 12000 字，单条 1200 字。
+ * 旧口径是 8 条 / 1600 字 / 400+160，第 8 条以前的内容全部丢弃——
+ * 多轮里「我大二、航院、专业前 10%」这类信息过两轮就没了，学生被迫重复交代，
+ * 而且同一会话前后两问可能落在不同的事实集上，答案自然对不上。
+ * 需要省 token 时设 NAIWA_CTX_FULL=0 退回旧口径。 */
+function budgetMessages(list, opts = {}) {
+  const full = String(process.env.NAIWA_CTX_FULL || '1') !== '0';
+  const {
+    maxItems = full ? 24 : 8,
+    headCap = full ? 1200 : 400,
+    tailCap = full ? 600 : 160,
+    maxTotal = full ? 12000 : 1600
+  } = opts;
   const src = (list || []).slice(-maxItems);
   const out = [];
   let total = 0;

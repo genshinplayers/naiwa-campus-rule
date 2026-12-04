@@ -38,7 +38,6 @@
       return request('GET', '/api/chat/conversations').then(function (res) {
         store.items = (res && res.items) || [];
         store.error = '';
-        if (store.activeId && !store.items.some(function (c) { return c.id === store.activeId; })) store.activeId = '';
         return store.items;
       }, function (err) {
         store.error = (err && err.message) || '会话列表读取失败';
@@ -50,22 +49,18 @@
     function open(id) {
       return request('GET', '/api/chat/conversations/' + encodeURIComponent(id)).then(function (res) {
         var conv = res && res.conversation;
-        if (!conv) return null;
-        store.activeId = conv.id;
+        if (conv && conv.id) store.activeId = conv.id;   /* 打开即活动，会话栏高亮才有依据 */
         return conv;
       });
     }
 
-    function persist(serviceId, messages) {
-      var body = { service_id: serviceId || '', messages: messages || [] };
-      if (store.activeId) return request('PUT', '/api/chat/conversations/' + encodeURIComponent(store.activeId), body).then(function (r) { return r && r.conversation; });
-      return request('POST', '/api/chat/conversations', { service_id: body.service_id }).then(function (r) {
-        store.activeId = r && r.conversation && r.conversation.id;
-        return request('PUT', '/api/chat/conversations/' + encodeURIComponent(store.activeId), body).then(function (r2) { return r2 && r2.conversation; });
-      });
+    function create(serviceId) {
+      return request('POST', '/api/chat/conversations', { service_id: serviceId }).then(function (res) { return res.conversation; });
     }
 
-    function startNew() { store.activeId = ''; return Promise.resolve(null); }
+    function save(id, serviceId, messages) {
+      return request('PUT', '/api/chat/conversations/' + encodeURIComponent(id), { service_id: serviceId, messages: messages });
+    }
     function rename(id, title) { return request('PATCH', '/api/chat/conversations/' + encodeURIComponent(id), { title: title }).then(refresh); }
     function pin(id, on) { return request('PATCH', '/api/chat/conversations/' + encodeURIComponent(id), { pinned: !!on }).then(refresh); }
     function drop(id) {
@@ -75,7 +70,7 @@
       });
     }
 
-    store.refresh = refresh; store.open = open; store.persist = persist; store.startNew = startNew;
+    store.refresh = refresh; store.open = open; store.create = create; store.save = save;
     store.rename = rename; store.pin = pin; store.remove = drop;
     store.timeLabel = function (ts) { return timeLabel(ts, now()); };
     store.labelOf = serviceLabel;
@@ -118,7 +113,7 @@
       if (!store.items.length) {
         var empty = document.createElement('p');
         empty.className = 'conv-empty';
-        empty.textContent = '还没有对话。新建一个，或直接提问，会自动记在这里。';
+        empty.textContent = '直接提问或新建对话，问答记录会保存在这里。';
         box.appendChild(empty);
         return;
       }

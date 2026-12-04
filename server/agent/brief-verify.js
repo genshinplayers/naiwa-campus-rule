@@ -33,6 +33,35 @@ const SLOT_LABEL = { amount: '金额', score: '分值', quota: '名额或比例'
 /* 明确说「没有这一项」也算闭合：这是诚实缺失，不是回避 */
 const SAYS_MISSING = /没有(?:明确|相关|对应)?的?(?:规定|条款|写|提到|收录|说明)|未(?:作|明确)?规定|未见|原文没有|资料库(?:里|中)?(?:没有|未收录)|不在(?:本|该)规则|没有这一?项|查不到相关/;
 
+/* 引用编号归一：模型写 A-15 的可能性远高于写 [A-15]。
+ *
+ * 原本 CITATION_UNKNOWN 只认 `[A-12]` 这一种写法，模型写成【A-12】、（A-12）
+ * 或者干脆写「依据A-15」，检查一条都命中不到——等于这条护栏空转，
+ * 编造条款号照样过关。这里先做确定性重写，把各种包裹符号统一成 [X-NN]、
+ * 裸编号补上方括号，再交给校验器。
+ *
+ * 借 RAGFlow 的原则（internal/agentic_rag/citations.go）：引用是可以机械
+ * 归一的东西，不该靠提示词求模型写对；但归一只改格式，不改编号本身，
+ * 映射不到的编号原样留着，让校验器报出来，而不是悄悄删掉。
+ */
+export function normalizeCitations(text) {
+  let t = String(text || '');
+  if (!t) return t;
+  /* 1) 包裹符号统一（全角/半角括号、方头括号、六角括号） */
+  t = t.replace(/[【［〔（(]\s*([A-Z]{1,3}-\d{1,3})\s*[】］〕）)]/g, '[$1]');
+  /* 2) 已规范的先摘出来占位，避免第 3 步重复加括号 */
+  const held = [];
+  t = t.replace(/\[[A-Z]{1,3}-\d{1,3}\]/g, (m) => {
+    held.push(m);
+    return '\u0000' + (held.length - 1) + '\u0000';
+  });
+  /* 3) 裸编号补方括号；前后不接字母数字或连字符，避免把 5G-1、COVID-19 之类算进来 */
+  t = t.replace(/(^|[^A-Za-z0-9_-])([A-Z]{1,3}-\d{1,3})(?![A-Za-z0-9_-])/g, (m, pre, id) => pre + '[' + id + ']');
+  /* 4) 还原 */
+  t = t.replace(/\u0000(\d+)\u0000/g, (m, i) => held[Number(i)] || '');
+  return t;
+}
+
 export function verifyBriefReply({ reply, brief }) {
   const issues = [];
   const text = String(reply || '');

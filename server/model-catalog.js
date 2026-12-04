@@ -1,52 +1,64 @@
-/* 可选模型目录：只放当前确认免费 / 可试用的模型。
- * 优先级从高到低；GLM-4.7-Flash 最高，SiliconFlow 免费模型作为末位兜底。
- * 运行时由 /api/models 逐个实测，只返回真正可用的模型。
+/* 可选模型目录。
+ *
+ * 2026-12-02 起只留 DeepSeek-V4.1-Flash：GLM 免费档限流、写 JS 也弱，
+ * Xing4.1 限时免费随时可能停，多模型切换的实际收益抵不上「每个模型各排一次队」的代价。
+ * 只保留一个模型、两个平台通道（硅基流动 / 基元律动），额度与限流互相独立，
+ * 一个通道挂了立刻换另一个——这条路实测比多模型更稳。
+ *
+ * 想恢复多模型：把别的项加回数组即可，orderedModels / 调度池 / 前端选择器都是按数组驱动的。
  */
 export const MODEL_CANDIDATES = [
-  { id: 'glm-4.7-flash', label: 'GLM-4.7-Flash', provider: 'zhipu', providerLabel: 'GLM', priority: 1, badge: '免费', note: '主模型' },
-  { id: 'glm-4.5-flash', label: 'GLM-4.5-Flash', provider: 'zhipu', providerLabel: 'GLM', priority: 2, badge: '免费', note: '' },
-  { id: 'glm-4-flash', label: 'GLM-4-Flash', provider: 'zhipu', providerLabel: 'GLM', priority: 3, badge: '免费', note: '旧版' },
-  { id: 'deepseek-ai/DeepSeek-V4.1-Flash', label: 'DeepSeek-V4.1-Flash', provider: 'siliconflow', providerLabel: '硅基流动', priority: 4, badge: '可用', note: '硅基流动 / 基元律动双通道',
-    /* 同一个模型挂在两个平台上：每次调用随机选一个，失败自动换另一个 */
+  { id: 'deepseek-ai/DeepSeek-V4.1-Flash', label: 'DeepSeek-V4.1-Flash', provider: 'siliconflow', providerLabel: '硅基流动', priority: 1, badge: '可用', note: '硅基流动 / 基元律动双通道',
+    /* 同一个模型挂在两个平台上：随机起手，失败自动换另一个 */
     providers: [
       { provider: 'siliconflow', model: 'deepseek-ai/DeepSeek-V4.1-Flash' },
       { provider: 'tokenrhythm', model: 'deepseek-v4.1-flash-1017' }
-    ] },
-  { id: 'glm-4.6v-flash', label: 'GLM-4.6V-Flash', provider: 'zhipu', providerLabel: 'GLM', priority: 5, badge: '免费', note: '视觉' },
-  { id: 'XingChenAGI/Xing4.1-Preview', label: 'Xing4.1-Preview', provider: 'siliconflow', providerLabel: '硅基流动', priority: 6, badge: '限时免费', note: '硅基流动' }
+    ] }
 ];
 
 const CACHE_MS = 10 * 60 * 1000;
 let cache = { at: 0, models: [] };
 let inFlight = null;
 
+/* 一个平台可以有多把 key：同一个模型、同一个地址，额度和限流各自独立。
+ * 以前一个平台只读一把 key，多出来的 key 无处安放，等于白买。
+ * 命名约定：主变量 + 主变量_2 + 平台通用变量，都支持逗号/空格分隔写多把。 */
+function keysOf(env, names) {
+  const out = [];
+  for (const n of names) {
+    const v = env(n);
+    if (!v) continue;
+    for (const raw of String(v).split(/[,\s]+/)) {
+      const k = raw.trim();
+      if (k && !out.includes(k)) out.push(k);
+    }
+  }
+  return out;
+}
+
 export function providerConfig(provider) {
   const env = (name, fallback) => (process.env[name] || fallback || '').trim();
   if (provider === 'zhipu') {
-    return {
-      provider: 'zhipu',
-      label: 'GLM',
+    const keys = keysOf(env, ['LLM_FALLBACK_API_KEY', 'LLM_FALLBACK_API_KEY_2', 'LLM_API_KEY']);
+    return { provider: 'zhipu', label: 'GLM', keys, key: keys[0] || '',
       base: env('LLM_FALLBACK_BASE_URL', env('LLM_BASE_URL', 'https://open.bigmodel.cn/api/paas/v4')).replace(/\/+$/, ''),
-      key: env('LLM_FALLBACK_API_KEY', env('LLM_API_KEY')),
-      timeoutMs: Number(env('LLM_FALLBACK_TIMEOUT_MS', '60000')) || 60000
-    };
+      timeoutMs: Number(env('LLM_FALLBACK_TIMEOUT_MS', '60000')) || 60000 };
   }
   if (provider === 'tokenrhythm') {
-    return {
-      provider: 'tokenrhythm',
-      label: '基元律动',
+    const keys = keysOf(env, ['DEEPSEEK_ALT_API_KEY', 'DEEPSEEK_ALT_API_KEY_2', 'TOKENRHYTHM_API_KEY']);
+    return { provider: 'tokenrhythm', label: '基元律动', keys, key: keys[0] || '',
       base: env('DEEPSEEK_ALT_BASE_URL', 'https://tokenrhythm.studio/v1').replace(/\/+$/, ''),
-      key: env('DEEPSEEK_ALT_API_KEY', env('TOKENRHYTHM_API_KEY')),
-      timeoutMs: Number(env('DEEPSEEK_ALT_TIMEOUT_MS', '45000')) || 45000
-    };
+      timeoutMs: Number(env('DEEPSEEK_ALT_TIMEOUT_MS', '45000')) || 45000 };
   }
-  return {
-    provider: 'siliconflow',
-    label: '硅基流动',
+  const keys = keysOf(env, ['LLM_PRIMARY_API_KEY', 'LLM_PRIMARY_API_KEY_2', 'SILICONFLOW_API_KEY']);
+  return { provider: 'siliconflow', label: '硅基流动', keys, key: keys[0] || '',
     base: env('LLM_PRIMARY_BASE_URL', env('SILICONFLOW_BASE_URL', 'https://api.siliconflow.cn/v1')).replace(/\/+$/, ''),
-    key: env('LLM_PRIMARY_API_KEY', env('SILICONFLOW_API_KEY')),
-    timeoutMs: Number(env('LLM_PRIMARY_TIMEOUT_MS', '45000')) || 45000
-  };
+    timeoutMs: Number(env('LLM_PRIMARY_TIMEOUT_MS', '45000')) || 45000 };
+}
+
+/* 可用通道（provider × key）总数：启动登记、面板只读都用它 */
+export function endpointCount() {
+  return ['siliconflow', 'tokenrhythm', 'zhipu'].reduce((n, p) => n + Math.max(0, providerConfig(p).keys.length), 0);
 }
 
 /* 一个模型可能挂在多个平台上：返回随机打乱后的通道列表。
@@ -56,7 +68,7 @@ export function providerConfig(provider) {
  * 冷却只调顺序、不删通道——冷却期内的通道仍排最后作为兜底，冷却到期自动恢复参与随机。 */
 const endpointCooldown = new Map();
 const COOLDOWN_MS = Number(process.env.DEEPSEEK_ALT_COOLDOWN_MS || 5 * 60 * 1000) || 5 * 60 * 1000;
-const epKey = (ep) => ep.provider + '::' + ep.model;
+const epKey = (ep) => ep.provider + '::' + ep.model + '::k' + (Number(ep && ep.keyIndex) || 0);
 export function markEndpointFailed(ep, ms = COOLDOWN_MS) {
   if (!ep) return;
   endpointCooldown.set(epKey(ep), Date.now() + ms);
@@ -70,9 +82,24 @@ export function endpointCooling(ep) {
 }
 
 export function endpointsFor(model) {
-  const list = Array.isArray(model && model.providers) && model.providers.length
+  const bases = Array.isArray(model && model.providers) && model.providers.length
     ? model.providers.map((e) => ({ provider: e.provider, model: e.model || model.id }))
     : [{ provider: model.provider, model: model.id }];
+
+  /* 按「key」而不是「平台」展开：同一个平台两把 key 就是两条独立通道，
+     各有自己的并发、冷却和额度；以前按平台分，第二把 key 根本用不上。 */
+  const list = [];
+  for (const b of bases) {
+    const keys = providerConfig(b.provider).keys;
+    if (!keys.length) { list.push(Object.assign({}, b, { key: '', keyIndex: 0, laneId: b.provider })); continue; }
+    keys.forEach((k, i) => list.push(Object.assign({}, b, {
+      key: k,
+      keyIndex: i,
+      /* 第一条沿用老 id（siliconflow / tokenrhythm），第二条起加 #序号，历史记账不断档 */
+      laneId: i === 0 ? b.provider : b.provider + '#' + (i + 1)
+    })));
+  }
+
   for (let i = list.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     const t = list[i]; list[i] = list[j]; list[j] = t;
@@ -110,7 +137,8 @@ async function requestModel(model, { timeoutMs = 12000 } = {}) {
 
 async function requestOneEndpoint(ep, model, timeoutMs) {
   const p = providerConfig(ep.provider);
-  if (!p.key) throw new Error('未配置 ' + p.label + ' key');
+  const key = ep.key || p.key;
+  if (!key) throw new Error('未配置 ' + p.label + ' key');
   const body = {
     model: ep.model,
     messages: [{ role: 'user', content: 'Reply with exactly: OK' }],
@@ -124,7 +152,7 @@ async function requestOneEndpoint(ep, model, timeoutMs) {
   try {
     const res = await fetch(p.base + '/chat/completions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + p.key },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
       body: JSON.stringify(body),
       signal: ctrl.signal
     });

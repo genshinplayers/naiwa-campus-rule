@@ -120,7 +120,15 @@
   };
 
   NW.questions = {
-    grade_year: { question: '你现在是本科几年级？', options: [] },
+    grade_year: {
+      question: '你现在是本科几年级？',
+      options: [
+        { label: '大一', value: 1 },
+        { label: '大二', value: 2 },
+        { label: '大三', value: 3 },
+        { label: '大四', value: 4 }
+      ]
+    },
     academic_rank_percentile: { question: '请补充同年级本专业的学业排名百分比（例如前 15%）。', options: [] },
     other_scholarship: { question: '同一学年是否已获得其他奖学金？请说明名称，或回答「没有其他奖学金」。', options: [] },
     has_exceptional_evidence: {

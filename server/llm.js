@@ -2,7 +2,8 @@
  * 模型调用顺序：用户选择的模型优先；否则按 model-catalog 的优先级（GLM-4.7-Flash 最高）。
  * 任一模型失败（401/429/503/超时/空响应）自动尝试下一个，错误里不打印密钥。
  */
-import { MODEL_CANDIDATES, modelById, orderedModels, providerConfig, endpointsFor, markEndpointFailed, markEndpointOk } from './model-catalog.js';
+import { MODEL_CANDIDATES, orderedModels, providerConfig, endpointsFor, markEndpointFailed, markEndpointOk } from './model-catalog.js';
+import { acquireLane } from './api-pool.js';
 
 const ALLOWED_OPS = new Set(['eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'in', 'not_in', 'exists', 'between']);
 
@@ -35,13 +36,13 @@ function readContent(data) {
 }
 
 export function llmProviderStatus() {
-  const zhipu = providerConfig('zhipu');
+  /* 只用 DeepSeek：主通道硅基流动，备通道基元律动（同一模型、两把 key 各算额度） */
   const siliconflow = providerConfig('siliconflow');
-  const top = modelById('glm-4.7-flash') || MODEL_CANDIDATES[0];
-  const last = modelById('XingChenAGI/Xing4.1-Preview') || MODEL_CANDIDATES[MODEL_CANDIDATES.length - 1];
+  const tokenrhythm = providerConfig('tokenrhythm');
+  const only = MODEL_CANDIDATES[0];
   return {
-    primary: { label: 'GLM', configured: Boolean(zhipu.key), base: zhipu.base, model: top.id },
-    fallback: { label: '硅基流动', configured: Boolean(siliconflow.key), base: siliconflow.base, model: last.id },
+    primary: { label: '硅基流动', configured: Boolean(siliconflow.key), base: siliconflow.base, model: only.id },
+    fallback: { label: '基元律动', configured: Boolean(tokenrhythm.key), base: tokenrhythm.base, model: only.id },
     models: MODEL_CANDIDATES.map((m) => ({ id: m.id, label: m.label, provider: m.provider, providerLabel: m.providerLabel, badge: m.badge, priority: m.priority }))
   };
 }
@@ -64,23 +65,47 @@ async function postChat(provider, body, timeoutMs) {
 /* 一个模型可能挂多个平台（DeepSeek 走硅基流动 + 万擎）：
  * 按 endpointsFor 的随机顺序逐个试，第一个成功就返回。
  * 这样每次调用落在哪个 key 上是随机的，而任一通道不可用时又不会让整条请求失败。 */
-async function attemptModel(model, body, { allowJsonMode = true } = {}) {
+async function attemptModel(model, body, { allowJsonMode = true, owner = 'chat' } = {}) {
   const endpoints = endpointsFor(model);
   const trails = [];
+  /* 同一 provider = 同一把 key，排队只为它等一次。
+     三个 GLM 模型各等 8 秒就是白等 24 秒，还不如认定这一路忙、直接走下一个平台。 */
+  const laneTried = new Set();
+  const firstWait = Number(process.env.NAIWA_API_QUEUE_WAIT_MS || 3000);
   for (const ep of endpoints) {
     const p = providerConfig(ep.provider);
-    if (!p.key) { trails.push(ep.provider + '：未配置 key'); continue; }
+    /* 用这条通道自己的 key：同一个平台的两把 key 是两条独立管道，不能混用 */
+    const key = ep.key || p.key;
+    if (!key) { trails.push(ep.provider + '：未配置 key'); continue; }
+    /* 准入按「通道」（平台 + 具体 key）分，不按平台分：
+       同一把 key 并发过去就是 429，两把 key 各走各的才叫并行。
+       第一次给 3 秒排队；同一条通道第二次起不再等（忙就换通道），避免一条请求被排队拖死。 */
+    const laneId = ep.laneId || ep.provider;
+    const laneLabel = p.label + (ep.keyIndex ? ' · key' + (ep.keyIndex + 1) : '');
+    const waitMs = laneTried.has(laneId) ? 0 : firstWait;
+    laneTried.add(laneId);
+    let release;
+    try {
+      release = await acquireLane(laneId, { owner, label: laneLabel, waitMs });
+    } catch (e) {
+      trails.push(laneLabel + '：' + ((e && e.message) || '排队超时'));
+      continue;
+    }
     try {
       /* DeepSeek V4.1 默认带思考，短回答时 reasoning 会把 max_tokens 吃光、content 返回 null。
          基元律动支持 thinking.type=disabled，关掉后同样长度只花 2 个 token，且更快。 */
       const epBody = Object.assign({}, body, { model: ep.model });
       if (ep.provider === 'tokenrhythm') epBody.thinking = { type: 'disabled' };
-      let res = await postChat(p, epBody, p.timeoutMs);
-      /* 部分模型不支持 response_format；仅对 400 去掉后重试一次。 */
-      if (!res.ok && res.status === 400 && allowJsonMode && body.response_format) {
+      const chan = { base: p.base, key, timeoutMs: p.timeoutMs };
+      let res = await postChat(chan, epBody, p.timeoutMs);
+      /* 部分模型不支持 response_format / thinking；仅对 400 去掉后重试一次。
+       * thinking 这条是后加的：关思考能把「只做转述」的写话从 3.4 秒压到 0.5 秒，
+       * 但万一某个通道不认这个字段，不能因此整条请求失败。 */
+      if (!res.ok && res.status === 400 && (allowJsonMode && body.response_format || body.thinking)) {
         const retryBody = Object.assign({}, epBody);
         delete retryBody.response_format;
-        res = await postChat(p, retryBody, p.timeoutMs);
+        delete retryBody.thinking;
+        res = await postChat(chan, retryBody, p.timeoutMs);
       }
       if (!res.ok) {
         const detail = (await res.text().catch(() => '')).slice(0, 180);
@@ -88,24 +113,29 @@ async function attemptModel(model, body, { allowJsonMode = true } = {}) {
       }
       const data = await res.json();
       markEndpointOk(ep);
-      return { content: readContent(data).trim(), model: ep.model, provider: ep.provider, label: p.label, endpoint: ep.provider };
+      release({ ok: true });
+      return { content: readContent(data).trim(), model: ep.model, provider: ep.provider, label: laneLabel, endpoint: laneId, key_index: ep.keyIndex || 0 };
     } catch (e) {
       /* 401/403/429/超时都算通道故障，冷置一段时间，下次不再挡在前面 */
       markEndpointFailed(ep);
-      trails.push(p.label + '：' + e.message);
+      release({ ok: false, error: (e && e.message) || String(e) });
+      trails.push(laneLabel + '：' + e.message);
+    } finally {
+      /* release 自身幂等；这里再兜一次，防止上面某个分支提前 return 把道占死 */
+      if (release) release();
     }
   }
   throw new Error(trails.join(' | ') || '没有可用通道');
 }
 
-async function callWithFallback({ body, allowJsonMode = true, model = '' } = {}) {
+async function callWithFallback({ body, allowJsonMode = true, model = '', owner = 'chat' } = {}) {
   const candidates = orderedModels(model);
   const attempts = [];
 
   for (let i = 0; i < candidates.length; i++) {
     const candidate = candidates[i];
     try {
-      const out = await attemptModel(candidate, body, { allowJsonMode });
+      const out = await attemptModel(candidate, body, { allowJsonMode, owner });
       return Object.assign(out, { fallback: i > 0, attempts });
     } catch (e) {
       attempts.push(`${candidate.label}：${e.message}`);
@@ -171,11 +201,17 @@ export async function enrichPack(pack) {
   }
 }
 
-export async function chatCompletion({ messages, temperature = 0.4, max_tokens = 1400, model = '' } = {}) {
+/* owner：这一路 API 被谁用着。后台面板会原样显示，方便回答「为什么我的诊断在排队」 */
+export async function chatCompletion({ messages, temperature = 0.4, max_tokens = 1400, model = '', owner = 'chat', thinking = '' } = {}) {
+  const body = { temperature, max_tokens, messages };
+  /* thinking:'disabled' 只给「照稿转述」这类不需要推理的调用用（写话）。
+     判类、复核、结构化抽取都要推理，关掉会降质量，别图快。 */
+  if (thinking === 'disabled') body.thinking = { type: 'disabled' };
   return callWithFallback({
-    body: { temperature, max_tokens, messages },
+    body,
     allowJsonMode: false,
-    model
+    model,
+    owner
   });
 }
 
@@ -225,4 +261,114 @@ export async function extractAnswerSlots({ slots = [], text = '', recent = [], m
   const assignments = arr.filter((x) => x && typeof x.span === 'string' && x.span.trim()).map((x) => ({ span: String(x.span).slice(0, 40), slot: typeof x.slot === 'string' && x.slot ? x.slot : null }));
   const unparsed = assignments.filter((x) => !x.slot).map((x) => x.span);
   return { assignments, unparsed, model: r.model };
+}
+
+/* ---------- 真流式 ----------
+ *
+ * 为什么不给 chatCompletion 加个 stream 参数：两者的失败语义完全不同。
+ * 非流式失败了可以整段重试，一个字都没出去；流式已经吐出去的字收不回来，
+ * 重试只会让同一句话出现两遍。混在一个函数里，调用方很容易以为它们可以互换。
+ *
+ * 所以这里是独立入口，并且明确一件事：一旦收到过 delta，就不再换通道重试，
+ * 直接抛带 partial 标记的错误，由上层决定「清空重来」还是「就到这里」。
+ *
+ * 只取 delta.content：DeepSeek 开思考时先出 reasoning_content，
+ * 那段是内部推理，不能当回答发给学生。
+ */
+export async function chatCompletionStream({
+  messages, temperature = 0.2, max_tokens = 260, model = '',
+  owner = 'compose', onDelta = () => {}, timeoutMs = 25000, thinking = ''
+} = {}) {
+  const candidates = orderedModels(model);
+  const trails = [];
+  for (const candidate of candidates) {
+    for (const ep of endpointsFor(candidate)) {
+      const p = providerConfig(ep.provider);
+      const key = ep.key || p.key;
+      if (!key) { trails.push(ep.provider + '：未配置 key'); continue; }
+      const laneId = ep.laneId || ep.provider;
+      const laneLabel = p.label + (ep.keyIndex ? ' · key' + (ep.keyIndex + 1) : '');
+      let release = null;
+      try {
+        release = await acquireLane(laneId, { owner, label: laneLabel, waitMs: Number(process.env.NAIWA_API_QUEUE_WAIT_MS || 3000) });
+      } catch (e) {
+        trails.push(laneLabel + '：' + ((e && e.message) || '排队超时'));
+        continue;
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      let full = '';
+      let got = 0;
+      const t0 = Date.now();
+      let ttft = 0;
+      try {
+        const base = Object.assign({}, { temperature, max_tokens, messages }, { model: ep.model, stream: true });
+        /* 与 attemptModel 保持一致：基元律动关思考，否则短回答会被 reasoning 吃满 */
+        if (ep.provider === 'tokenrhythm') base.thinking = { type: 'disabled' };
+        if (thinking === 'disabled') base.thinking = { type: 'disabled' };
+        const post = (b) => fetch(p.base + '/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+          signal: ctrl.signal,
+          body: JSON.stringify(b)
+        });
+        let res = await post(base);
+        /* 通道不认 thinking 时会 400；去掉再试一次，别让一个可选参数把整条流打断 */
+        if (res.status === 400 && base.thinking) {
+          const retry = Object.assign({}, base);
+          delete retry.thinking;
+          res = await post(retry);
+        }
+        if (!res.ok || !res.body) {
+          const detail = await res.text().catch(() => '');
+          throw new Error('HTTP ' + res.status + (detail ? '：' + detail.slice(0, 160) : ''));
+        }
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+        let closed = false;
+        while (!closed) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          buf += dec.decode(chunk.value, { stream: true });
+          let idx;
+          while ((idx = buf.indexOf('\n\n')) >= 0) {
+            const raw = buf.slice(0, idx);
+            buf = buf.slice(idx + 2);
+            for (const line of raw.split('\n')) {
+              if (line.indexOf('data:') !== 0) continue;
+              const data = line.slice(5).trim();
+              if (!data || data === '[DONE]') { if (data === '[DONE]') closed = true; continue; }
+              let j = null;
+              try { j = JSON.parse(data); } catch (e) { continue; }
+              const delta = j.choices && j.choices[0] && j.choices[0].delta;
+              const piece = delta && typeof delta.content === 'string' ? delta.content : '';
+              if (!piece) continue;   /* reasoning_content 与空 role 帧都跳过 */
+              if (!got) ttft = Date.now() - t0;
+              got += 1;
+              full += piece;
+              try { onDelta(piece, full); } catch (e) { /* 回调失败不影响继续收 */ }
+            }
+          }
+        }
+        if (!full.trim()) throw new Error('流式返回为空');
+        markEndpointOk(ep);
+        return { content: full, model: ep.model, provider: ep.provider, label: laneLabel, endpoint: laneId, ttft_ms: ttft, streamed: true, chunks: got };
+      } catch (e) {
+        markEndpointFailed(ep);
+        if (got > 0) {
+          /* 已经吐字了：不能换通道重来，标清楚让上层处理 */
+          const err = new Error((e && e.message) || String(e));
+          err.partial = full;
+          err.ttft_ms = ttft;
+          throw err;
+        }
+        trails.push(laneLabel + '：' + ((e && e.message) || String(e)));
+      } finally {
+        clearTimeout(timer);
+        if (release) release({ ok: got > 0 });
+      }
+    }
+  }
+  throw new Error('所有模型均不可用（流式）：' + trails.join(' | '));
 }

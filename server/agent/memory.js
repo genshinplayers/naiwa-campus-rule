@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { hashId, redactText } from './trace.js';
+import { bump } from './metrics.js';
 
 const SESSION_TTL_MS = 24 * 3600 * 1000;
 
@@ -71,6 +72,24 @@ export function createMemory({ dataDir, publishedFile, readJson }) {
       }
       return best;
     },
+    /* 最近一次实际跑过的路径，不管有没有留下追问。
+     *
+     * pendingFor 只认 pending_question 非空的记录，用于「用户正在回答追问」；
+     * 但「那大一呢」这类改条件的追问，上一轮通常已经答完，pending_question 是空的，
+     * pendingFor 拿不到任何东西，于是只能重新路由、重新检索。
+     * 这里按 path_id 取最近一条，专门服务这种「同一套规则换个值再算一次」。 */
+    recentFor(userId, serviceId) {
+      const direct = Session.get(userId, serviceId);
+      if (direct && direct.path_id) return direct;
+      const prefix = hashId(userId) + ':';
+      let best = null;
+      for (const [k, v] of sessions) {
+        if (!k.startsWith(prefix) || !v || !v.path_id) continue;
+        if (Date.now() - (v.updated_at || 0) > SESSION_TTL_MS) continue;
+        if (!best || (v.updated_at || 0) > (best.updated_at || 0)) best = v;
+      }
+      return best;
+    },
     clearUser(userId) {
       const prefix = hashId(userId) + ':';
       for (const k of Array.from(sessions.keys())) if (k.startsWith(prefix)) sessions.delete(k);
@@ -78,15 +97,30 @@ export function createMemory({ dataDir, publishedFile, readJson }) {
     get size() { return sessions.size; }
   };
 
+  /* 规则包按 mtime 缓存：原来每次 /api/chat 都 readFileSync + JSON.parse 整份
+     published-rules.json（27 个服务、几十万字符），一个问句里还会被读好几遍。
+     缓存后只有「文件真的改了」才重读，那一次就是一次热加载，计入 config_reload_total。 */
+  let ruleCache = { mtime: -1, data: {} };
+  function readPublished() {
+    try {
+      const st = fs.statSync(publishedFile);
+      if (st.mtimeMs === ruleCache.mtime) return ruleCache.data;
+      ruleCache = { mtime: st.mtimeMs, data: readJson(publishedFile, {}) };
+      bump('config_reload_total');
+      return ruleCache.data;
+    } catch (e) {
+      return ruleCache.data || {};
+    }
+  }
   const Rule = {
-    bindings() { return readJson(publishedFile, {}); },
+    bindings() { return readPublished(); },
     get(serviceId) {
-      const all = readJson(publishedFile, {});
+      const all = readPublished();
       const entry = all[serviceId];
       return entry && entry.pack ? entry : null;
     },
     serviceIds() {
-      return Object.entries(readJson(publishedFile, {})).filter(([, e]) => e && e.pack).map(([id]) => id);
+      return Object.entries(readPublished()).filter(([, e]) => e && e.pack).map(([id]) => id);
     }
   };
 

@@ -8,6 +8,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pickKeywords, pickClauseId, describeFix } from './patch-normalize.js';
+import { resolveTarget } from './target.js';
 
 export const APPLICABLE = {
   add_alias: '给条款补关键词，修检索召回（retrieval_miss）',
@@ -33,56 +35,6 @@ function writeAtomic(file, obj) {
   fs.renameSync(tmp, file);
 }
 
-function indexEntries(root) {
-  return readJson(path.join(root, 'rules/index.json'), { rules: [] }).rules || [];
-}
-
-/* target 可能是 rule_id、service_id 或标题关键词，三种都认，要求唯一命中 */
-function resolveTarget(root, target, serviceHint) {
-  const t = String(target || '').trim();
-  const entries = indexEntries(root);
-  const published = readJson(path.join(root, 'data/published-rules.json'), {});
-  const matchBound = (svc) => {
-    const b = published[svc];
-    if (!b || !b.pack) return null;
-    const rid = b.rule_id || b.pack.rule_id;
-    const ver = b.version || b.pack.version;
-    const hit = entries.find((e) => e.rule_id === rid && e.version === ver);
-    return hit ? { entry: hit, service_id: svc, rule_id: rid } : null;
-  };
-
-  /* 工单自带的 service_id 最可信：生产实际绑定哪个版本就改哪个，
-     避免同一 rule_id 多版本时改到未发布的旧版 */
-  if (serviceHint) {
-    const hit = matchBound(String(serviceHint));
-    if (hit && (!t || t === hit.rule_id || t === String(serviceHint))) return hit;
-  }
-  if (!t) return { error: '补丁没有指定目标（target 为空）且工单未标服务' };
-
-  const bound = published[t];
-  if (bound && bound.pack) {
-    const hit = entries.find((e) => e.rule_id === (bound.rule_id || bound.pack.rule_id) && e.version === (bound.version || bound.pack.version));
-    if (hit) return { entry: hit, service_id: t };
-  }
-  const byId = entries.filter((e) => e.rule_id === t);
-  if (byId.length === 1) return { entry: byId[0] };
-  if (byId.length > 1) {
-    /* 多版本时只剩一条路：看哪个版本真的绑在生产上，唯一才敢改 */
-    const svcs = Object.keys(published).filter((s) => published[s] && published[s].pack && (published[s].rule_id || published[s].pack.rule_id) === t);
-    const vers = [...new Set(svcs.map((s) => published[s].version || published[s].pack.version))];
-    if (vers.length === 1) {
-      const hit = byId.find((e) => e.version === vers[0]);
-      if (hit) return { entry: hit, service_id: svcs[0] };
-    }
-    return { error: 'rule_id 命中多个版本且生产绑定不唯一，无法确定改哪一个：' + byId.map((e) => e.version).join(' / ') };
-  }
-  const bySvc = entries.filter((e) => e.service_id === t);
-  if (bySvc.length === 1) return { entry: bySvc[0] };
-  const byLike = entries.filter((e) => String(e.title || '').includes(t));
-  if (byLike.length === 1) return { entry: byLike[0] };
-  return { error: '找不到规则包：' + t, candidates: entries.slice(0, 8).map((e) => ({ rule_id: e.rule_id, title: String(e.title || '').slice(0, 30) })) };
-}
-
 function packFile(root, entry) {
   const cands = [];
   if (entry.path) cands.push(path.resolve(root, entry.path), path.resolve(root, 'rules', entry.path));
@@ -90,12 +42,22 @@ function packFile(root, entry) {
   return cands.find((f) => fs.existsSync(f)) || '';
 }
 
+/* 条款定位：clause_id 优先，找不到再按 article / 条款号文本兜底。
+   模型有时只写「第十二条」或把条款号埋在 expected_clause 里，pickClauseId 会捞出来。 */
 function findClause(pack, content) {
   const clauses = pack.clauses || [];
-  const id = String(content.clause_id || '');
+  const raw = String(content.clause_id || '');
   const article = String(content.article || '');
-  if (id) return clauses.find((c) => c.clause_id === id) || null;
-  if (article) return clauses.find((c) => String(c.article || '') === article) || null;
+  const guess = pickClauseId(content);
+  const cands = [raw, guess].filter(Boolean);
+  for (const cid of cands) {
+    const hit = clauses.find((c) => c.clause_id === cid) || clauses.find((c) => String(c.article || '') === cid);
+    if (hit) return hit;
+  }
+  if (article) {
+    const hit = clauses.find((c) => String(c.article || '') === article);
+    if (hit) return hit;
+  }
   return null;
 }
 
@@ -108,10 +70,17 @@ function patchInMemory(pack, patch) {
 
   if (type === 'add_alias') {
     const clause = findClause(pack, content);
-    if (!clause) throw new Error('没找到要加别名的条款：' + (content.clause_id || content.article || '(未指定)'));
-    const raw = content.keywords || content.alias || [];
-    const add = (Array.isArray(raw) ? raw : String(raw).split(/[,，、\s]+/)).map((s) => String(s).trim()).filter(Boolean);
-    if (!add.length) throw new Error('补丁没有给出任何关键词');
+    if (!clause) {
+      const keys = Object.keys(content).join('、') || '(空)';
+      throw new Error('没找到要加别名的条款：' + (pickClauseId(content) || '(未指定)') + '（content 字段：' + keys + '）');
+    }
+    /* 关键词字段名不统一是历史遗留：模型写过 add_keywords / aliases / suggested_alias_keywords。
+       pickKeywords 全部兼容，别让格式差异把一条能用的补丁挡在外面。 */
+    const add = pickKeywords(content);
+    if (!add.length) {
+      const keys = Object.keys(content).join('、') || '(空)';
+      throw new Error('补丁没有给出任何关键词（content 字段：' + keys + '）');
+    }
     /* 检索（retrieval.js）优先读 keywords，alias 只是兜底；
        旧包只有 alias 时把原值并进来一起写 keywords，两条路都能命中 */
     const field = 'keywords';
@@ -192,7 +161,7 @@ export function applyPatch(root, record) {
     return { ok: false, needs_manual: true, reason: String(e.message || e) };
   }
   if (!applied.changes.length) {
-    return { ok: true, changed: false, rule_id: pack.rule_id, version: pack.version, note: applied.note || '无实际改动' };
+    return { ok: true, changed: false, rule_id: pack.rule_id, version: pack.version, note: applied.note || '无实际改动', fix: describeFix(patch) };
   }
 
   const backups = [backup(root, file, record.id || 'patch')];
@@ -231,6 +200,8 @@ export function applyPatch(root, record) {
   return {
     ok: true,
     changed: true,
+    /* 写完之后再说一遍「这是哪种修、影响什么」，后台回执直接展示 */
+    fix: describeFix(patch),
     type,
     rule_id: pack.rule_id,
     version: pack.version,

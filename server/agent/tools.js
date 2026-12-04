@@ -3,8 +3,10 @@
  * 所有工具复用已有资产：五态内核、已发布绑定、verified-answers、黄金案例。
  */
 import fs from 'node:fs';
+import { measure } from './metrics.js';
 import path from 'node:path';
-import { TOOL_SPECS, validateArgs } from './schemas.js';
+import { TOOL_SPECS, validateArgs, needsConfirmation } from './schemas.js';
+import { fromLegacy } from './error-codes.js';
 import { factsFromMessages } from './transcript.js';
 
 const READ_ONLY_RETRY = new Set(['search_regulation', 'load_rule_pack']);
@@ -108,6 +110,21 @@ export function createToolkit({ NW, router, memory, cases, verifiedPolicyAnswer,
       if (!pack) return { error: 'PACK_NOT_LOADED', message: '规则包未加载' };
       if (pack.rule_id !== args.rule_id || pack.version !== args.version) return { error: 'VERSION_MISMATCH', message: '规则版本与已发布绑定不一致' };
       const verdict = NW.evaluate(pack, args.facts);
+      /* 已经明确答出一条硬条件不满足时，不再追问剩下的缺失项。
+       * 场景：学生说「我没通过困难认定」，引擎仍按 hasUnknown 判 need_info，
+       * 接着追问「你是本科生还是研究生」——学生只会以为再答一句就能过。 */
+      if (verdict.conclusion === 'need_info') {
+        const hardBad = (verdict.conditions || []).filter(
+          (c) => c.items.some((i) => i.state === 'MISMATCH' && i.impact !== 'soft')
+        );
+        if (hardBad.length) {
+          verdict.conclusion = 'ineligible';
+          verdict.summary = '你已提供的信息里有一项是硬条件不满足，剩下的项不用再核也不影响结果。';
+          verdict.stopped_by = 'hard_mismatch';
+          verdict.missing_facts = [];
+          verdict.checklist = [];
+        }
+      }
       ctx.state.verdict = verdict;
       return {
         conclusion: verdict.conclusion, summary: verdict.summary, rule_id: verdict.rule_id, rule_version: verdict.rule_version,
@@ -163,11 +180,13 @@ export function createToolkit({ NW, router, memory, cases, verifiedPolicyAnswer,
     }
   };
 
-  async function call(tool, args, ctx) {
+  async function callRaw(tool, args, ctx) {
     const spec = TOOL_SPECS[tool];
     const started = Date.now();
-    const fail = (error, message) => ({ tool, label: spec ? spec.label : tool, stage: spec ? spec.stage : '', ok: false, status: 'error', error: { code: error, message }, latency_ms: Date.now() - started });
+    const fail = (error, message) => ({ tool, label: spec ? spec.label : tool, stage: spec ? spec.stage : '', ok: false, status: 'error', error: { code: fromLegacy(error), legacy_code: error, message }, latency_ms: Date.now() - started });
     if (!spec) return fail('UNKNOWN_TOOL', '工具不在白名单：' + tool);
+    /* 有副作用的工具没拿到确认就不执行：宁可这一步失败，也不能替用户提交/撤回 */
+    if (needsConfirmation(tool) && !(ctx && ctx.confirmed)) return fail('TOOL_NOT_ALLOWED', '这个操作需要先确认：' + spec.label);
     const v = validateArgs(tool, args);
     if (!v.ok) return fail('INVALID_ARGS', JSON.stringify(v.errors));
     const run = async () => {
@@ -187,5 +206,7 @@ export function createToolkit({ NW, router, memory, cases, verifiedPolicyAnswer,
     }
   }
 
+  /* 工具耗时统一在这里记：单个工具 1ms 还是 12s，出问题时一眼能看出是谁拖的 */
+  const call = (tool, args, ctx) => measure('tool_ms', () => callRaw(tool, args, ctx));
   return { call, impl };
 }

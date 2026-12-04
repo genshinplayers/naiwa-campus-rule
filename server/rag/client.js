@@ -126,6 +126,41 @@ export function rerankSync(query, docs, timeoutSec = 5, bypassBreaker = false) {
   }
 }
 
+/* PDF → 纯文本：唯一走异步的接口。
+ *
+ * 与 embed / rerank 有三处刻意的不同：
+ *   · 异步：一份 20 页通知要 3~8 秒，同步会卡死整个事件循环，期间所有请求排队；
+ *   · 不参与熔断：解析是导入时的一次性动作，失败一次不该罚检索层停摆一分钟；
+ *   · 超时 60 秒：find_tables 在表格密集页单页就可能超过 1 秒。
+ *
+ * 失败一律抛带可执行建议的中文错误，调用方直接透给用户。
+ */
+export async function parsePdfFile(absPath, timeoutMs = 60000) {
+  if (typeof fetch !== 'function') throw new Error('当前 Node 不支持 fetch，需要 18 以上');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch('http://127.0.0.1:' + PORT + '/parse-pdf', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ path: absPath }),
+      signal: ctrl.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('PDF 解析失败 HTTP ' + res.status));
+    if (!data.text) throw new Error('PDF 中没有可提取的文字');
+    return data;
+  } catch (err) {
+    if (err && err.name === 'AbortError') throw new Error('PDF 解析超时（超过 ' + Math.round(timeoutMs / 1000) + ' 秒）');
+    if (err && (err.cause || /fetch failed/i.test(String(err.message)))) {
+      throw new Error('PDF 解析服务未启动（rag/sidecar.py），请先启动它再上传 PDF');
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* 建库时用：把索引写盘 */
 export function writeIndex(obj) {
   fs.mkdirSync(path.dirname(INDEX_FILE), { recursive: true });

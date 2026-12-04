@@ -168,36 +168,47 @@ function crossSchool(query, hay) {
   return /[\u4e00-\u9fa5]{2,7}(?:大学|学院)/.test(hay);
 }
 
-function filterRemote(data, query, k) {
+function filterRemote(data, query, k, minRatio = 0.5, keepOrder = false, anchor = '') {
   const gs = grams(query);
+  /* 分母只用中文 gram：纯数字 gram（2026 → 20/02/26）谁都能命中，会把命中率稀释掉 */
+  const zh = gs.filter((g) => /[\u4e00-\u9fa5]/.test(g));
+  const denom = Math.max(zh.length, 1);
+  const dbg = process.env.NAIWA_SEARCH_DEBUG === '1';
+  /* 问「电话/地址/官网/在哪」时，入口页本身就是答案所在，不能当垃圾踢掉 */
+  const wantContact = /电话|联系方式|地址|官网|网址|入口|在哪|怎么走|办公时间/.test(String(query || '') + String(anchor || ''));
   const out = [];
   for (const r of (data.results || [])) {
     const title = String(r.title || '');
-    const content = String(r.content || '');
-    const hay = (title + ' ' + content).toLowerCase();
-    let hit = 0;
-    for (const g of gs) if (hay.includes(g)) hit++;
-    /* 站外结果要求一半以上的词命中，否则就是「厦门旅游」那类噪音 */
-    if (hit / Math.max(gs.length, 1) < 0.5) continue;
-    if (crossSchool(query, hay)) continue;
     const url = String(r.url || '');
+    const hay = (title + ' ' + String(r.content || '')).toLowerCase();
+    const score = Number((zh.filter((g) => hay.includes(g)).length / denom).toFixed(2));
+    let skip = '';
+    if (score < minRatio) skip = 'score ' + score + ' < ' + minRatio;
+    else if (crossSchool(anchor || query, hay)) skip = '跨校';
+    /* 百科词条、站点首页：查具体通知时必然占位，任何阈值下都该踢 */
+    else if (/百度百科|维基百科|搜狗百科|360百科/.test(title)) skip = '百科';
+    else if (!wantContact && /欢迎您|^首页$|教务服务平台/.test(title) && /\/(?:index\.(?:html?|php))?$/.test(url)) skip = '入口页';
+    else if (!wantContact && /^https?:\/\/[^/]+\/?$/.test(url)) skip = '首页地址';
+    if (dbg) console.log('[search]', skip ? 'DROP:' + skip : 'KEEP', title.slice(0, 46));
+    if (skip) continue;
     const isXmu = /xmu\.edu\.cn/.test(url);
     const isEdu = /\.edu\.cn/.test(url);
     out.push({
       title,
       url,
       site: isXmu ? '厦大官网' : isEdu ? '高校官网' : '站外（需核实）',
-      score: Number((hit / gs.length).toFixed(2)),
+      score,
       rank: isXmu ? 2 : isEdu ? 1 : 0
     });
   }
-  /* 自家官网优先，其次高校官网，同档按词面命中率 */
-  out.sort((a, b) => (b.rank - a.rank) || (b.score - a.score));
+  /* 默认（规则回答末尾附线索）：按词面命中率排，同分官网优先。
+     keepOrder（用户显式说上网搜）：引擎自己的相关度序通常更准，只做 junk 剔除。 */
+  if (!keepOrder) out.sort((a, b) => (b.score - a.score) || (b.rank - a.rank));
   return out.slice(0, k).map(({ rank, ...rest }) => rest);
 }
 
 /* 带熔断与一次重试的站外检索：返回 { items, breaker, error? } */
-async function searchSearxng(query, k = 5) {
+async function searchSearxng(query, k = 5, minRatio = 0.5, keepOrder = false, anchor = '') {
   if (Date.now() < breaker.openUntil) {
     return { items: [], breaker: 'open', error: breaker.lastError };
   }
@@ -206,7 +217,7 @@ async function searchSearxng(query, k = 5) {
     try {
       const data = await searxOnce(query);
       noteOk();
-      return { items: filterRemote(data, query, k), breaker: 'closed' };
+      return { items: filterRemote(data, query, k, minRatio, keepOrder, anchor), breaker: 'closed' };
     } catch (e) {
       lastErr = e;
       if (attempt < SEARX_ATTEMPTS - 1) await sleep(SEARX_RETRY_GAP_MS);
@@ -216,10 +227,54 @@ async function searchSearxng(query, k = 5) {
   return { items: [], breaker: 'closed', error: String((lastErr && lastErr.message) || lastErr) };
 }
 
-/* 对外唯一入口：先厦大，后站外 */
-export async function webSearch(root, query, { k = 5 } = {}) {
+/* 对外唯一入口：默认先厦大索引，后站外。
+ * prefer='remote'：用户显式说「上网搜」时才用——必须真的出网。
+ * 本地索引只有 999 条、且更新慢，拿它冒充「上网」最容易让用户觉得根本没搜。 */
+export async function webSearch(root, query, { k = 5, prefer = 'local' } = {}) {
   const q = String(query || '').trim();
   if (!q) return { ok: false, error: '查询为空', items: [] };
+
+  if (prefer === 'remote') {
+    /* 中文搜索把「厦大/厦门大学」当地名处理，一整句会被拆成「厦门」去搜旅游攻略——
+       实测问「厦大 2026 推免实施办法」回来的是厦门市百科和旅游攻略。
+       所以再补两路：去掉校名的版本（焦点落在「推免/实施办法」），以及它的 site: 限定。
+       校名过滤仍按原句做，别校的推免通知进不来。 */
+    const bare = q.replace(/厦门大学|厦大/g, ' ').replace(/\s+/g, ' ').trim();
+    const queries = [q];
+    if (bare && bare !== q && bare.length >= 3) {
+      queries.push(bare);
+      if (XMU_NAME.test(q)) queries.push(bare + ' site:xmu.edu.cn');
+    }
+    const [batches, local] = await Promise.all([
+      Promise.all(queries.map((x) => searchSearxng(x, k, -1, true, q))),
+      Promise.resolve(searchAuthority(root, q, 2))
+    ]);
+    const seen = new Set();
+    const remoteItems = [];
+    for (const b of batches) {
+      for (const it of (b.items || [])) {
+        const key = it.url || it.title;
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        remoteItems.push(it);
+      }
+    }
+    const remote = { items: remoteItems, breaker: batches.some((b) => b.breaker === 'open') ? 'open' : 'closed',
+      error: batches.map((b) => b.error).filter(Boolean).join('；') || '' };
+    /* 本地索引命中排前面（官网收录过的更可信），但不再挤掉外网结果 */
+    const items = [...local, ...remote.items].slice(0, k);
+    const degraded = remote.breaker === 'open' || Boolean(remote.error);
+    return {
+      ok: items.length > 0,
+      source: items.length ? 'searxng' : 'none',
+      note: degraded
+        ? '站外搜索暂时不可用' + (remote.error ? '（' + remote.error + '）' : '')
+        : (items.length ? '站外搜索结果，需逐条点开核实' : '站外没搜到'),
+      degraded,
+      breaker: breakerState(),
+      items
+    };
+  }
 
   const local = searchAuthority(root, q, k);
   if (local.length >= 3) {

@@ -97,7 +97,7 @@ export async function issueCode({ email, ip }) {
   return { email: mail, ttlSeconds: Math.floor(TTL_MS / 1000) };
 }
 
-export function consumeCode({ email, code }) {
+export function withVerifiedCode({ email, code }, complete) {
   const mail = normalizeEmail(email);
   const input = String(code || '').trim();
   if (!/^\d{6}$/.test(input)) throw new Error('请输入 6 位数字验证码');
@@ -112,10 +112,16 @@ export function consumeCode({ email, code }) {
     const left = MAX_TRIES - rec.tries;
     throw new Error(left > 0 ? `验证码不正确，还可尝试 ${left} 次` : '验证码错误次数过多，请重新获取');
   }
+  // complete 必须同步执行。注册成功后才将验证码标记为已用。
+  const result = complete();
   /* 用掉后不再保留可校验的码，但保留 sentAt/sends，让 60 秒冷却与每小时配额继续生效 */
   store.items[mail] = { hash: '', expiresAt: 0, tries: 0, sentAt: rec.sentAt, sends: rec.sends || [] };
   persist();
-  return true;
+  return result;
+}
+
+export function consumeCode(input) {
+  return withVerifiedCode(input, () => true);
 }
 
 /* 测试与排查用 */

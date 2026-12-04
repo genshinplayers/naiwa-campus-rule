@@ -47,7 +47,9 @@ export function verify({ reply, conclusion, citations, missingSubjects, exceptio
 
   /* 4. 数值来源：金额 / 百分比 / 门数必须逐字出现在规则原文或用户事实中 */
   const source = [pack.title, JSON.stringify(pack.scope || ''), ...(pack.clauses || []).map((c) => c.article + c.heading + c.text + JSON.stringify(c.conditions || [])), ...allowedNumbers].join('\n');
-  const body = String(reply).split('\n').filter((l) => !/执行记录/.test(l)).join('\n');
+  /* 只审我们自己写的话：引用的条款原文里出现「保证」「认定」是政策用语。
+   * 不剔除会把原文用词当成奶蛙在打包票，勤工助学那条「保证学生不因参加勤工助学而影响学习」就误伤了。 */
+  const body = String(reply).split('\n').filter((l) => !/执行记录/.test(l)).join('\n').split(/\n依据原文：/)[0];
   const critical = body.match(/\d+(?:\.\d+)?\s*(?:%|元|门|工时)/g) || [];
   const ungrounded = critical.filter((tok) => {
     const n = tok.match(/\d+(?:\.\d+)?/)[0];

@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -10,13 +11,24 @@ import { officialEvidence, formatOfficialEvidence, officialAssessmentFormula, of
 import { recommendationAnswer } from './recommendation-evidence.js';
 import { verifiedPolicyAnswer } from './verified-answers.js';
 import { createAgent } from './agent/orchestrator.js';
-import { webSearch } from './agent/websearch.js';
+import { webSearch, indexState } from './agent/websearch.js';
 import * as replyCache from './agent/reply-cache.js';
+import * as routeCache from './agent/route-cache.js';
 import { initStats, statsSnapshot } from './agent/stats.js';
+import { withRequest, snapshot as metricsSnapshot, bump as bumpMetric, LATENCY_KEYS } from './agent/metrics.js';
+import { fail as failBody } from './agent/error-codes.js';
+import { TOOL_SPECS, TOOL_NAMES } from './agent/schemas.js';
 import * as feedback from './agent/feedback.js';
 import { initIndexSync, markIndexStale, indexSyncState } from './agent/index-sync.js';
 import { diagnose, listPatches, readPatch } from './agent/repair/diagnose.js';
 import { applyPatch, APPLICABLE } from './agent/repair/apply.js';
+import { poolSnapshot, registerLane } from './api-pool.js';
+import { MODEL_CANDIDATES, providerConfig, endpointCooling } from './model-catalog.js';
+import { scanProposals, markApplied } from './agent/repair/propose.js';
+import { runOps, JOBS as OPS_JOBS, JOB_LABEL as OPS_LABEL } from './agent/ops/index.js';
+import { runTemplateAuthoring, applyValidatedPatch } from './agent/ops/path-patch.js';
+import { listTemplates, setTemplateStatus, buildTemplatePatch, trialTemplate } from './agent/ops/template-store.js';
+import { readLatest as readOpsReport } from './agent/ops/common.js';
 import { createConversations } from './agent/conversations.js';
 import { createPublisher } from './agent/publish.js';
 import { decisiveFactAnswer } from './decisive-facts.js';
@@ -26,8 +38,15 @@ import {
   listUsers, updateUser, deleteUser
 } from './auth.js';
 import { createSubmission, listSubmissions, getSubmission, updateSubmission, reviewSubmission } from './submissions.js';
+import { parsePdfFile, indexStats } from './rag/client.js';
+import { structureDocument } from './agent/rule-struct.js';
 import { codeRequired, codeMode, issueCode, consumeCode } from './verify-code.js';
 import { isConfigured as mailConfigured } from './mailer.js';
+import * as knowledge from './agent/knowledge/store.js';
+import * as discussions from './agent/knowledge/discussions.js';
+import { gateStats } from './agent/brief-gate.js';
+import { initAliasStore, initClauseWindows } from './agent/paths/_shared.js';
+import { loadCatalog } from './agent/paths/competition-catalog.js';
 
 /* 问句里的奖项/事项关键词 → 服务 id。
  * 只用于护栏这种「没走路由就要判断服务」的场景，猜不到返回空串，
@@ -41,6 +60,13 @@ const SERVICE_HINTS = [
   { test: /综测|综合素质测评|综合测评/, id: 'comprehensive-assessment' },
   { test: /优毕|优秀毕业生|三好学生|优秀学生干部/, id: 'honor-title' },
   { test: /优秀学生奖/, id: 'excellent-student-scholarship' },
+  /* 具体名目的奖项要排在「助学金」这种泛称前面：
+     否则「国家助学金」被吞成 financial-aid，路由又要交回模型判 2-3 秒。 */
+  { test: /国家助学金|国助/, id: 'national-grant' },
+  { test: /国家助学贷款|助学贷款/, id: 'student-loan' },
+  { test: /勤工助学|勤工|管理助理/, id: 'work-study' },
+  { test: /燕宝/, id: 'special-scholarship' },
+  { test: /临时困难补助|急助金|困难补助/, id: 'relief-aid' },
   { test: /助学金|困难认定/, id: 'financial-aid' },
   { test: /转专业/, id: 'transfer-major' },
   { test: /学分认定/, id: 'credit-transfer' }
@@ -52,6 +78,22 @@ function guessServiceId(text) {
 }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/* 模板落地后要重启进程才真正生效（模块是启动时加载的）。
+   不在请求线程里直接重启（会掐断正在返回的响应），交给 systemd 定时单元：
+   90 秒后由 systemd 自己重启，独立于本进程，重启期间本进程被杀也不影响定时器。 */
+let __autoReloadAt = 0;
+function scheduleAutoReload(seconds = 90) {
+  if (Date.now() - __autoReloadAt < 60 * 1000) return false;
+  __autoReloadAt = Date.now();
+  try {
+    const cp = spawn('systemd-run', ['--on-active=' + seconds, '--unit=naiwa-auto-reload-' + Date.now(), '/bin/systemctl', 'restart', 'naiwa-campus-rule'], { detached: true, stdio: 'ignore' });
+    cp.on('error', (e) => console.error('[ops] 自动重载安排失败', e && e.message));
+    cp.unref();
+    console.log('[ops] 模板已落地，' + seconds + ' 秒后自动重载');
+    return true;
+  } catch (e) { console.error('[ops] 自动重载安排失败', e && e.message); return false; }
+}
 
 /* 读取 .env（不覆盖已有环境变量） */
 (function loadDotEnv() {
@@ -156,8 +198,46 @@ function zipEntry(buf, wanted) {
   throw new Error('docx 中找不到 word/document.xml');
 }
 
-function extractText(buf, filename) {
+/* 文件头校验：扩展名可以随便改，二进制前几位不会骗人。
+ * 只拦「声明与实际不符」（.exe 改名 .pdf、图片改名 .docx）——
+ * 这类文件放着不管，报错会出现在几百行之后的解析器里，用户看不懂。
+ * md / txt / html 没有稳定魔数，交给后面的文本解析自己暴露问题。 */
+const MAGIC = {
+  '.pdf': [[0x25, 0x50, 0x44, 0x46]],                                  // %PDF
+  '.docx': [[0x50, 0x4b, 0x03, 0x04], [0x50, 0x4b, 0x05, 0x06]],       // PK\x03\x04 / 空 zip
+  '.doc': [[0xd0, 0xcf, 0x11, 0xe0]],                                  // OLE2
+};
+function checkMagic(buf, ext, filename) {
+  const sigs = MAGIC[ext];
+  if (!sigs) return;
+  const ok = sigs.some((sig) => sig.every((byte, i) => buf[i] === byte));
+  if (!ok) throw new Error('文件内容与扩展名不符（' + filename + ' 可能被改过后缀）');
+}
+
+/* PDF 必须先落盘：sidecar 用 pdfplumber.open(path)，只接受路径。
+ * Node 与 sidecar 同机同用户，data/tmp 下写一份，解析完 finally 删掉。
+ * 文件名加随机串，避免并发上传同名文件互相覆盖。 */
+async function extractPdfText(buf, filename) {
+  const tmpDir = path.join(root, 'data', 'tmp');
+  fs.mkdirSync(tmpDir, { recursive: true });
+  const tmp = path.join(tmpDir, 'pdf-' + crypto.randomBytes(8).toString('hex') + '.pdf');
+  fs.writeFileSync(tmp, buf);
+  try {
+    const result = await parsePdfFile(tmp);
+    if (result.stats && result.stats.scanned_pages && result.stats.scanned_pages.length) {
+      // 缺页不阻断导入：占位标记已经写进正文，但要在日志里留痕，
+      // 否则以后查「为什么某条规定搜不到」会绕很远
+      console.warn('[pdf] ' + filename + ' 有 ' + result.stats.scanned_pages.length + ' 页是扫描图，未提取：第 ' + result.stats.scanned_pages.join('、') + ' 页');
+    }
+    return result.text;
+  } finally {
+    try { fs.unlinkSync(tmp); } catch (e) { /* 删除失败不影响结果 */ }
+  }
+}
+
+async function extractText(buf, filename) {
   const ext = path.extname(filename).toLowerCase();
+  checkMagic(buf, ext, filename);
   if (ext === '.docx') {
     const xml = zipEntry(buf, 'word/document.xml').toString('utf8');
     return stripXml(xml);
@@ -169,12 +249,23 @@ function extractText(buf, filename) {
       .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   }
   if (ext === '.doc') throw new Error('旧版 .doc 需要先另存为 .docx（Word：文件 → 另存为 → .docx）');
-  if (ext === '.pdf') throw new Error('PDF 解析尚未接入；请上传 .docx / .md / .txt，或先用 Word 转存');
+  if (ext === '.pdf') return extractPdfText(buf, filename);
   throw new Error('不支持的文件类型：' + ext);
 }
 
 /* ---------------- 条款切分 ---------------- */
-function splitClauses(text) {
+function splitClauses(text, title) {
+  /* 新上传的文件直接走结构化：章/条/款 + 关键词 + 上下文前缀 + 页码。
+     旧的正则切分只认「第X条」，认不出就把整篇当一块，检索必然空；
+     这里保留它只做兜底（结构化一条都没切出来时）。 */
+  try {
+    const built = structureDocument(text, { title: title || '' });
+    if (built.clauses.length >= 2) return built.clauses;
+  } catch (e) { /* 结构化失败退回正则 */ }
+  return splitClausesLegacy(text);
+}
+
+function splitClausesLegacy(text) {
   const clean = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   let marks = [];
   let m;
@@ -387,8 +478,8 @@ async function agUploadAttachment(owner, repo, token, filename, buf) {
 /* ---------------- 上传吸收 ---------------- */
 async function processBuffer(buf, filename, ag, opts) {
   opts = opts || {};
-  const text = extractText(buf, filename);
-  const clauses = splitClauses(text);
+  const text = await extractText(buf, filename);
+  const clauses = splitClauses(text, opts.title || filename.replace(/\.[^.]+$/, ''));
   if (!clauses.length) throw new Error('未能识别出条款；请检查文件是否为文字版');
 
   const title = opts.title || filename.replace(/\.[^.]+$/, '');
@@ -603,7 +694,8 @@ function validateScholarshipPack(pack, originalText, services) {
 
 /* ---------------- 旧链路聊天（legacy）---------------- */
 /* 规则问答的默认模型：快、便宜，且有检索原文兜底；用户在选择器里指定时才覆盖 */
-const LEGACY_MODEL = process.env.LEGACY_MODEL || 'glm-4-flash';
+/* 只用 DeepSeek（2026-12-02 起）。这里保留常量是为了 .env 仍能临时改，但默认必须是现网模型 */
+const LEGACY_MODEL = process.env.LEGACY_MODEL || 'deepseek-ai/DeepSeek-V4.1-Flash';
 
 async function legacyChat({ messages: rawMessages, context: rawContext = '', serviceId: rawServiceId = '', user, attachments = [], model = '' }) {
   const messages = (Array.isArray(rawMessages) ? rawMessages : [])
@@ -678,8 +770,8 @@ async function legacyChat({ messages: rawMessages, context: rawContext = '', ser
        而这条链路等模型写完整段话常常要 30~45 秒，一旦模型变慢就必然被掐断，用户看到的就是「进度流中断」。
        所以这里限死 12 秒，超时立刻退回规则原文摘录，宁可给得短，也不能给不出来。 */
     const LLM_BUDGET_MS = 18000;
-    /* 规则问答默认用最便宜的 GLM-4-Flash：这段回答有原文检索兜底，不需要强模型，
-       而强模型在本机生成 500 token 常超 18 秒，等于每次都要降级成摘录。用户在选择器里指定了模型才用它。 */
+    /* 规则问答默认走 LEGACY_MODEL（现在只有 DeepSeek）：这段回答有原文检索兜底，
+       预算卡在 18 秒，超时就退回规则原文摘录。 */
     try {
       let timer = null;
       const out = await Promise.race([
@@ -712,6 +804,11 @@ const publisher = createPublisher({ root, dataDir: path.join(root, 'data'), rule
 initStats(root);
 feedback.initFeedback(root);
 initIndexSync(root);
+/* wiki 三层与检索增强的数据面：全部按 mtime 热加载，构建脚本跑完不用重启 */
+knowledge.initKnowledge(root);
+discussions.initDiscussions(root);
+initAliasStore(path.join(root, 'data/agent/alias-learned.json'));
+initClauseWindows(path.join(root, 'data/agent/clause-window.json'));
 const agent = createAgent({
   root, dataDir: path.join(root, 'data'), servicesFile: path.join(root, 'services', 'index.json'), skillsDir,
   legacyChat, verifiedPolicyAnswer, mode: AGENT_MODE, llm: { auditVerdict, extractFacts: null, extractAnswerSlots }
@@ -730,6 +827,41 @@ const server = http.createServer(async (req, res) => {
       const user = getSessionUser(req);
       if (!user) return json(res, 401, { ok: false, message: '未登录' });
       return json(res, 200, { ok: true, user });
+    }
+    if (url.pathname === '/api/auth/profile' && req.method === 'POST') {
+      const origin = req.headers.origin;
+      if (origin && origin !== 'https://' + req.headers.host && origin !== 'http://' + req.headers.host) {
+        return json(res, 403, { ok: false, message: '请从当前站点修改个人信息。' });
+      }
+      const contentType = req.headers['content-type'];
+      if (!contentType || contentType.split(';')[0].trim().toLowerCase() !== 'application/json') {
+        return json(res, 415, { ok: false, message: '请求格式应为 JSON。' });
+      }
+      if (Number(req.headers['content-length']) > 4096) {
+        return json(res, 413, { ok: false, message: '个人信息内容过长。' });
+      }
+      let body;
+      try { body = JSON.parse((await readBody(req, 4096)).toString('utf8')); }
+      catch (error) { return json(res, 400, { ok: false, message: '请求内容格式有误。' }); }
+      const user = getSessionUser(req);
+      if (!user) return json(res, 401, { ok: false, message: '请重新登录后保存。' });
+      if (typeof body?.name !== 'string' || typeof body?.college !== 'string') {
+        return json(res, 400, { ok: false, message: '请填写有效的昵称和学院。' });
+      }
+      const name = body.name.trim();
+      const college = body.college.trim();
+      if (name.length > 40 || college.length > 60) {
+        return json(res, 400, { ok: false, message: '昵称最多 40 个字符，学院最多 60 个字符。' });
+      }
+      if (/[\x00-\x1f\x7f]/.test(name + college)) {
+        return json(res, 400, { ok: false, message: '昵称和学院请填写单行文本。' });
+      }
+      const displayName = name ? name : (user.email ? user.email.split('@')[0] : user.username).slice(0, 20);
+      if (displayName === user.name && college === user.college) return json(res, 200, { ok: true, user });
+      const updated = updateUser({ id: user.id, name: displayName, college }, user);
+      try { audit(user, 'profile_update', user.id); }
+      catch (error) { console.warn('个人信息变更日志写入失败'); }
+      return json(res, 200, { ok: true, user: updated });
     }
     if (url.pathname === '/api/auth/config' && req.method === 'GET') {
       return json(res, 200, {
@@ -770,7 +902,7 @@ const server = http.createServer(async (req, res) => {
       let body;
       try { body = JSON.parse((await readBody(req)).toString('utf8') || '{}'); } catch (e) { return json(res, 400, { ok: false, message: '请求体不是合法 JSON' }); }
       let user;
-      try { user = login(body); } catch (e) { return json(res, 401, { ok: false, message: e.message }); }
+      try { user = login(body); } catch (e) { bumpMetric('auth_fail_total'); return json(res, 401, { ok: false, message: e.message }); }
       const token = createSession(user);
       audit(user, 'login', user.id, user.username);
       return json(res, 200, { ok: true, user }, { 'set-cookie': sessionCookie(token) });
@@ -781,6 +913,26 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { ok: true }, { 'set-cookie': clearSessionCookie() });
     }
 
+    if (url.pathname === '/api/competitions' && req.method === 'GET') {
+      /* 竞赛库只读浏览：按分类、方向词、关键字筛，给前端/后台核对用。
+         不做鉴权（级别是公开信息），但不回主办联系人等非必要字段。 */
+      const cat = String(url.searchParams.get('category') || '').trim();
+      const q = String(url.searchParams.get('q') || '').trim();
+      const all = loadCatalog().items.map((i) => ({
+        no: i.no || '', name: i.name, category: i.category || '', tags: i.tags || [],
+        level: i.level, level_raw: i.level_raw || '', organizer: i.organizer || '',
+        intro: i.intro || '', team_limit: i.team_limit || '', team_type: i.team_type || ''
+      }));
+      let items = all;
+      if (cat) items = items.filter((i) => i.category === cat);
+      if (q) {
+        const k = q.toLowerCase();
+        items = items.filter((i) => (i.name + ' ' + i.category + ' ' + i.tags.join(' ') + ' ' + i.intro).toLowerCase().includes(k));
+      }
+      const cats = {};
+      for (const i of all) cats[i.category || '未分类'] = (cats[i.category || '未分类'] || 0) + 1;
+      return json(res, 200, { ok: true, total: all.length, categories: cats, count: items.length, items });
+    }
     if (url.pathname === '/api/health') {
       const llm = llmProviderStatus();
       return json(res, 200, {
@@ -792,6 +944,50 @@ const server = http.createServer(async (req, res) => {
         agent_mode: AGENT_MODE
       });
     }
+    /* 能力上报：这台实例现在到底具备哪些能力，一处看全。
+     * 之前要回答「向量路开没开」「联网有没有索引」「规则包几份」，
+     * 得分别去 /api/health、/api/models、看目录文件。运维和前端都该只问一次。
+     * 不带任何凭据，不给 key 的值，只给「配没配、能不能用」。 */
+    if (url.pathname === '/api/capabilities' && req.method === 'GET') {
+      const llm = llmProviderStatus();
+      const stored = readJson(publishedRulesFile, {});
+      let ruleServices = 0;
+      let ruleClauses = 0;
+      for (const entry of Object.values(stored)) {
+        const pack = entry && entry.pack ? entry.pack : null;
+        if (!pack) continue;
+        ruleServices += 1;
+        const cs = Array.isArray(pack.clauses) ? pack.clauses : [];
+        ruleClauses += cs.length || 1;
+      }
+      let vec = { ready: false };
+      try { vec = indexStats(); } catch (e) { vec = { ready: false, error: String(e.message || e).slice(0, 80) }; }
+      let web = { items: 0 };
+      try { web = indexState(root); } catch (e) { web = { items: 0, error: String(e.message || e).slice(0, 80) }; }
+      return json(res, 200, {
+        ok: true,
+        at: new Date().toISOString(),
+        mode: AGENT_MODE,
+        llm: {
+          primary: { label: llm.primary.label, configured: llm.primary.configured, model: llm.primary.model },
+          backup: { label: llm.fallback.label, configured: llm.fallback.configured, model: llm.fallback.model },
+          usable: Boolean(llm.primary.configured || llm.fallback.configured)
+        },
+        vector: { enabled: Boolean(vec && vec.ready), model: (vec && vec.model) || null, dim: (vec && vec.dim) || null, packs: (vec && vec.packs) || 0 },
+        web_search: { enabled: Number(web && web.items) > 0, indexed: Number(web && web.items) || 0, generated_at: (web && web.generated_at) || '', stale: Boolean(web && web.stale) },
+        rules: { services: ruleServices, clauses: ruleClauses },
+        metrics: { enabled: true, endpoint: '/api/admin/metrics', latency_keys: LATENCY_KEYS },
+        tools: { count: TOOL_NAMES.length, risks: Object.fromEntries(TOOL_NAMES.map((t) => [t, TOOL_SPECS[t].risk])) }
+      }, { 'cache-control': 'no-store' });
+    }
+
+    /* 运行指标：耗时分布 + 降级/登录失败/热加载次数。管理员可见，其他账号拿不到——
+       里面 p95 与降级次数足够推断系统当前有多虚，不该给普通用户看。 */
+    if (url.pathname === '/api/admin/metrics' && req.method === 'GET') {
+      if (!requireAdmin(req)) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      return json(res, 200, Object.assign({ ok: true }, metricsSnapshot(), { reply_cache: replyCache.cacheStats(), route_cache: routeCache.cacheStats() }), { 'cache-control': 'no-store' });
+    }
+
     if (url.pathname === '/api/models' && req.method === 'GET') {
       if (!getSessionUser(req)) return json(res, 401, { ok: false, message: '未登录' });
       const result = await listAvailableModels({ refresh: url.searchParams.get('refresh') === '1' });
@@ -807,9 +1003,9 @@ const server = http.createServer(async (req, res) => {
       try { filename = decodeURIComponent(filename); } catch (e) { /* keep */ }
       filename = path.basename(String(filename)).slice(0, 120) || 'file.txt';
       const ext = path.extname(filename).toLowerCase();
-      if (!['.docx', '.md', '.txt', '.html', '.htm'].includes(ext)) return json(res, 400, { ok: false, message: '暂只支持 .docx / .md / .txt / .html；PDF、图片请先转成文字' });
+      if (!['.docx', '.pdf', '.md', '.txt', '.html', '.htm'].includes(ext)) return json(res, 400, { ok: false, message: '暂只支持 .docx / .pdf / .md / .txt / .html；图片请先转成文字' });
       let buf; let text;
-      try { buf = await readBody(req, 8 * 1024 * 1024); text = extractText(buf, filename).replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); } catch (e) { return json(res, 400, { ok: false, message: e.message }); }
+      try { buf = await readBody(req, 8 * 1024 * 1024); text = (await extractText(buf, filename)).replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); } catch (e) { return json(res, 400, { ok: false, message: e.message }); }
       if (text.length < 10) return json(res, 400, { ok: false, message: '文件里没有可读取的文字（扫描件 / 纯图片不支持）' });
       const id = 'att_' + crypto.randomBytes(6).toString('hex');
       fs.mkdirSync(attachmentsDir, { recursive: true });
@@ -863,7 +1059,15 @@ const server = http.createServer(async (req, res) => {
       let body;
       try { body = JSON.parse((await readBody(req)).toString('utf8') || '{}'); } catch (e) { return json(res, 400, { ok: false, message: '请求体不是合法 JSON' }); }
       const attachments = body.attachments ? await loadAttachments(body.attachments) : [];
-      const input = { messages: Array.isArray(body.messages) ? body.messages : [], context: String(body.context || ''), serviceId: typeof body.serviceId === 'string' ? body.serviceId : '', model: typeof body.model === 'string' ? body.model.slice(0, 80) : '', user, attachments };
+      const input = { messages: Array.isArray(body.messages) ? body.messages : [], context: String(body.context || ''), serviceId: typeof body.serviceId === 'string' ? body.serviceId : '', model: typeof body.model === 'string' ? body.model.slice(0, 80) : '', user, attachments, deep: body.deep === true };
+      /* 问句里点了名的奖项，必须限定到它自己的包。
+         实测「国家励志奖学金一年多少钱」不带 serviceId：检索把国奖 C-10（8000 元）排第一，
+         答出来是国奖的数。前端服务页会传 serviceId，这里只补首页聊天这类没传的场景。 */
+      if (!input.serviceId && !input.deep) {
+        const lastQ = String((input.messages[input.messages.length - 1] || {}).content || '');
+        const guessed = guessServiceId(lastQ);
+        if (guessed) input.serviceId = guessed;
+      }
       const streaming = url.pathname === '/api/chat/stream';
       /* 决定性事实护栏：原文已给出确定结论、但模型自由生成容易答反的几类问题。
        * 触发条件与回复缓存一致（单条、无上下文、无附件）——多轮追问里的短句
@@ -892,7 +1096,8 @@ const server = http.createServer(async (req, res) => {
         const send = (event, data) => { if (res.writableEnded) return; res.write('event: ' + event + '\ndata: ' + JSON.stringify(data) + '\n\n'); };
         send('start', { at: Date.now(), mode: AGENT_MODE });
         /* 只缓存单轮、无上下文、无附件的请求：追问和带背景的请求一旦命中就会串答案 */
-        const cacheable = input.messages.length === 1 && !input.context && !(input.attachments && input.attachments.length);
+        /* 深度搜索每次都要重查复查，不能吃缓存 */
+        const cacheable = input.messages.length === 1 && !input.context && !(input.attachments && input.attachments.length) && !input.deep;
         /* 问句之外再拼一个规则指纹（发布文件的 mtime）：规则包一改，旧答案立即失效。
          * 没有这一层时，补完条款后同一问句仍会命中 10 分钟前的旧答案。 */
         const rulesFp = rulesFingerprint();
@@ -902,23 +1107,46 @@ const server = http.createServer(async (req, res) => {
           if (cached) { send('done', Object.assign({ cached: true }, cached)); res.end(); return; }
         }
         try {
-          const out = AGENT_MODE !== 'legacy'
-            ? await agent.handle(Object.assign({}, input, { onStep: (ev) => send('step', ev) }))
-            : await legacyChat(input);
+          const wrappedS = await withRequest(() => (AGENT_MODE !== 'legacy'
+            ? agent.handle(Object.assign({}, input, { stream: true, onStep: (ev) => {
+              /* 流式相关的事件单独走：node 是「判成了哪条链路」，token 是正文增量，
+                 answer_replace 是校验后改写（前端要覆盖已显示的字），都不是「执行了一个动作」 */
+              const t = ev && ev.type;
+              if (t === 'node') return send('node', ev);
+              if (t === 'token') return send('token', { delta: ev.delta });
+              if (t === 'token_reset') return send('token_reset', {});
+              if (t === 'answer_replace') return send('answer_replace', { reply: ev.reply });
+              send('step', ev);
+            } }))
+            : legacyChat(input)));
+          const out = wrappedS.result;
+          if (out && out.body) { out.body.metrics = wrappedS.metrics; out.body.latency = wrappedS.metrics.latency; if (out.body.agent) out.body.agent.metrics = wrappedS.metrics;
+            if (wrappedS.metrics.notes && wrappedS.metrics.notes.error_code) out.body.error_code = wrappedS.metrics.notes.error_code; }
           const payload = { status: out.status, body: out.body };
+          /* 出口统一剥一次开头套话：composer 内部按分支剥，模板兜底与缓存命中不经过它，
+             于是偶尔还会吐出「根据知识库内容，」。放在最后一个出口，任何来源都覆盖到。 */
+          try { const { stripOpener } = await import('./agent/composer.js'); if (payload.body && payload.body.reply) payload.body.reply = stripOpener(payload.body.reply); } catch (e) { /* 剥离失败不影响回答 */ }
           /* status 是 HTTP 码（200），不是字符串；只缓存真正带答案的响应 */
           if (cacheable && out.body && out.body.reply && !out.body.error) replyCache.put(input.serviceId, cacheQ, payload);
+          /* token 帧已在写话过程中实时发出（llm.js 走 DeepSeek stream）。
+             这里只补一帧完整正文：前端若因为网络抖动漏了若干 token，可以用它对账；
+             done 里的 reply 才是最终答案（归一化、校验后、可能被替换过）。 */
+          const replyText = (payload.body && typeof payload.body.reply === 'string') ? payload.body.reply : '';
+          if (replyText) {
+            send('answer', { reply: replyText, engine: (payload.body && payload.body.agent && payload.body.agent.engine) || '', error_code: payload.body.error_code || '' });
+          }
           send('done', payload);
         } catch (e) {
-          send('error', { message: e.message || '服务器内部错误' });
+          send('error', failBody('INTERNAL', e.message || ''));
         } finally { res.end(); }
         return;
       }
-      if (AGENT_MODE !== 'legacy') {
-        const out = await agent.handle(input);
-        return json(res, out.status, out.body);
-      }
-      const out = await legacyChat(input);
+      /* 指标随响应一起回去：前端「执行记录」里能直接看到这条路慢在检索还是慢在模型 */
+      const wrapped = await withRequest(() => (AGENT_MODE !== 'legacy' ? agent.handle(input) : legacyChat(input)));
+      const out = wrapped.result;
+      if (out && out.body) { out.body.metrics = wrapped.metrics; out.body.latency = wrapped.metrics.latency; if (out.body.agent) out.body.agent.metrics = wrapped.metrics;
+        /* 链路里的软失败（规则没收录、模型没写成话）不改 HTTP 码，但必须带稳定码，前端与统计都靠它 */
+        if (wrapped.metrics.notes && wrapped.metrics.notes.error_code) out.body.error_code = wrapped.metrics.notes.error_code; }
       return json(res, out.status, out.body);
     }
 
@@ -968,6 +1196,39 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { ok: true, ...indexSyncState() }, { 'cache-control': 'no-store' });
     }
 
+    /* ---------- 模型 API 调度状态 ----------
+       后台要能回答三个问题：哪一路现在被谁占着、排队几个、哪一路在冷却。
+       没有这个面板，并发一开就只能靠猜「为什么这条诊断在等」。 */
+    if (url.pathname === '/api/admin/api-pool' && req.method === 'GET') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      const lanes = poolSnapshot();
+      /* 冷却中的通道单独列出：冷却 != 占用，它表示「这一路刚失败过，暂时别挡在前面」 */
+      const cooling = [];
+      const seen = new Set();
+      for (const m of MODEL_CANDIDATES) {
+        const eps = Array.isArray(m.providers) && m.providers.length ? m.providers : [{ provider: m.provider, model: m.id }];
+        for (const ep of eps) {
+          const key = ep.provider + '::' + ep.model;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (endpointCooling(ep)) {
+            const p = providerConfig(ep.provider);
+            cooling.push({ provider: ep.provider, label: p.label, model: ep.model });
+          }
+        }
+      }
+      const running = global.__repairRunning instanceof Map
+        ? [...global.__repairRunning.entries()].map(([tid, at]) => ({ ticket_id: tid, running_ms: Date.now() - at }))
+        : [];
+      return json(res, 200, {
+        ok: true,
+        lanes,
+        cooling,
+        repair: { running, max: Math.max(1, Number(process.env.NAIWA_REPAIR_CONCURRENCY || 3) || 3) }
+      }, { 'cache-control': 'no-store' });
+    }
+
     /* ---------- 规则自修：诊断工单、查看补丁草稿 ---------- */
     if (url.pathname === '/api/admin/repair/patches' && req.method === 'GET') {
       const admin = requireAdmin(req);
@@ -985,16 +1246,29 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/admin/repair/diagnose' && req.method === 'POST') {
       const admin = requireAdmin(req);
       if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
-      /* 一次只跑一条：诊断要调多次模型，并发跑既烧 token 又难排错。
-         锁带时间戳，超过 5 分钟视为上次已死（模型超时/进程异常），自动放行。 */
-      const lockAge = Date.now() - (global.__repairRunningAt || 0);
-      if (global.__repairRunning && lockAge < 5 * 60 * 1000) {
-        return json(res, 429, { ok: false, message: '已有诊断在进行（已跑 ' + Math.round(lockAge / 1000) + ' 秒），请稍后' });
-      }
       let body;
       try { body = JSON.parse((await readBody(req, 64 * 1024)).toString('utf8') || '{}'); } catch (e) { return json(res, 400, { ok: false, message: '请求体不是合法 JSON' }); }
       const ticketId = String(body.ticket_id || '');
       if (!ticketId) return json(res, 400, { ok: false, message: '缺少 ticket_id' });
+      /* 并发策略改过了：
+         原来是一把全局锁，一次只能诊断一条——但诊断 20 秒里 19.9 秒在等模型，
+         期间什么都没干，多条工单只能干瞪眼排队。
+         现在允许并行，真正的互斥下沉到「模型 API 调度池」：同一路 API 一次只放一个调用过去，
+         并行的几条各走各的通道（GLM / 硅基流动 / 基元律动），谁都不用等谁。
+         这里只保留两道保险：单条工单不重复跑、全局并发数封顶（防一次点十条把队列撑爆）。 */
+      const running = global.__repairRunning || (global.__repairRunning = new Map());
+      for (const [tid, at] of running) if (Date.now() - at > 5 * 60 * 1000) running.delete(tid);
+      const maxPar = Math.max(1, Number(process.env.NAIWA_REPAIR_CONCURRENCY || 3) || 3);
+      if (running.has(ticketId)) {
+        return json(res, 429, { ok: false, message: '这条工单正在诊断中（已跑 ' + Math.round((Date.now() - running.get(ticketId)) / 1000) + ' 秒），等它出结果' });
+      }
+      if (running.size >= maxPar) {
+        return json(res, 429, {
+          ok: false,
+          message: '同时诊断已满 ' + maxPar + ' 条（' + [...running.keys()].join('、') + '），等其中一条出结果再来',
+          running: [...running.entries()].map(([tid, at]) => ({ ticket_id: tid, running_ms: Date.now() - at }))
+        });
+      }
 
       /* 诊断耗时 25~60 秒，公网网关 30 秒就断连，不能同步等。
          立即返回 job_id，前端轮询结果。 */
@@ -1005,8 +1279,7 @@ const server = http.createServer(async (req, res) => {
       const jobId = 'job_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const job = { id: jobId, status: 'running', startedAt: Date.now(), ticket_id: ticketId, at: new Date().toISOString() };
       jobs.set(jobId, job);
-      global.__repairRunning = true;
-      global.__repairRunningAt = Date.now();
+      running.set(ticketId, Date.now());
 
       (async () => {
         try {
@@ -1014,13 +1287,16 @@ const server = http.createServer(async (req, res) => {
           job.status = out.ok ? 'done' : 'failed';
           job.record = out.record || null;
           job.message = out.message || '';
+          if (out.record && out.record.auto_template && out.record.auto_template.applied && out.record.auto_template.need_restart) {
+            scheduleAutoReload();
+          }
         } catch (e) {
           job.status = 'failed';
           job.message = '诊断异常：' + ((e && e.message) || e);
           console.error('[repair] 诊断失败', e && e.message);
         } finally {
           job.endedAt = Date.now();
-          global.__repairRunning = false;
+          running.delete(ticketId);
         }
       })();
 
@@ -1056,15 +1332,72 @@ const server = http.createServer(async (req, res) => {
       if (rec.applied && rec.applied.ok) {
         return json(res, 409, { ok: false, message: '这条草稿已经应用过（' + rec.applied.at + '）', applied: rec.applied });
       }
+      const tApply = Date.now();
       const out = applyPatch(root, rec);
-      /* 结果回写草稿，避免同一条被反复落地 */
-      rec.applied = Object.assign({ at: new Date().toISOString(), by: admin.username || admin.id || 'admin' }, out);
+      /* 结果回写草稿，避免同一条被反复落地；ms 记应用耗时（写包 + 备份 + 重建索引） */
+      rec.applied = Object.assign({ at: new Date().toISOString(), by: admin.username || admin.id || 'admin', ms: Date.now() - tApply }, out);
       try {
         const dir = path.join(root, 'data/agent/repair');
         fs.writeFileSync(path.join(dir, id + '.json'), JSON.stringify(rec, null, 1));
       } catch (e) { /* 回写失败不影响已落地的改动，日志里留痕 */ console.error('[repair] 回写草稿失败', e && e.message); }
       markIndexStale();
       return json(res, out.ok ? 200 : 422, Object.assign({ ok: out.ok }, out), { 'cache-control': 'no-store' });
+    }
+
+    /* ---------- 规则体检：全量扫描，不调模型，秒级返回 ----------
+       与 /repair/diagnose 的区别：那条要工单、要调模型，一次一条；
+       这条只做静态检查，一次扫完 12 个包，回答「现在有哪些能修的」。 */
+    if (url.pathname === '/api/admin/repair/scan' && req.method === 'GET') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      try {
+        const out = scanProposals(root, { service: url.searchParams.get('service') || '' });
+        return json(res, 200, Object.assign({ ok: true }, out), { 'cache-control': 'no-store' });
+      } catch (e) {
+        return json(res, 500, { ok: false, message: '扫描失败：' + ((e && e.message) || e) });
+      }
+    }
+
+    /* 批量落地选中的提案。
+       三条硬约束：
+         1. 必须 confirm=true —— 这是写规则库，不能靠一次误点；
+         2. 不信任浏览器传来的 patch，按 id 重新扫描取回提案，防止前端构造任意补丁；
+         3. 单次最多 50 条，避免一次改上百条后无法逐条核对。 */
+    if (url.pathname === '/api/admin/repair/scan/apply' && req.method === 'POST') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      let body;
+      try { body = JSON.parse((await readBody(req, 256 * 1024)).toString('utf8') || '{}'); } catch (e) { return json(res, 400, { ok: false, message: '请求体不是合法 JSON' }); }
+      if (body.confirm !== true) return json(res, 400, { ok: false, message: '需要二次确认：请带上 confirm=true' });
+      const ids = [...new Set((Array.isArray(body.ids) ? body.ids : []).map((x) => String(x || '')).filter(Boolean))];
+      if (!ids.length) return json(res, 400, { ok: false, message: '没有选中任何提案' });
+      if (ids.length > 50) return json(res, 400, { ok: false, message: '单次最多应用 50 条，当前 ' + ids.length + ' 条；请分批' });
+
+      const fresh = scanProposals(root, {});
+      const byId = new Map(fresh.proposals.map((p) => [p.id, p]));
+      const results = [];
+      for (const id of ids) {
+        const p = byId.get(id);
+        if (!p) { results.push({ id: id, ok: false, reason: '提案不存在或已应用' }); continue; }
+        if (!p.applicable || !p.patch) { results.push({ id: id, ok: false, reason: '这条需要人工处理，不能自动应用' }); continue; }
+        const record = { id: p.id, service_id: p.service_id, patch: p.patch };
+        let out;
+        try { out = applyPatch(root, record); } catch (e) { out = { ok: false, needs_manual: true, reason: (e && e.message) || String(e) }; }
+        results.push(Object.assign({ id: id, clause: p.clause, service_id: p.service_id, type: p.type }, out));
+      }
+
+      const done = results.filter((r) => r.ok && r.changed !== false).map((r) => r.id);
+      if (done.length) markApplied(root, done, admin.username || admin.id || 'admin');
+      if (results.some((r) => r.ok)) markIndexStale();
+
+      const okCount = results.filter((r) => r.ok).length;
+      return json(res, okCount ? 200 : 422, {
+        ok: okCount > 0,
+        applied: done.length,
+        ok_count: okCount,
+        failed: results.length - okCount,
+        results: results
+      }, { 'cache-control': 'no-store' });
     }
 
     /* 可自动落地的补丁类型（前端展示用） */
@@ -1079,12 +1412,216 @@ const server = http.createServer(async (req, res) => {
       }, { 'cache-control': 'no-store' });
     }
 
+    /* ---------- 后台巡检（六项） ----------
+       和规则体检的分工：体检是「规则库本身有什么毛病」，巡检是「线上跑出来的问题」——
+       答不上来的是缺文件还是没召回、点踩工单为什么没处理、回答有没有引用。
+       一次跑完要几分钟，同步等会被网关掐断，所以同样走 job + 轮询。 */
+    if (url.pathname === '/api/admin/ops/report' && req.method === 'GET') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      return json(res, 200, { ok: true, jobs: OPS_JOBS, labels: OPS_LABEL, report: readOpsReport(root) }, { 'cache-control': 'no-store' });
+    }
+    if (url.pathname === '/api/admin/ops/run' && req.method === 'POST') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      const lockAge = Date.now() - (global.__opsRunningAt || 0);
+      if (global.__opsRunning && lockAge < 20 * 60 * 1000) {
+        return json(res, 429, { ok: false, message: '上一轮巡检还在跑（已 ' + Math.round(lockAge / 1000) + ' 秒），请稍后' });
+      }
+      let body = {};
+      try { body = JSON.parse((await readBody(req, 8 * 1024)).toString('utf8') || '{}'); } catch (e) { body = {}; }
+      const want = Array.isArray(body.jobs) && body.jobs.length ? body.jobs.filter((x) => OPS_JOBS.includes(x)) : OPS_JOBS.slice();
+      if (!want.length) return json(res, 400, { ok: false, message: '没有可执行的项目' });
+      const jobs = global.__opsJobs || (global.__opsJobs = new Map());
+      for (const [k, v] of jobs) if (Date.now() - v.startedAt > 60 * 60 * 1000) jobs.delete(k);
+      const jobId = 'ops_' + Date.now().toString(36);
+      const job = { id: jobId, status: 'running', startedAt: Date.now(), jobs: want };
+      jobs.set(jobId, job);
+      global.__opsRunning = true;
+      global.__opsRunningAt = Date.now();
+      (async () => {
+        try {
+          /* 路径自修可以带一条明确的症状进来（面板上「让 AI 改这条」或运维手工触发）；
+             不传就由巡检自己从最近的点踩工单里挑一条。 */
+          const patchIntent = body && body.patch_intent && body.patch_intent.symptom
+            ? {
+              symptom: String(body.patch_intent.symptom).slice(0, 300),
+              question: String(body.patch_intent.question || '').slice(0, 200),
+              expected: String(body.patch_intent.expected || '').slice(0, 300),
+              service_id: String(body.patch_intent.service_id || '').slice(0, 60)
+            }
+            : null;
+          const report = await runOps({ root, jobs: want, mode: 'manual', patchIntent });
+          job.status = 'done';
+          job.report = report;
+        } catch (e) {
+          job.status = 'failed';
+          job.message = (e && e.message) || String(e);
+        } finally {
+          job.endedAt = Date.now();
+          global.__opsRunning = false;
+        }
+      })();
+      return json(res, 202, { ok: true, job_id: jobId, jobs: want });
+    }
+    if (url.pathname === '/api/admin/ops/job' && req.method === 'GET') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      const job = (global.__opsJobs || new Map()).get(String(url.searchParams.get('id') || ''));
+      if (!job) return json(res, 404, { ok: false, message: '任务不存在或已过期' });
+      return json(res, 200, {
+        ok: true, status: job.status, jobs: job.jobs,
+        elapsed_ms: (job.endedAt || Date.now()) - job.startedAt,
+        message: job.message || '',
+        report: job.status === 'done' ? job.report : null
+      }, { 'cache-control': 'no-store' });
+    }
+
+    /* 一键重启：路径自修过了门，但改的是服务启动时 import 的模块，必须重启才生效。
+       在服务里重启自己会掐断正在返回的响应，所以先回 202，隔 400ms 再交给 systemd；
+       systemctl 进程是独立的，不会被本次重启带走。 */
+    if (url.pathname === '/api/admin/ops/restart' && req.method === 'POST') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      if (!fs.existsSync('/run/systemd/system')) {
+        return json(res, 409, { ok: false, message: '当前不是 systemd 托管（本地开发环境），请手动重启进程' });
+      }
+      json(res, 202, { ok: true, message: '已下发重启，约 3-5 秒后恢复' });
+      setTimeout(() => {
+        try {
+          spawn('systemctl', ['restart', 'naiwa-campus-rule'], { detached: true, stdio: 'ignore' }).unref();
+        } catch (e) { /* 起不来就留给下次手动 */ }
+      }, 400);
+      return;
+    }
+
+    /* ---------- 修补模板库 ----------
+       模板是声明式 JSON（reorder/demote 两种动作），由 template-store 编译成代码。
+       AI 可以自己写模板，但写出来的东西先过 validateTemplate + trialTemplate（语法 + 目标问句真跑），
+       过了才以 trial 状态入库——模板能自动生成，但不能自动生效。 */
+    if (url.pathname === '/api/admin/ops/template' && req.method === 'GET') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      /* ?name= 取单条：模板要能看全文，不能只给摘要 */
+      const only = String(url.searchParams.get('name') || '');
+      if (only) {
+        const one = listTemplates(root).find((t) => t.name === only);
+        if (!one) return json(res, 404, { ok: false, message: '没有这个模板：' + only });
+        return json(res, 200, { ok: true, template: one }, { 'cache-control': 'no-store' });
+      }
+      const items = listTemplates(root).map((t) => ({
+        name: t.name, file: t.file, target: t.target, status: t.status || 'trial', source: t.source || 'ai',
+        describe: t.describe, params: t.params || null, actions: t.actions || [],
+        created_at: t.created_at || null, sample: t.sample || null
+      }));
+      return json(res, 200, { ok: true, items }, { 'cache-control': 'no-store' });
+    }
+    if (url.pathname === '/api/admin/ops/template' && req.method === 'POST') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      let body = {};
+      try { body = JSON.parse((await readBody(req, 16 * 1024)).toString('utf8') || '{}'); } catch (e) { body = {}; }
+      const action = String(body.action || '');
+
+      if (action === 'enable' || action === 'disable') {
+        const t = setTemplateStatus(root, String(body.name || ''), action === 'enable' ? 'trial' : 'disabled');
+        if (!t) return json(res, 404, { ok: false, message: '没有这个模板（内置模板不能改状态）' });
+        return json(res, 200, { ok: true, template: { name: t.name, status: t.status } });
+      }
+
+      /* 让 AI 写一个新模板：跑一次演练再入库，1-2 分钟，走 job 轮询 */
+      if (action === 'propose') {
+        const lockAge = Date.now() - (global.__tplRunningAt || 0);
+        if (global.__tplRunning && lockAge < 10 * 60 * 1000) return json(res, 429, { ok: false, message: '上一个模板还在写（已 ' + Math.round(lockAge / 1000) + ' 秒）' });
+        const jobId = 'tpl_' + Date.now().toString(36);
+        const jobs = global.__opsJobs || (global.__opsJobs = new Map());
+        const job = { id: jobId, status: 'running', startedAt: Date.now(), jobs: ['template'] };
+        jobs.set(jobId, job);
+        global.__tplRunning = true;
+        global.__tplRunningAt = Date.now();
+        (async () => {
+          try {
+            const { createBudget } = await import('./agent/ops/common.js');
+            /* 没指定症状时，从最近一条「路径自修被拒」的记录里取——
+               那些正是模型写代码写崩、但毛病本身是真的、值得换成模板再试一次的样本。 */
+            let symptom = String(body.symptom || '').slice(0, 300);
+            let question = String(body.question || '').slice(0, 200);
+            let expected = String(body.expected || '').slice(0, 200);
+            if (!symptom) {
+              try {
+                const logFile = path.join(root, 'data/agent/ops/patch-log.jsonl');
+                const rows = fs.readFileSync(logFile, 'utf8').split('\n').filter(Boolean).slice(-40).reverse();
+                const hit = rows.map((l) => { try { return JSON.parse(l); } catch (e) { return null; } })
+                  .find((x) => x && x.status === 'rejected' && x.symptom && !/超过时间预算|预算用尽/.test(JSON.stringify(x.problems || [])));
+                if (hit) { symptom = String(hit.symptom).slice(0, 300); question = String(hit.question || '').slice(0, 200); expected = String(hit.expected || '').slice(0, 200); }
+              } catch (e) { /* 没日志就按空跑，模型只会拿到空症状，它会自己放弃 */ }
+            }
+            const r = await runTemplateAuthoring({
+              root,
+              budget: createBudget(4),
+              symptom,
+              question,
+              expected,
+              serviceId: String(body.service_id || '').slice(0, 60)
+            });
+            job.status = 'done';
+            job.report = r;
+          } catch (e) {
+            job.status = 'failed';
+            job.message = (e && e.message) || String(e);
+          } finally {
+            job.endedAt = Date.now();
+            global.__tplRunning = false;
+          }
+        })();
+        return json(res, 202, { ok: true, job_id: jobId });
+      }
+
+      /* 用某个模板真去改一次路径：先生成补丁，再走备份→应用→过门→失败回滚 */
+      if (action === 'apply') {
+        const built = buildTemplatePatch(root, (r, rel) => fs.readFileSync(path.join(r, rel), 'utf8'), 'server/agent/paths', {
+          template: String(body.name || ''),
+          params: body.params || {}
+        });
+        if (built.error) return json(res, 400, { ok: false, message: built.error });
+        const r = applyValidatedPatch({ root, patch: built.patch });
+        /* 落了地就要重启才生效，这里也走自动重载，别让人再去手动 restart */
+        if (r.ok && r.need_restart) scheduleAutoReload();
+        return json(res, r.ok ? 200 : 200, { ok: r.ok, status: r.status, id: r.id, problems: r.problems || [], gate: r.gate || null, need_restart: Boolean(r.need_restart) });
+      }
+
+      /* 只演练不落地：给面板「先看看它要插什么代码」用 */
+      if (action === 'trial') {
+        const t = listTemplates(root).find((x) => x.name === String(body.name || ''));
+        if (!t) return json(res, 404, { ok: false, message: '没有这个模板' });
+        const r = await trialTemplate(root, Object.assign({}, t, { params_defaults: body.params || {} }));
+        return json(res, 200, { ok: r.ok, problems: r.problems || [], preview: r.preview || '' });
+      }
+
+      return json(res, 400, { ok: false, message: '未知 action' });
+    }
+
     /* ---------- 回答反馈工单列表 ---------- */
     if (url.pathname === '/api/admin/feedback' && req.method === 'GET') {
       const admin = requireAdmin(req);
       if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
       const limit = Math.min(Number(new URL(req.url, 'http://x').searchParams.get('limit') || 100) || 100, 500);
       return json(res, 200, { ok: true, items: feedback.list(limit), stats: feedback.stats() }, { 'cache-control': 'no-store' });
+    }
+
+    /* 审核备注：管理员对一条工单写的结论。空字符串 = 删除备注。 */
+    if (url.pathname === '/api/admin/feedback/note' && req.method === 'POST') {
+      const admin = requireAdmin(req);
+      if (!admin) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      let body;
+      try { body = JSON.parse((await readBody(req)).toString('utf8') || '{}'); } catch (e) { return json(res, 400, { ok: false, message: '请求体不是合法 JSON' }); }
+      try {
+        const saved = feedback.setAdminNote(body.id, body.note, admin.username || admin.email || admin.id || '');
+        audit(admin, 'feedback_note', String(body.id || ''), String(body.note || '').slice(0, 200));
+        return json(res, 200, { ok: true, note: saved });
+      } catch (e) {
+        return json(res, 400, { ok: false, message: e.message });
+      }
     }
 
     /* ---------- 账号管理（管理员）---------- */
@@ -1198,6 +1735,88 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, index);
     }
 
+    /* ---------- 条款页（wiki 第一层：页面 + 双链） ----------
+     * 一个接口给全条款页需要的四块：正文、出链/入链、修订历史、讨论。
+     * 为什么合成一个而不是四个：条款页是「一次打开就要看全」的界面，
+     * 四个请求会让页面出现四段先后到的空洞，而这条链路的延迟本来就不高（本地文件 + 内存索引）。
+     */
+    if (url.pathname === '/api/clause' && req.method === 'GET') {
+      const ruleId = url.searchParams.get('rule') || '';
+      const version = url.searchParams.get('version') || '';
+      const clauseId = url.searchParams.get('id') || '';
+      if (!ruleId || !clauseId) return json(res, 400, { ok: false, message: '缺少 rule 或 id' });
+
+      /* 版本缺省时取该规则的最新版（读 index.json，不猜目录名） */
+      let ver = version;
+      const index = readJson(path.join(rulesDir, 'index.json'), { rules: [] });
+      const versions = (index.rules || []).filter((r) => r.rule_id === ruleId);
+      if (!ver && versions.length) ver = versions[versions.length - 1].version;
+      const packFile = path.join(libraryDir, ruleId, ver, 'rule_pack.json');
+      const pack = readJson(packFile, null);
+      if (!pack) return json(res, 404, { ok: false, message: '找不到该规则版本' });
+      const clause = (pack.clauses || []).find((c) => c.clause_id === clauseId);
+      if (!clause) return json(res, 404, { ok: false, message: '找不到该条款' });
+
+      const user = getSessionUser(req);
+      const isAdmin = !!(user && user.role === 'admin');
+      return json(res, 200, {
+        ok: true,
+        pack: { rule_id: pack.rule_id, version: pack.version, title: pack.title, issuer: pack.issuer, status: pack.status, effective_from: pack.effective_from, effective_to: pack.effective_to, source: pack.source || null, version_note: pack.version_note || '' },
+        clause: {
+          clause_id: clause.clause_id, article: clause.article || '', heading: clause.heading || '',
+          text: clause.text || '', conditions: clause.conditions || [], exceptions: clause.exceptions || [],
+          checklist: clause.checklist || [], deadline: clause.deadline || null,
+          keywords: clause.keywords || [], applies_to: clause.applies_to || null
+        },
+        meta: knowledge.getClause(ruleId, ver, clauseId),
+        links: {
+          out: knowledge.outlinksOf(ruleId, ver, clauseId),
+          in: knowledge.backlinksOf(ruleId, ver, clauseId)
+        },
+        history: knowledge.clauseHistory(ruleId, clauseId),
+        discussions: discussions.listForClause(ruleId, ver, clauseId, { includePending: isAdmin })
+      }, { 'cache-control': 'no-store' });
+    }
+
+    /* 全库链接图：管理端看「哪条被引用最多、哪些孤立」，也用于前端「相关条款」。 */
+    if (url.pathname === '/api/knowledge/stats') {
+      return json(res, 200, {
+        ok: true,
+        knowledge: knowledge.stats(),
+        discussions: discussions.stats(),
+        brief_gate: gateStats(path.join(root, 'data/agent/brief-gate.jsonl')),
+        relations: (readJson(path.join(root, 'data/agent/relations.json'), { relations: [] }).relations || []).length
+      }, { 'cache-control': 'no-store' });
+    }
+
+    /* ---------- 条款讨论（wiki 第三层） ---------- */
+    if (url.pathname === '/api/clause-discussions' && req.method === 'POST') {
+      const user = getSessionUser(req);
+      if (!user) return json(res, 401, { ok: false, message: '请先登录' });
+      let body = {};
+      try { body = JSON.parse((await readBody(req, 8192)).toString('utf8') || '{}'); } catch (e) { return json(res, 400, { ok: false, message: '请求体不是合法 JSON' }); }
+      const r = discussions.submit({
+        rule_id: body.rule_id, version: body.version, clause_id: body.clause_id,
+        kind: body.kind || 'question', text: body.text, user
+      });
+      return json(res, r.ok ? 200 : 400, r);
+    }
+
+    if (url.pathname === '/api/admin/clause-discussions' && req.method === 'GET') {
+      if (!requireAdmin(req)) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      return json(res, 200, { ok: true, items: discussions.listAll({ status: url.searchParams.get('status') || '' }), stats: discussions.stats() });
+    }
+
+    if (url.pathname === '/api/admin/clause-discussions/review' && req.method === 'POST') {
+      if (!requireAdmin(req)) return json(res, 403, { ok: false, message: '需要管理员权限' });
+      const user = getSessionUser(req) || {};
+      let body = {};
+      try { body = JSON.parse((await readBody(req, 8192)).toString('utf8') || '{}'); } catch (e) { return json(res, 400, { ok: false, message: '请求体不是合法 JSON' }); }
+      const r = discussions.review(body.id, body.action, { by: user.name || user.username || '', reply: body.reply || '' });
+      if (r.ok) audit(user.id || '', 'clause_discussion_' + body.action, body.id, body.reply || '');
+      return json(res, r.ok ? 200 : 400, r);
+    }
+
     if (url.pathname === '/api/admin/import-reviews' && req.method === 'GET') {
       if (!requireAdmin(req)) return json(res, 403, { ok: false, message: '需要管理员权限' });
       const reviews = readJson(importReviewsFile, []);
@@ -1235,6 +1854,8 @@ const server = http.createServer(async (req, res) => {
       const allowed = ['.docx', '.pdf', '.md', '.txt', '.html', '.doc'];
       if (!allowed.includes(ext)) return json(res, 400, { ok: false, message: '不支持的文件类型：' + ext });
       const buf = await readBody(req);
+      // 入库前就拦掉改过后缀的文件：等到审核预览才报错，用户已经以为传成功了
+      try { checkMagic(buf, ext, filename); } catch (e) { return json(res, 400, { ok: false, message: e.message }); }
       const item = createSubmission(user, filename, buf);
       audit(user, 'upload', item.id, filename);
       return json(res, 200, { ok: true, item });
@@ -1257,7 +1878,7 @@ const server = http.createServer(async (req, res) => {
       if (!item) return json(res, 404, { ok: false, message: '提交不存在' });
       let originalText;
       try {
-        originalText = extractText(fs.readFileSync(path.join(root, item.stored_path)), item.filename);
+        originalText = await extractText(fs.readFileSync(path.join(root, item.stored_path)), item.filename);
       } catch (error) {
         return json(res, 422, { ok: false, message: '无法预览原文：' + error.message });
       }
@@ -1362,7 +1983,82 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+/* 后台巡检的夜间调度。
+ *
+ * 为什么不用系统 crontab：
+ *   巡检要用到服务里的模型通道与发布绑定缓存，跑在独立进程里得把 .env、路径、缓存全重建一遍，
+ *   而且写盘并发时不方便跟服务本身的 index-sync 互斥。放进同一个进程最省事。
+ *
+ * 三条自保：
+ *   1. 只在 03:10–03:40 这个窗口触发，且每天只跑一次（last-auto.json 记日期）；
+ *   2. 手动巡检正在进行时跳过，不叠加烧模型额度；
+ *   3. NAIWA_OPS_AUTO=0 一票关停。 */
+function startOpsScheduler(root) {
+  if (process.env.NAIWA_OPS_AUTO === '0') { console.log('[ops] 自动巡检已关闭（NAIWA_OPS_AUTO=0）'); return; }
+  const stamp = path.join(root, 'data/agent/ops/last-auto.json');
+  const tick = async () => {
+    try {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      if (mins < 190 || mins > 220) return;           /* 03:10 – 03:40 */
+      const day = now.toISOString().slice(0, 10);
+      let last = {};
+      try { last = JSON.parse(fs.readFileSync(stamp, 'utf8')) || {}; } catch (e) { last = {}; }
+      if (last.day === day) return;
+      if (global.__opsRunning) return;
+      global.__opsRunning = true;
+      global.__opsRunningAt = Date.now();
+      fs.mkdirSync(path.dirname(stamp), { recursive: true });
+      fs.writeFileSync(stamp, JSON.stringify({ day, started_at: now.toISOString() }, null, 1), 'utf8');
+      console.log('[ops] 开始夜间巡检');
+      const report = await runOps({ root, jobs: OPS_JOBS.slice(), mode: 'nightly' });
+      console.log('[ops] 巡检完成：' + report.todos.length + ' 条待办，模型调用 ' + (report.budget && report.budget.used) + ' 次');
+    } catch (e) {
+      console.error('[ops] 夜间巡检失败', e && e.message);
+    } finally {
+      global.__opsRunning = false;
+    }
+  };
+  setInterval(tick, 10 * 60 * 1000);
+  setTimeout(tick, 90 * 1000);   /* 启动后 90 秒补一次（重启错过了窗口也能补上） */
+}
+
+/* 部署只传源码，会盖掉 paths/*.js —— 而「已落地」的模板是编译插进这些文件的。
+   这里在启动 2 分钟后自动对账：库里有 status=applied、代码里却没有 auto-patch 标记的，重放一次。
+   失败只记日志，不影响服务。 */
+setTimeout(async () => {
+  try {
+    const { listTemplates } = await import('./agent/ops/template-store.js');
+    const { buildTemplatePatch } = await import('./agent/ops/template-store.js');
+    const { applyValidatedPatch } = await import('./agent/ops/path-patch.js');
+    const applied = listTemplates(root).filter((t) => t.status === 'applied');
+    let touched = 0;
+    for (const t of applied) {
+      let src = '';
+      try { src = fs.readFileSync(path.join(root, 'server/agent/paths', String(t.file || '')), 'utf8'); } catch (e) { continue; }
+      if (src.includes('auto-patch[' + t.name + ']')) continue;
+      const built = buildTemplatePatch(root, (r, rel) => fs.readFileSync(path.join(r, rel), 'utf8'), 'server/agent/paths', { template: t.name, params: t.params_values || {} });
+      if (built.error) { console.error('[ops] 模板重放失败', t.name, built.error); continue; }
+      const ap = applyValidatedPatch({ root, patch: built.patch });
+      console.log('[ops] 模板重放', t.name, ap.ok ? 'ok' : 'rolled back');
+      if (ap.ok) touched += 1;
+    }
+    if (touched) scheduleAutoReload(30);
+  } catch (e) { console.error('[ops] 模板对账异常', e && e.message); }
+}, 120000);
+
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`奶蛙规则助手: http://127.0.0.1:${PORT}/`);
   console.log('AtomGit token 请通过前端表单传入，不写入磁盘。');
+  /* 按「通道」登记：一个平台几把 key 就是几条道（siliconflow / siliconflow#2 …）。
+     面板第一次打开就该看到「硅基流动 空闲 / 基元律动 · key2 空闲」，
+     而不是等第一次调用才发现第二把 key 根本没接进来。 */
+  for (const provider of ['siliconflow', 'tokenrhythm']) {
+    const p = providerConfig(provider);
+    p.keys.forEach((_k, i) => {
+      const laneId = i === 0 ? provider : provider + '#' + (i + 1);
+      registerLane(laneId, { label: p.label + (i ? ' · key' + (i + 1) : '') });
+    });
+  }
+  startOpsScheduler(root);
 });

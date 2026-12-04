@@ -67,7 +67,7 @@ export const TOOL_SPECS = {
     args: { rule_id: 'string?' }
   },
   save_trace: {
-    label: '保存记录', stage: 'answer', timeout_ms: 2000, terminal: true,
+    label: '保存记录', stage: 'answer', timeout_ms: 2000, terminal: true, risk: 'write', confirm: false,
     description: '保存脱敏执行记录',
     args: { trace: 'object' }
   },
@@ -77,6 +77,23 @@ export const TOOL_SPECS = {
     args: { conclusion: 'string', citations: 'array', facts: 'object', summary: 'string?', reply: 'string?' }
   }
 };
+
+/* 风险分级（对齐 Adaptive-rag 的 tools/permissions.py）：
+ *   read        只读，随便调；
+ *   write       有副作用，默认要 ctx.confirmed；内部落盘（save_trace）用 confirm:false 声明免确认；
+ *   destructive 不可逆，必须确认。
+ * 现在这一套工具全是只读，加这一层不是为了马上拦住谁，而是为了以后加
+ * 「提交申请」「撤回材料」这类写工具时，不必回头改调用约定——新工具默认就是需要确认的。 */
+for (const spec of Object.values(TOOL_SPECS)) {
+  if (!spec.risk) spec.risk = 'read';
+  if (spec.risk !== 'read' && spec.confirm === undefined) spec.confirm = true;
+}
+
+export function needsConfirmation(tool) {
+  const spec = TOOL_SPECS[tool];
+  if (!spec) return false;
+  return spec.risk !== 'read' && spec.confirm !== false;
+}
 
 export const TOOL_NAMES = Object.keys(TOOL_SPECS);
 

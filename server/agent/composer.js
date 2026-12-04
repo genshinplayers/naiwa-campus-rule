@@ -5,7 +5,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chatCompletion } from '../llm.js';
+import { chatCompletion, chatCompletionStream } from '../llm.js';
+import { measure } from './metrics.js';
+import { gateBrief, recordGate } from './brief-gate.js';
 
 /* 12 条纪律。每一条都对应一次真实翻车：
  *   「把缺失说成符合」来自 v0.10 的资格误判；「改数字」来自 Verifier 捕获的分值漂移；
@@ -84,6 +86,20 @@ export function promptState() {
 const BAD_OPENER = /^(?:好的[，,]?\s*)?(?:根据|依据|按照|参照|基于)(?:您|你)?(?:提供的|给出的|上述|以上|前面|以下的?)?(?:知识库|资料库?|规则库?|条款|原文|检索结果|参考资料|内容)[^，。；\n]{0,24}[，,：:]\s*/;
 const POLITE_OPENER = /^(?:(?:好的|好|嗯|了解|收到)[，,]?\s*|当然可以[，,]?\s*|没问题[，,]?\s*|我来(?:为你|帮你|给您|替你)(?:解答|回答|说明|梳理)(?:一下)?[，,：:]?\s*)/;
 
+/* 编造「我查过官网」的清理。
+ *
+ * 实测：问「团队人数超过上限怎么算分」，brief 里没有任何官网线索，
+ * 模型却在结尾补了一句「（顺手翻了厦大官网，也没找到这一项的具体数字，不敢替你编）」。
+ * 这不是无害的客套——它把一个没有发生的动作说成事实，等于在答案里伪造取证过程，
+ * 而学生看到「查过官网还没有」会直接放弃追问。
+ * 只删这类括号补充，拒答正文保留：不知道就说不知道是对的，编取证过程不对。 */
+const FAKE_WEB = /[（(][^）)]{0,60}(?:顺手|刚才|另外)?[^）)]{0,20}(?:翻|查|看|搜)了?(?:一下|一遍)?(?:厦大|学校|学院)?官网[^）)]{0,80}[）)]/g;
+export function stripFakeWeb(reply, brief) {
+  const notes = brief && Array.isArray(brief.web_notes) ? brief.web_notes.filter(Boolean) : [];
+  if (notes.length) return String(reply || '');
+  return String(reply || '').replace(FAKE_WEB, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 export function stripOpener(reply) {
   let s = String(reply || '');
   for (let i = 0; i < 3; i++) {
@@ -97,39 +113,116 @@ export function stripOpener(reply) {
   return s.trim();
 }
 
-export async function compose({ brief, pathMeta = {}, model = '', timeoutMs = 12000 }) {
-  const system = [
+/* 增量输出的套话剥离：先缓冲 40 字再决定，不能来一块发一块。
+ *
+ * 真流式下逐块发送，模型先吐出「根据」两个字就已经进了气泡，
+ * 等「知识库内容，」到齐，用户已经看见了，撤不回来。
+ * 缓冲到 40 字或遇到句号/换行再 flush：剥离效果与整段剥离一致，
+ * 代价只是首字最多晚 40 字（约 0.2 秒的生成量），不影响观感。
+ *
+ * 当前前端收到的仍是整段 reply（SSE 只推进度事件），这个函数先在出口层备用；
+ * 一旦接入逐字流，直接换掉 send('delta') 即可，不必再改剥离逻辑。
+ */
+export function stripOpenerStream() {
+  let buf = '';
+  let flushed = false;
+  return {
+    push(chunk) {
+      if (flushed) return String(chunk || '');
+      buf += String(chunk || '');
+      if (buf.length < 40 && !/[。！？\n]/.test(buf)) return '';
+      const out = stripOpener(buf);
+      buf = '';
+      flushed = true;
+      return out;
+    },
+    end() {
+      if (flushed) return '';
+      const out = stripOpener(buf);
+      buf = '';
+      flushed = true;
+      return out;
+    }
+  };
+}
+
+/* system 与 payload 的构造抽出来：整段写话和流式写话必须用同一份输入，
+ * 否则「流式和普通两条路答得不一样」，而这种差异最难查。 */
+function buildSystem(brief, pathMeta) {
+  return [
     loadGlobalRules(),
+    '问规则何时发布、何时施行、是不是最新版时，只能用引用条款里的「收录日期」「原文标注施行日」回答；两者都没有就说资料里没写，不得用「今年」「最近」推算。',
     pathMeta.answerPrompt ? '本条路径的额外要求：' + pathMeta.answerPrompt : '',
+    '最近对话只用来理解指代（如「那这个呢」指上一轮哪一项），不得用里面的金额、条件或结论补充当前 brief；与 brief 冲突时一律以 brief 为准。',
     '风格要求：' + (brief.style || '先给结论，再给依据，200 字内') + '。'
   ].filter(Boolean).join('\n');
+}
 
-  const payload = {
+/* 历史只作为「指代上下文」，不是事实来源：
+ * 截到 2000 字以内，避免把 brief 挤出预算；role 转成学生/助手，避免模型把两边搞混。 */
+function trimHistory(history, maxChars = 2000) {
+  const list = (Array.isArray(history) ? history : []).filter((m) => m && String(m.content || '').trim());
+  const out = [];
+  let total = 0;
+  for (let i = list.length - 1; i >= 0; i--) {
+    const text = String(list[i].content).slice(0, 400);
+    if (total + text.length > maxChars && out.length) break;
+    out.unshift({ 说话人: list[i].role === 'assistant' ? '奶蛙' : '学生', 内容: text });
+    total += text.length;
+  }
+  return out;
+}
+
+function buildPayload(brief, pathMeta, history) {
+  return {
     用户问题: brief.user_question,
     路径: brief.path_id,
+    最近对话: trimHistory(history),
     结论: brief.conclusion,
     可以说的内容: brief.allowed_claims,
     禁止说的内容: brief.forbidden_claims,
     计算项: brief.calculations,
-    引用条款: brief.citations.map((c) => ({ 编号: c.clause_id, 标题: c.heading, 原文: String(c.quote).slice(0, 640) })),
+    引用条款: brief.citations.map((c) => ({ 编号: c.clause_id, 标题: c.heading, 原文: String(c.quote).slice(0, 640), 收录日期: c.published || null, 原文标注施行日: c.effective || null })),
     还缺的事实: brief.missing_facts,
     需要追问: brief.next_question ? brief.next_question.question : null,
     补充说明: brief.notes || '',
     官网最新通知: (brief.web_notes || []).map((n) => ({ 标题: n.title, 站点: n.site, 链接: n.url }))
   };
+}
+
+export async function compose({ brief, pathMeta = {}, model = '', timeoutMs = 12000, history = [] }) {
+  /* 前置闸：brief 不合格就别让模型开口。
+   * 放行之外的两档都返回 null，由调用方走 renderBriefFallback 的确定性排版——
+   * 这不是「失败」，而是「这份 brief 不需要润色」，用户拿到的是原文，不是空回复。
+   * 判定与统计都在 brief-gate.js，这里只做分流。 */
+  const gate = gateBrief(brief);
+  if (process.env.NAIWA_GATE_DEBUG === '1' && gate.action !== 'pass') console.log('[gate] ' + gate.action + ' ' + JSON.stringify((gate.reasons || []).map((r) => r.code + ':' + r.message)).slice(0, 300));
+  if (gate.action !== 'pass') {
+    recordGate(brief, gate, { via: 'compose', path_label: pathMeta && pathMeta.label });
+    if (process.env.NAIWA_GATE_LOG !== '0') {
+      console.warn('[brief-gate] ' + gate.action + ' · ' + (brief && brief.path_id) + ' · ' + gate.codes.join(','));
+    }
+    return null;
+  }
+
+  const system = buildSystem(brief, pathMeta);
+  const payload = buildPayload(brief, pathMeta, history);
 
   let timer = null;
   try {
-    const out = await Promise.race([
+    const out = await measure('llm_ms', () => Promise.race([
       chatCompletion({
         messages: [{ role: 'system', content: system }, { role: 'user', content: JSON.stringify(payload) }],
         temperature: 0.2,
-        max_tokens: 260,
-        model
+        /* 清单型回答要 6-8 行，260 会在中途截断；只是转述，多给几百 token 不增加延迟 */
+        max_tokens: brief && brief.list_mode ? 700 : 260,
+        model,
+        /* 只做转述，不需要推理：关掉思考，实测写话从 3.4 秒降到 0.5 秒 */
+        thinking: 'disabled'
       }),
       new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('COMPOSE_TIMEOUT')), timeoutMs); })
-    ]).finally(() => { if (timer) clearTimeout(timer); });
-    const reply = stripOpener(String(out.content || ''));
+    ])).finally(() => { if (timer) clearTimeout(timer); });
+    const reply = stripFakeWeb(stripOpener(String(out.content || '')), brief);
     if (!reply.trim()) return null;
     return { reply, model: out.model, provider: out.provider, fallback: out.fallback };
   } catch (e) {
@@ -138,7 +231,7 @@ export async function compose({ brief, pathMeta = {}, model = '', timeoutMs = 12
 }
 
 /* 校验不通过时的重写：把问题点原样告诉模型，只给一次机会 */
-export async function recompose({ brief, pathMeta = {}, model = '', issues = [], timeoutMs = 8000 }) {
+export async function recompose({ brief, pathMeta = {}, model = '', issues = [], timeoutMs = 8000, history = [] }) {
   const system = [
     loadGlobalRules(),
     '你上一次的回复违反了这些约束，必须改正：',
@@ -146,23 +239,97 @@ export async function recompose({ brief, pathMeta = {}, model = '', issues = [],
   ].join('\n');
   const user = JSON.stringify({
     用户问题: brief.user_question,
+    最近对话: trimHistory(history),
     结论: brief.conclusion,
     可以说的内容: brief.allowed_claims,
     禁止说的内容: brief.forbidden_claims,
     计算项: brief.calculations,
-    引用条款: brief.citations.map((c) => ({ 编号: c.clause_id, 标题: c.heading, 原文: String(c.quote).slice(0, 640) })),
+    引用条款: brief.citations.map((c) => ({ 编号: c.clause_id, 标题: c.heading, 原文: String(c.quote).slice(0, 640), 收录日期: c.published || null, 原文标注施行日: c.effective || null })),
     官网最新通知: (brief.web_notes || []).map((n) => ({ 标题: n.title, 站点: n.site, 链接: n.url })),
     需要追问: brief.next_question ? brief.next_question.question : null
   });
   let timer = null;
   try {
-    const out = await Promise.race([
+    const out = await measure('llm_ms', () => Promise.race([
       chatCompletion({ messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0.1, max_tokens: 240, model }),
       new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('COMPOSE_TIMEOUT')), timeoutMs); })
-    ]).finally(() => { if (timer) clearTimeout(timer); });
-    const reply = stripOpener(String(out.content || ''));
+    ])).finally(() => { if (timer) clearTimeout(timer); });
+    const reply = stripFakeWeb(stripOpener(String(out.content || '')), brief);
     return reply.trim() ? { reply, model: out.model, provider: out.provider } : null;
   } catch (e) {
+    return null;
+  }
+}
+
+/* ---------- 流式写话 ----------
+ *
+ * 目标只有一个：让第一个字尽早出现。所以不能等 40 字缓冲（那是老 stripOpenerStream 的策略，
+ * 它假设「反正整段都要等」，与流式的目标正好相反）。
+ *
+ * 这里的策略是「看开头决定」：
+ *   开头不像套话 → 立刻放行，一个字都不多等；
+ *   开头像套话（根据/依据/好的/我来…）→ 等一个标点或 24 字，剥掉再放行。
+ * 最坏情况是首字晚一个短句（10 字量级），而不是晚 40 字。
+ */
+const OPENER_LOOKING = /^(?:好的?[，,]?\s*)?(?:根据|依据|按照|参照|基于|当然|没问题|我来|嗯)/;
+
+function openerFilter(onDelta) {
+  let buf = '';
+  let opened = false;
+  const flush = (text) => { if (text) onDelta(text); };
+  return {
+    push(piece) {
+      if (opened) return flush(piece);
+      buf += String(piece || '');
+      if (!OPENER_LOOKING.test(buf)) { opened = true; const t = buf; buf = ''; return flush(t); }
+      if (/[，,。；：\n]/.test(buf) || buf.length >= 24) {
+        opened = true;
+        const t = stripOpener(buf);
+        buf = '';
+        return flush(t);
+      }
+    },
+    end() {
+      if (opened) return;
+      opened = true;
+      const t = stripOpener(buf);
+      buf = '';
+      flush(t);
+    }
+  };
+}
+
+/* 返回 null 表示「这条 brief 不该润色」（brief-gate 拦下）或整段失败，由调用方走非流式或模板。
+ * partial:true 表示流到一半断了——已经推出去的字收不回来，上层要用最终答案覆盖。 */
+export async function composeStream({ brief, pathMeta = {}, model = '', timeoutMs = 20000, onDelta = () => {}, history = [] } = {}) {
+  const gate = gateBrief(brief);
+  if (gate.action !== 'pass') {
+    recordGate(brief, gate, { via: 'compose_stream', path_label: pathMeta && pathMeta.label });
+    return null;
+  }
+  const system = buildSystem(brief, pathMeta);
+  const payload = buildPayload(brief, pathMeta, history);
+  const filter = openerFilter((text) => { pushed += text; onDelta(text); });
+  let pushed = '';
+  try {
+    const out = await chatCompletionStream({
+      messages: [{ role: 'system', content: system }, { role: 'user', content: JSON.stringify(payload) }],
+      temperature: 0.2,
+      max_tokens: brief && brief.list_mode ? 700 : 260,
+      model,
+      owner: 'compose_stream',
+      timeoutMs,
+      thinking: 'disabled',
+      onDelta: (piece) => filter.push(piece)
+    });
+    filter.end();
+    const reply = String(pushed).trim();
+    if (!reply) return null;
+    return { reply, model: out.model, provider: out.provider, ttft_ms: out.ttft_ms, streamed: true };
+  } catch (e) {
+    filter.end();
+    const reply = String(pushed || (e && e.partial) || '').trim();
+    if (e && e.partial) return { reply, model, provider: '', partial: true, error: String(e.message || '').slice(0, 120) };
     return null;
   }
 }

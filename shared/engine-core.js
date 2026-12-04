@@ -158,7 +158,10 @@
     var hasUnknown = relevant.some(function (c) { return c.state === 'UNKNOWN'; });
     var hasMismatch = relevant.some(function (c) { return c.state === 'MISMATCH'; });
 
-    var scope = pack.scope && Object.prototype.hasOwnProperty.call(facts, 'college') ? pack.scope : null;
+    /* 校级文件 scope 里没有 college（存 null）：这种情况不做学院范围判定。
+       原先只判断 facts 里有没有 college，用户填了学院、包又以 null 表示校级时，
+       下面 cv.indexOf(scope.college) 会直接抛 TypeError，整页条款渲染中断（空白）。 */
+    var scope = pack.scope && pack.scope.college && Object.prototype.hasOwnProperty.call(facts, 'college') ? pack.scope : null;
     var cv = (facts.college || '').trim();
     /* AERO 是内部缩写，与 scope.college 的中文名互认，否则答「是」会被误判成范围不符 */
     var scopeMismatch = scope && facts.college && !([scope.college, 'AERO'].includes(cv) || cv.indexOf(scope.college) >= 0 || scope.college.indexOf(cv) >= 0);
@@ -195,7 +198,14 @@
 
     if (scopeUnknown) missing.unshift({ subject: 'college', question: '你是' + scope.college + '本科生吗？', impact: 1, options: [] });
     if (scopeMismatch) missing = [];
-    var citations = relevant.filter(function (c) { return !scopeMismatch && c.clause.text; }).map(function (c) {
+    /* 引用只留「有判定意义或带材料/时限」的条款：
+     * 原先把整包非 SKIP 条款全部当引用倒进答案（勤工助学 51 条全出），
+     * 既淹没重点，也让「保证」这类原文用词触发越权表述检查。 */
+    var citeWorthy = relevant.filter(function (c) {
+      return !scopeMismatch && c.clause.text && (c.state !== 'INFO' ||
+        (c.clause.checklist && c.clause.checklist.length) || c.clause.deadline);
+    }).slice(0, 6);
+    var citations = citeWorthy.map(function (c) {
       return { clause_id: c.clause.clause_id, article: c.clause.article, heading: c.clause.heading, quote: c.quote };
     });
 
@@ -212,16 +222,16 @@
     relevant.forEach(function (c) { if (!deadline && c.clause.deadline) deadline = Object.assign({}, c.clause.deadline, { clause_id: c.clause.clause_id }); });
 
     var summaryMap = {
-      eligible: '按已提供事实，满足当前规则包的全部强制条件。',
-      ineligible: '存在不满足的强制条件，建议先处理阻断项，或改走替代事项。',
-      need_info: '还有关键事实未提供，暂不能下结论；请先回答追问。',
-      manual_review: '条款含裁量或转专业等情形，需人工确认后才能认定。'
+      eligible: '已提供的信息符合本规则列明的必备条件。',
+      ineligible: '根据已提供的信息，部分必备条件未满足。请查看具体条件和对应条款。',
+      need_info: '请补充下列信息，继续完成资格预检。',
+      manual_review: '请由学校主管部门核对需要人工确认的条件。'
     };
     var summary = summaryMap[conclusion];
     var exception = relevant.filter(function (c) { return c.state === 'EXCEPTION'; })[0];
-    if (exception && conclusion === 'eligible') summary = '适用例外/放宽条款：' + exception.note;
-    if (scopeMismatch) summary = '当前规则仅适用于' + scope.college + '本科生，请向所在学院核实适用通知。';
-    else if (scopeUnknown) summary = '请先确认学院。当前规则适用于' + scope.college + '本科生。';
+    if (exception && conclusion === 'eligible') summary = '符合放宽条件。' + exception.note;
+    if (scopeMismatch) summary = '本批次规则面向' + scope.college + '本科生。请查看你所在学院发布的同批次通知。';
+    else if (scopeUnknown) summary = '请确认学院。本批次通知的对象为' + scope.college + '本科生。';
 
     var alternatives = conclusion === 'ineligible' ? (pack.alternatives || []) : [];
 
@@ -259,7 +269,7 @@
       deadline: scopeMismatch ? null : deadline,
       citations: citations,
       alternatives: alternatives,
-      disclaimer: '本结果仅为资格预检，最终认定以学校主管部门为准。'
+      disclaimer: '本报告记录资格预检结果。办理和资格认定以学校正式发布的文件为准。'
     };
   };
 
@@ -271,7 +281,7 @@
   };
   NW.conclusionMeta = {
     eligible: { label: '符合预检条件', color: 'ok' },
-    ineligible: { label: '存在阻断项', color: 'bad' },
+    ineligible: { label: '部分条件未满足', color: 'bad' },
     need_info: { label: '待补充信息', color: 'warn' },
     manual_review: { label: '需人工确认', color: 'manual' }
   };

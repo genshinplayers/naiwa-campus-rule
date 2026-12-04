@@ -214,7 +214,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "评审对象",
+    "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+    "matched_facts": [
+     "二年级"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-02",
@@ -247,7 +258,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "评审对象",
+    "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-ns-03",
@@ -282,7 +303,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "国家奖学金排名",
+    "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+    "matched_facts": [
+     "前10%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-04",
@@ -315,7 +347,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ns-05",
@@ -348,7 +381,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ns-06",
@@ -381,7 +415,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ns-07",
@@ -414,7 +449,8 @@
    "difficulty": "hard",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ns-08",
@@ -448,7 +484,9 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null,
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-ns-09",
@@ -482,7 +520,9 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null,
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-ns-10",
@@ -515,7 +555,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "disputed",
-   "tags_note": "口径冲突：expected_conclusion 与 conclusion_targeted 不一致，需人工裁定"
+   "tags_note": "口径冲突：expected_conclusion 与 conclusion_targeted 不一致，需人工裁定",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "兼得限制",
+    "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-11",
@@ -548,7 +597,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "兼得限制",
+    "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-12",
@@ -581,7 +639,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "兼得限制",
+    "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-13",
@@ -616,7 +683,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "转专业",
+    "quote": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-14",
@@ -649,7 +725,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "国家奖学金排名",
+    "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+    "matched_facts": [
+     "前10%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-15",
@@ -684,7 +771,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ns-16",
@@ -718,7 +806,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ns-17",
@@ -753,7 +842,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "材料与时限",
+    "quote": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-18",
@@ -788,7 +886,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-19",
@@ -823,7 +930,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-ns-20",
@@ -858,7 +974,8 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "gd-ns-01",
@@ -882,7 +999,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "评审对象",
+    "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "gd-ns-02",
@@ -906,7 +1032,8 @@
    "difficulty": "hard",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-il-01",
@@ -941,7 +1068,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "评审对象",
+    "quote": "国家奖学金、国家励志奖学金的奖励对象为在校二年级以上（含二年级）的本科学生。",
+    "matched_facts": [
+     "二年级"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-02",
@@ -974,7 +1112,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-il-03",
@@ -1009,7 +1157,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "家庭经济困难认定",
+    "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-04",
@@ -1044,7 +1201,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "家庭经济困难认定",
+    "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-05",
@@ -1079,7 +1245,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [
+     "前50%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-06",
@@ -1114,7 +1291,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [
+     "前50%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-07",
@@ -1147,7 +1335,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-il-08",
@@ -1180,7 +1369,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-il-09",
@@ -1213,7 +1403,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "disputed",
-   "tags_note": "口径冲突：expected_conclusion 与 conclusion_targeted 不一致，需人工裁定"
+   "tags_note": "口径冲突：expected_conclusion 与 conclusion_targeted 不一致，需人工裁定",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "兼得限制",
+    "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-10",
@@ -1246,7 +1445,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "兼得限制",
+    "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-11",
@@ -1279,7 +1487,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "兼得限制",
+    "quote": "国家奖学金与国家励志奖学金不能同时兼得；与除文庆、本栋、亚南三大奖之外的校级奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-12",
@@ -1314,7 +1531,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "家庭经济困难认定",
+    "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-13",
@@ -1349,7 +1575,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [
+     "前50%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-14",
@@ -1382,7 +1619,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "国家奖学金排名",
+    "quote": "国家奖学金申请者成绩排名应位于同年级本专业前 10%，有突出表现者可适当放宽至 30%。",
+    "matched_facts": [
+     "前10%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-15",
@@ -1417,7 +1665,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "转专业",
+    "quote": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-16",
@@ -1452,7 +1709,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "材料与时限",
+    "quote": "9 月 19 日—9 月 22 日申请，9 月 22 日 20:00 前提交材料。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-17",
@@ -1485,7 +1751,8 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-il-18",
@@ -1520,7 +1787,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "转专业",
+    "quote": "2026 年 7 月转专业的同学应回转专业前的所在单位参评。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-19",
@@ -1555,7 +1831,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "ga-il-20",
@@ -1590,7 +1875,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "国家励志奖学金排名",
+    "quote": "国家励志奖学金申请者成绩排名应位于同年级本专业前 50%。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "gd-il-01",
@@ -1616,7 +1910,16 @@
    "difficulty": "hard",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "家庭经济困难认定",
+    "quote": "申请国家励志奖学金的同学需提前通过 2026—2027 学年家庭经济困难认定。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "xmu-national-scholarship-2026",
+    "version": "2026.2"
+   }
   },
   {
    "case_id": "gd-il-02",
@@ -1640,7 +1943,8 @@
    "difficulty": "hard",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-es-01",
@@ -1673,7 +1977,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申",
+    "quote": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申请、同时兼得，但最多只能同时获得两项奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-es-02",
@@ -1706,7 +2020,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "第二条本办法适用于厦门大学正式注册的全日制在校本科生。",
+    "quote": "第二条本办法适用于厦门大学正式注册的全日制在校本科生。\n第二章奖学金种类",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-03",
@@ -1741,7 +2064,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申",
+    "quote": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申请、同时兼得，但最多只能同时获得两项奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-04",
@@ -1774,7 +2106,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申",
+    "quote": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申请、同时兼得，但最多只能同时获得两项奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-05",
@@ -1807,7 +2148,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能",
+    "quote": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能同时兼得。\n第三章奖励条件",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-06",
@@ -1840,7 +2190,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能",
+    "quote": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能同时兼得。\n第三章奖励条件",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-07",
@@ -1873,7 +2232,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能",
+    "quote": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能同时兼得。\n第三章奖励条件",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-08",
@@ -1906,7 +2274,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第三条优秀学生奖学金的种类为：",
+    "quote": "第三条优秀学生奖学金的种类为：\n（一）学业优秀奖学金；\n（二）学业进步奖学金；\n（三）学术创新奖学金；\n（四）社会实践奖学金；\n（五）志愿服务奖学金；\n（六）社会工作奖学金；\n（七）文体优秀奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-09",
@@ -1941,7 +2318,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第三条优秀学生奖学金的种类为：",
+    "quote": "第三条优秀学生奖学金的种类为：\n（一）学业优秀奖学金；\n（二）学业进步奖学金；\n（三）学术创新奖学金；\n（四）社会实践奖学金；\n（五）志愿服务奖学金；\n（六）社会工作奖学金；\n（七）文体优秀奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-10",
@@ -1974,7 +2360,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第三条优秀学生奖学金的种类为：",
+    "quote": "第三条优秀学生奖学金的种类为：\n（一）学业优秀奖学金；\n（二）学业进步奖学金；\n（三）学术创新奖学金；\n（四）社会实践奖学金；\n（五）志愿服务奖学金；\n（六）社会工作奖学金；\n（七）文体优秀奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-11",
@@ -2009,7 +2404,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应",
+    "quote": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还必须符合以下条件：\n（一）学业优秀奖学金：奖励学习成绩优秀的学生，采用学生在其",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-12",
@@ -2042,7 +2446,19 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应",
+    "quote": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还必须符合以下条件：\n（一）学业优秀奖学金：奖励学习成绩优秀的学生，采用学生在其",
+    "matched_facts": [
+     "前50%",
+     "30%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-13",
@@ -2077,7 +2493,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应",
+    "quote": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还必须符合以下条件：\n（一）学业优秀奖学金：奖励学习成绩优秀的学生，采用学生在其",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-14",
@@ -2110,7 +2535,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申",
+    "quote": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申请、同时兼得，但最多只能同时获得两项奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-es-15",
@@ -2143,7 +2578,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "第二条本办法适用于厦门大学正式注册的全日制在校本科生。",
+    "quote": "第二条本办法适用于厦门大学正式注册的全日制在校本科生。\n第二章奖学金种类",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-es-16",
@@ -2178,7 +2623,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-es-17",
@@ -2213,7 +2659,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-17",
+    "heading": "第十六条本办法自2013年9月1日起执行。原发布的《厦门大学本、专科优秀学生奖学金评奖办法》(厦",
+    "quote": "第十六条本办法自2013年9月1日起执行。原发布的《厦门大学本、专科优秀学生奖学金评奖办法》(厦大学〔2003〕17号)和《厦门大学本、专科学生单项奖学金评奖办法（2007年修订）》同时废止。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-es-18",
@@ -2248,7 +2704,17 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-17",
+    "heading": "第十六条本办法自2013年9月1日起执行。原发布的《厦门大学本、专科优秀学生奖学金评奖办法》(厦",
+    "quote": "第十六条本办法自2013年9月1日起执行。原发布的《厦门大学本、专科优秀学生奖学金评奖办法》(厦大学〔2003〕17号)和《厦门大学本、专科学生单项奖学金评奖办法（2007年修订）》同时废止。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-es-19",
@@ -2283,7 +2749,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-13",
+    "heading": "第十二条优秀学生奖学金的评审程序为：",
+    "quote": "第十二条优秀学生奖学金的评审程序为：\n（一）学生工作处下发评奖通知；\n（二）学院组织评奖工作，接受学生个人申报；\n（三）学院审核、确定初评结果，公示3个工作日，无异议后报学生工作处审核；",
+    "matched_facts": [
+     "3个"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-es-20",
@@ -2318,7 +2795,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应",
+    "quote": "第六条凡参评优秀学生奖学金的学生除应具备《厦门大学学生表彰奖励暂行规定》中第十一条的要求外，其应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还必须符合以下条件：\n（一）学业优秀奖学金：奖励学习成绩优秀的学生，采用学生在其",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-es-01",
@@ -2342,7 +2828,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申",
+    "quote": "第四条第三条列举的各项优秀学生奖学金（除学业优秀奖学金和学业进步奖学金不可同时兼得外）可以同时申请、同时兼得，但最多只能同时获得两项奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-es-02",
@@ -2366,7 +2861,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能",
+    "quote": "第五条第三条列举的各项优秀学生奖学金，与国家奖学金、国家励志奖学金和校级奖学金在同一自然年内不能同时兼得。\n第三章奖励条件",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生优秀学生奖学金评定暂行管理办法-厦大学-2013-19-号-802755",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-01",
@@ -2401,7 +2905,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "第八条 校级奖学金评审机构：",
+    "quote": "第八条 校级奖学金评审机构：\n（一）学校成立校级奖学金评奖委员会，由校领导、相关职能部门、各学院负责人组成，具体负责校级奖学金各奖项的评定、审查，评审需要差额评选的校级奖学金项目，指导各学院校级奖学金评审工作。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-02",
@@ -2436,7 +2949,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第四条 本办法适用于取得厦门大学学籍的普通全日制在校二年级以上（含二年级）本科生。",
+    "quote": "第四条 本办法适用于取得厦门大学学籍的普通全日制在校二年级以上（含二年级）本科生。",
+    "matched_facts": [
+     "二年级"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-03",
@@ -2469,7 +2993,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-13",
+    "heading": "第十三条 获校级奖学金未满一年的，除可以参评文庆、本栋、亚南奖学金外，不得参评其他校级奖学金。",
+    "quote": "第十三条 获校级奖学金未满一年的，除可以参评文庆、本栋、亚南奖学金外，不得参评其他校级奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-sc-04",
@@ -2504,7 +3038,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时",
+    "quote": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-05",
@@ -2537,7 +3080,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时",
+    "quote": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-06",
@@ -2570,7 +3122,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时",
+    "quote": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-07",
@@ -2603,7 +3164,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时",
+    "quote": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-08",
@@ -2638,7 +3208,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时",
+    "quote": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-09",
@@ -2673,7 +3252,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-sc-10",
@@ -2708,7 +3288,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "第七条 参评文庆、本栋、亚南奖学金的课程成绩为在学期间的所有年度成绩；有校际交流学习经历的，计入",
+    "quote": "第七条 参评文庆、本栋、亚南奖学金的课程成绩为在学期间的所有年度成绩；有校际交流学习经历的，计入绩点的课程成绩一并纳入计算。\n参评其他校级奖学金的课程成绩为评审周期成绩，评审周期以参评时的前三个学期（含第三学期）成绩为依据；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-11",
@@ -2743,7 +3332,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第五条 校级奖学金的基本申请条件：",
+    "quote": "第五条 校级奖学金的基本申请条件：\n（一）热爱社会主义祖国，拥护中国共产党的领导;\n（二）遵守宪法和法律，遵守学校规章制度，评审周期无违法违纪行为;\n（三）爱校荣校，有较强的集体荣誉感、认同感；\n（四）诚实守信，道德品质优良；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-12",
@@ -2778,7 +3376,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "第九条 校级奖学金的评审程序：",
+    "quote": "第九条 校级奖学金的评审程序：\n（一）学校发布评奖通知，分配各学院具体奖项的推荐名额；\n（二）学生在规定时间内向学院提交申请材料；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-13",
@@ -2813,7 +3420,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第五条 校级奖学金的基本申请条件：",
+    "quote": "第五条 校级奖学金的基本申请条件：\n（一）热爱社会主义祖国，拥护中国共产党的领导;\n（二）遵守宪法和法律，遵守学校规章制度，评审周期无违法违纪行为;\n（三）爱校荣校，有较强的集体荣誉感、认同感；\n（四）诚实守信，道德品质优良；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-14",
@@ -2848,7 +3464,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第四条 本办法适用于取得厦门大学学籍的普通全日制在校二年级以上（含二年级）本科生。",
+    "quote": "第四条 本办法适用于取得厦门大学学籍的普通全日制在校二年级以上（含二年级）本科生。",
+    "matched_facts": [
+     "二年级"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-15",
@@ -2883,7 +3510,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时",
+    "quote": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-16",
@@ -2918,7 +3554,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "第九条 校级奖学金的评审程序：",
+    "quote": "第九条 校级奖学金的评审程序：\n（一）学校发布评奖通知，分配各学院具体奖项的推荐名额；\n（二）学生在规定时间内向学院提交申请材料；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-sc-17",
@@ -2953,7 +3598,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-19",
+    "heading": "第十九条 本办法自2023年9月1日起施行，《厦门大学校级奖学金（本科生）评审暂行管理办法》（厦",
+    "quote": "第十九条 本办法自2023年9月1日起施行，《厦门大学校级奖学金（本科生）评审暂行管理办法》（厦大学〔2011〕42号）同时废止。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-sc-18",
@@ -2988,7 +3643,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-sc-19",
@@ -3023,7 +3679,8 @@
    "difficulty": "hard",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-sc-20",
@@ -3058,7 +3715,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-11",
+    "heading": "第十一条 文庆、本栋、亚南奖学金实行差额评定，落选的候选人是否再参评当期其他校级奖学金由学院决定",
+    "quote": "第十一条 文庆、本栋、亚南奖学金实行差额评定，落选的候选人是否再参评当期其他校级奖学金由学院决定。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-sc-01",
@@ -3082,7 +3748,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-13",
+    "heading": "第十三条 获校级奖学金未满一年的，除可以参评文庆、本栋、亚南奖学金外，不得参评其他校级奖学金。",
+    "quote": "第十三条 获校级奖学金未满一年的，除可以参评文庆、本栋、亚南奖学金外，不得参评其他校级奖学金。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "gd-sc-02",
@@ -3106,7 +3782,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时",
+    "quote": "第十四条 除文庆、本栋、亚南奖学金外，校级奖学金与国家奖学金、国家励志奖学金在同一学年内不能同时兼得。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学校级奖学金-本科生-评审办法-2022-修订-厦大学-2022-99-号-572859",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-01",
@@ -3140,7 +3825,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-12",
+    "heading": "第十一条学校要加强学生的诚信教育，教育学生如实提供家庭情况，及时告知家庭经济状况显著变化情况。如",
+    "quote": "第十一条学校要加强学生的诚信教育，教育学生如实提供家庭情况，及时告知家庭经济状况显著变化情况。如学生家庭经济状况发生显著变化，学校应及时做出调整。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-02",
@@ -3174,7 +3868,19 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第三条本实施办法所称家庭经济困难学生是指学生本人及其家庭所能筹集到的资金，难以支付其在校学习期间",
+    "quote": "第三条本实施办法所称家庭经济困难学生是指学生本人及其家庭所能筹集到的资金，难以支付其在校学习期间的学习和生活基本费用的学生。\n根据我校实际情况和经济困难程度，家庭经济困难学生认定标准分为特殊困难、困难和一般困难三个档次。",
+    "matched_facts": [
+     "5%",
+     "10%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-03",
@@ -3208,7 +3914,9 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null,
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-fa-04",
@@ -3242,7 +3950,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-15",
+    "heading": "第十四条学校各项经济困难资助的对象原则上应是已认定的家庭经济困难学生。对于因突发事件造成家庭经济",
+    "quote": "第十四条学校各项经济困难资助的对象原则上应是已认定的家庭经济困难学生。对于因突发事件造成家庭经济困难的，应及时申请认定。\n第五章附则",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-05",
@@ -3276,7 +3993,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-06",
+    "heading": "第五条认定标准",
+    "quote": "第五条认定标准\n基本条件\n家庭经济困难学生申请认定须符合下列基本条件之一：\n（1）孤儿、烈士子女或优抚家庭子女等无直接经济来源者；\n（2）单亲或父母年事已高或患病长期卧床家庭缺乏劳动力，家庭又无固定经济来源且亲友无资助能力者；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-06",
@@ -3310,7 +4036,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-11",
+    "heading": "第十条资助评定发放程序和工作要求",
+    "quote": "第十条资助评定发放程序和工作要求\n1.校学生资助管理中心根据各学院、研究院家庭经济困难学生实际比例，划定本学年资助计划，由学院、研究院统筹安排。\n2.校学生资助管理中心向全校发布资助项目，学生登陆学生管理系统申请。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-07",
@@ -3344,7 +4079,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "第七条认定程序和工作要求",
+    "quote": "第七条认定程序和工作要求\n1.首次申请认定的学生和家庭经济情况发生显著变化需要变更困难等级的学生要如实填写《厦门大学学生及家庭情况调查表》（以下简称《调查表》），并持该表到家庭所在地乡、镇或街道民政部门签署意见并加盖公章，以证明其家庭经济状",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-08",
@@ -3378,7 +4122,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "第七条认定程序和工作要求",
+    "quote": "第七条认定程序和工作要求\n1.首次申请认定的学生和家庭经济情况发生显著变化需要变更困难等级的学生要如实填写《厦门大学学生及家庭情况调查表》（以下简称《调查表》），并持该表到家庭所在地乡、镇或街道民政部门签署意见并加盖公章，以证明其家庭经济状",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-09",
@@ -3412,7 +4165,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-fa-10",
@@ -3445,7 +4199,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "第七条认定程序和工作要求",
+    "quote": "第七条认定程序和工作要求\n1.首次申请认定的学生和家庭经济情况发生显著变化需要变更困难等级的学生要如实填写《厦门大学学生及家庭情况调查表》（以下简称《调查表》），并持该表到家庭所在地乡、镇或街道民政部门签署意见并加盖公章，以证明其家庭经济状",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-11",
@@ -3479,7 +4242,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-10",
+    "heading": "第九条资助原则",
+    "quote": "第九条资助原则\n1.主动申请原则。需要资助的学生一般应主动提出申请。\n2.差异性原则。学校对家庭经济困难程度不同的学生的资助应体现梯度差异。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-12",
@@ -3512,7 +4284,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "第八条学校建立并逐步完善以国家助学贷款为主体、奖助学金、勤工助学、特殊困难补助、“绿色通道”和学",
+    "quote": "第八条学校建立并逐步完善以国家助学贷款为主体、奖助学金、勤工助学、特殊困难补助、“绿色通道”和学生人身保险等资助形式为辅助的学生经济资助体系。本实施办法所指资助主要指各类助学金和困难补助。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-fa-13",
@@ -3545,7 +4327,17 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "第八条学校建立并逐步完善以国家助学贷款为主体、奖助学金、勤工助学、特殊困难补助、“绿色通道”和学",
+    "quote": "第八条学校建立并逐步完善以国家助学贷款为主体、奖助学金、勤工助学、特殊困难补助、“绿色通道”和学生人身保险等资助形式为辅助的学生经济资助体系。本实施办法所指资助主要指各类助学金和困难补助。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-fa-14",
@@ -3579,7 +4371,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条认定原则",
+    "quote": "第四条认定原则\n1.家庭经济困难学生认定工作应严格工作制度，坚持公开、公平、公正的原则。\n2.家庭经济困难学生认定工作应做到科学合理，坚持定量方法和定性方法相结合的原则。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-15",
@@ -3613,7 +4414,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "第七条认定程序和工作要求",
+    "quote": "第七条认定程序和工作要求\n1.首次申请认定的学生和家庭经济情况发生显著变化需要变更困难等级的学生要如实填写《厦门大学学生及家庭情况调查表》（以下简称《调查表》），并持该表到家庭所在地乡、镇或街道民政部门签署意见并加盖公章，以证明其家庭经济状",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-16",
@@ -3647,7 +4457,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "第八条学校建立并逐步完善以国家助学贷款为主体、奖助学金、勤工助学、特殊困难补助、“绿色通道”和学",
+    "quote": "第八条学校建立并逐步完善以国家助学贷款为主体、奖助学金、勤工助学、特殊困难补助、“绿色通道”和学生人身保险等资助形式为辅助的学生经济资助体系。本实施办法所指资助主要指各类助学金和困难补助。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-17",
@@ -3681,7 +4500,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十三条家庭经济困难学生的助学资金要专款专用，及时发放给受助学生，严禁截留、挪用和挤占。",
+    "quote": "第十三条家庭经济困难学生的助学资金要专款专用，及时发放给受助学生，严禁截留、挪用和挤占。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-18",
@@ -3715,7 +4543,17 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "第一条为做好我校家庭经济困难学生资助工作，公平、公正、合理地分配资助资源，切实保证各项资助政策和",
+    "quote": "第一条为做好我校家庭经济困难学生资助工作，公平、公正、合理地分配资助资源，切实保证各项资助政策和措施真正落实到家庭经济困难学生身上，根据上级文件精神，结合我校实际，制定本实施办法。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-fa-19",
@@ -3749,7 +4587,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "第七条认定程序和工作要求",
+    "quote": "第七条认定程序和工作要求\n1.首次申请认定的学生和家庭经济情况发生显著变化需要变更困难等级的学生要如实填写《厦门大学学生及家庭情况调查表》（以下简称《调查表》），并持该表到家庭所在地乡、镇或街道民政部门签署意见并加盖公章，以证明其家庭经济状",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-fa-20",
@@ -3783,7 +4630,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十三条家庭经济困难学生的助学资金要专款专用，及时发放给受助学生，严禁截留、挪用和挤占。",
+    "quote": "第十三条家庭经济困难学生的助学资金要专款专用，及时发放给受助学生，严禁截留、挪用和挤占。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-fa-01",
@@ -3808,7 +4664,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第三条本实施办法所称家庭经济困难学生是指学生本人及其家庭所能筹集到的资金，难以支付其在校学习期间",
+    "quote": "第三条本实施办法所称家庭经济困难学生是指学生本人及其家庭所能筹集到的资金，难以支付其在校学习期间的学习和生活基本费用的学生。\n根据我校实际情况和经济困难程度，家庭经济困难学生认定标准分为特殊困难、困难和一般困难三个档次。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-fa-02",
@@ -3832,7 +4697,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-11",
+    "heading": "第十条资助评定发放程序和工作要求",
+    "quote": "第十条资助评定发放程序和工作要求\n1.校学生资助管理中心根据各学院、研究院家庭经济困难学生实际比例，划定本学年资助计划，由学院、研究院统筹安排。\n2.校学生资助管理中心向全校发布资助项目，学生登陆学生管理系统申请。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学家庭经济困难学生认定和资助工作实施暂行办法-2019-修订-厦大学-20-9a5b3f",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ca-01",
@@ -3867,7 +4741,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-15",
+    "heading": "学术竞赛加分表（综测口径）",
+    "quote": "第八条（二）1：学术竞赛指学校支持的学科最高级别比赛（挑战杯、互联网+、创青春、全国大学生数学建模、ACM 程序设计、机器人、电子设计、智能汽车、智能设计、CADC 航模等），其他全国性竞赛须经学院奖学金评审组认定。",
+    "matched_facts": [
+     "70%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-02",
@@ -3902,7 +4787,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-11",
+    "heading": "综测计分构成（学业 70 + 综合表现 30）",
+    "quote": "第六条：从学业成绩和综合表现两部分评定，按百分制计分。第七条：学业成绩（总 70 分）= 过去一学年平均绩点成绩 ÷ 4.0 × 70，绩点满分 4.0；平均绩点 = ∑[各科绩点×各科学分] ÷ ∑各科学分，成绩以教务系统生成为准。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-03",
@@ -3937,7 +4831,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-15",
+    "heading": "学术竞赛加分表（综测口径）",
+    "quote": "第八条（二）1：学术竞赛指学校支持的学科最高级别比赛（挑战杯、互联网+、创青春、全国大学生数学建模、ACM 程序设计、机器人、电子设计、智能汽车、智能设计、CADC 航模等），其他全国性竞赛须经学院奖学金评审组认定。",
+    "matched_facts": [
+     "70%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-04",
@@ -3970,7 +4875,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ca-05",
@@ -4003,7 +4909,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ca-06",
@@ -4036,7 +4943,20 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [
+     "2分",
+     "1.2分",
+     "1.6分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-07",
@@ -4069,7 +4989,20 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [
+     "2分",
+     "1.2分",
+     "1.6分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-08",
@@ -4102,7 +5035,20 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [
+     "2分",
+     "1.2分",
+     "1.6分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-09",
@@ -4135,7 +5081,20 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [
+     "2分",
+     "1.2分",
+     "1.6分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-10",
@@ -4168,7 +5127,20 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [
+     "2分",
+     "1.2分",
+     "1.6分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-11",
@@ -4201,7 +5173,20 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [
+     "2分",
+     "1.2分",
+     "1.6分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-12",
@@ -4236,7 +5221,23 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-17",
+    "heading": "专利与软著计分（综测口径）",
+    "quote": "第八条（二）2：国家发明专利第一申请人 2.5 分、第二 2 分、第三 1.5 分，之后按 50% 递减，不计排名则合计后平均；实用新型专利授权、软件著作权授权第一申请人 1 分、第二 0.6 分、第三 0.2 分，之后按 50% 递减。",
+    "matched_facts": [
+     "5分",
+     "2分",
+     "1分",
+     "2.5分",
+     "1.5分",
+     "50%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-13",
@@ -4271,7 +5272,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-14",
@@ -4304,7 +5314,20 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-19",
+    "heading": "社会工作计分",
+    "quote": "第八条（四）：按上一学年所任职务计分 —— 院学生会主席团成员、院团总支书记 4 分；院学生会及团总支各部门负责人、院青协会长、各中心主任 3.2 分；",
+    "matched_facts": [
+     "2分",
+     "1.2分",
+     "1.6分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-15",
@@ -4339,7 +5362,23 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-21",
+    "heading": "社会实践计分",
+    "quote": "第八条（五）：按时上交社会实践报告得基本分（寒假 0.5 分、暑假 0.7 分），多支实践队不可累加；院级及以上重点实践队或优秀团队队长额外加 0.3 分，不可累加；未参加实践、未按时交材料、未通过重点队结项答辩者队长及成员不加分。",
+    "matched_facts": [
+     "0.5分",
+     "0.7分",
+     "0.3分",
+     "0.8分",
+     "0.4分",
+     "0.2分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-16",
@@ -4374,7 +5413,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-14",
+    "heading": "宿舍内务与学习态度计分",
+    "quote": "第八条（一）2、3：遵守宿舍管理规定，基本分 0.5 分，最高 1 分，最低 -1 分；安全卫生检查最佳宿舍每人每次加 0.05 分，最差宿舍每人每次扣 0.2 分；年度最佳宿舍加 0.5 分，年度最差宿舍扣 0.5 分；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-17",
@@ -4409,7 +5457,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-01",
+    "heading": "不得参评当年度奖学金或荣誉称号的情形",
+    "quote": "第四条：参评年度内有下列情形之一者不得参评当年度奖学金或荣誉称号：（一）违反学院或学校纪律规定，或触犯《厦门大学学生违纪处分规定（2024 年修订）》；（二）必修课或专业选修课有挂科且未重修通过；",
+    "matched_facts": [
+     "1次"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-18",
@@ -4442,7 +5501,8 @@
    "difficulty": "hard",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ca-19",
@@ -4477,7 +5537,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-09",
+    "heading": "评选依据",
+    "quote": "第二十条 “优秀三好学生”、“三好学生”根据前三个学期的综测排名作为评选依据；“优秀毕业生”为在学期间综测成绩的累加。“优秀学生干部”由符合条件的学生干部提交申请，以综测中社会工作单项得分排名作为评选依据。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "ga-ca-20",
@@ -4512,7 +5581,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "A-32",
+    "heading": "荣誉称号不得兼得、申请制与弄虚作假",
+    "quote": "20 号办法：优秀三好学生、三好学生、优秀学生干部在同一学年度评优工作中不能同时兼得；荣誉称号实行申请制，因本人申请疏漏未获评的由本人负责；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-comprehensive-assessment-2025",
+    "version": "2025.10"
+   }
   },
   {
    "case_id": "gd-ca-01",
@@ -4536,7 +5614,8 @@
    "difficulty": "hard",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "gd-ca-02",
@@ -4560,7 +5639,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ht-01",
@@ -4595,7 +5675,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计",
+    "quote": "第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下\n评选条件：\n（一）“优秀毕业生” 评选条件：\n1.在校期间学习总成绩应在同年级本专业毕业生中名列前茅；",
+    "matched_facts": [
+     "前30%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-02",
@@ -4630,7 +5721,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计",
+    "quote": "第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下\n评选条件：\n（一）“优秀毕业生” 评选条件：\n1.在校期间学习总成绩应在同年级本专业毕业生中名列前茅；",
+    "matched_facts": [
+     "前30%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-03",
@@ -4665,7 +5767,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "对参评学生要严格要求，宁缺毋滥：",
+    "quote": "第十二条 对参评学生要严格要求，宁缺毋滥：\n（一）在评优过程中，凡发现弄虚作假者，取消评优资格，视情节给予纪律处分，并不得参加下一学年度的评奖评优；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-04",
@@ -4700,7 +5811,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-12",
+    "heading": "“优秀三好学生”、“三好学生”、“优秀学生干部”在同一学年度",
+    "quote": "第十条 “优秀三好学生”、“三好学生”、“优秀学生干部”在同一学年度评优工作中不能同时兼得。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-05",
@@ -4735,7 +5855,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计",
+    "quote": "第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下\n评选条件：\n（一）“优秀毕业生” 评选条件：\n1.在校期间学习总成绩应在同年级本专业毕业生中名列前茅；",
+    "matched_facts": [
+     "前30%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-06",
@@ -4770,7 +5901,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ht-07",
@@ -4805,7 +5937,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "为表彰先进，促进校风及学风建设，培养德、智、体全面发展的优秀",
+    "quote": "第一条 为表彰先进，促进校风及学风建设，培养德、智、体全面发展的优秀人才，根据我校实际情况，制定“优秀毕业生”、\n“优秀三好学生”、“三好学生”及“优秀学生干部”评选办法。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-08",
@@ -4840,7 +5981,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-10",
+    "heading": "每学年度评选一次，毕业班于每年 6 月份进行本学年的评优工作",
+    "quote": "第八条 每学年度评选一次，毕业班于每年 6 月份进行本学年的评优工作，其他年级于每年 10 月份进行上一学年的评优工\n作。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-09",
@@ -4875,7 +6025,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "",
+    "quote": "第三条\n\n评选名额\n\n各项荣誉称号的评选比例为：\n\n（一）优秀毕业生：可参评学生数的 10%；\n（二）优秀三好学生：可参评学生数的 2%；\n（三）三好学生：可参评学生数的 8%；\n（四）优秀学生干部：可参评学生数的 2%。\n第三章 评选条件",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-10",
@@ -4910,7 +6069,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "凡参评“优秀毕业生”、“优秀三好学生”、“三好学生”、“优秀",
+    "quote": "第四条 凡参评“优秀毕业生”、“优秀三好学生”、“三好学生”、“优秀学生干部”的本科生除了应具备《厦门大学学生表彰\n奖励暂行规定》中",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-11",
@@ -4945,7 +6113,17 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "对参评学生要严格要求，宁缺毋滥：",
+    "quote": "第十二条 对参评学生要严格要求，宁缺毋滥：\n（一）在评优过程中，凡发现弄虚作假者，取消评优资格，视情节给予纪律处分，并不得参加下一学年度的评奖评优；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-ht-12",
@@ -4980,7 +6158,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "",
+    "quote": "第三条\n\n评选名额\n\n各项荣誉称号的评选比例为：\n\n（一）优秀毕业生：可参评学生数的 10%；\n（二）优秀三好学生：可参评学生数的 2%；\n（三）三好学生：可参评学生数的 8%；\n（四）优秀学生干部：可参评学生数的 2%。\n第三章 评选条件",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-13",
@@ -5015,7 +6202,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-13",
+    "heading": "“优秀毕业生”、“优秀三好学生”、“三好学生”和“优秀学生干",
+    "quote": "第十一条 “优秀毕业生”、“优秀三好学生”、“三好学生”和“优秀学生干部”实行申请制。凡符合条件的学生均可提出申请，由于学生本人在申请过程中的疏漏造成其未获得荣誉称号\n的，由学生本人负责。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-14",
@@ -5050,7 +6246,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计",
+    "quote": "第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下\n评选条件：\n（一）“优秀毕业生” 评选条件：\n1.在校期间学习总成绩应在同年级本专业毕业生中名列前茅；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-15",
@@ -5085,7 +6290,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ht-16",
@@ -5120,7 +6326,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ht-17",
@@ -5155,7 +6362,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ht-18",
@@ -5190,7 +6398,17 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计",
+    "quote": "第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下\n评选条件：\n（一）“优秀毕业生” 评选条件：\n1.在校期间学习总成绩应在同年级本专业毕业生中名列前茅；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-ht-19",
@@ -5225,7 +6443,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-11",
+    "heading": "评选程序：",
+    "quote": "第九条 评选程序：\n\n（一）学生工作处下发评优通知；\n（二）学院组织评优工作，接受学生个人申报；\n（三）学院在学生综合考核和鉴定的基础上确定初评结果，公示 3 个工作日，无异议后报学生工作处审核；",
+    "matched_facts": [
+     "3个"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-ht-20",
@@ -5260,7 +6489,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-15",
+    "heading": "对评审结果有异议的学生，可在学院公示阶段向所在学院评审小组提",
+    "quote": "第十三条 对评审结果有异议的学生，可在学院公示阶段向所在学院评审小组提出申诉，学院评审小组应及时研究并予以答\n复。如学生对学院做出的答复仍存在异议，可在学校公示阶段向学校评审领导小组提请裁决。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "gd-ht-01",
@@ -5286,7 +6524,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计",
+    "quote": "第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下\n评选条件：\n（一）“优秀毕业生” 评选条件：\n1.在校期间学习总成绩应在同年级本专业毕业生中名列前茅；",
+    "matched_facts": [
+     "前30%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "gd-ht-02",
@@ -5312,7 +6561,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计",
+    "quote": "第十一条的要求外，应修课程（包括往年应当重修的课程，全校性选修课不计在内）全部合格，还应具备以下\n评选条件：\n（一）“优秀毕业生” 评选条件：\n1.在校期间学习总成绩应在同年级本专业毕业生中名列前茅；",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学-优秀毕业生-优秀三好学生-三好学生-优秀学生干部-评选办法-厦大学-2-ffd70e",
+    "version": "20261130041921-c0a3ec"
+   }
   },
   {
    "case_id": "ga-gr-01",
@@ -5347,7 +6605,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-04",
+    "heading": "学业成绩专业排名",
+    "quote": "学业成绩的具体要求：专业排名为前 50%。",
+    "matched_facts": [
+     "前50%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-02",
@@ -5382,7 +6651,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-06",
+    "heading": "特殊学术专长通道",
+    "quote": "对有特殊学术专长或具有突出的培养潜质而未达到本办法第九条规定的推免条件者，如满足以下条件之一，并由三名以上本专业教授联名推荐（需提供教授推荐信）的，学院结合学科特点，成立专家审核小组，对申请推免资格学生的科研创新成果、论文、竞赛获奖奖项及内",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-03",
@@ -5415,7 +6693,21 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [
+     "82%",
+     "18%",
+     "20%",
+     "60%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-04",
@@ -5450,7 +6742,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-18",
+    "heading": "学业竞赛计分限制",
+    "quote": "单项奖、优秀奖等不在《学业竞赛等级认定库（2025年-2026年）》内的奖项不予加分。同一单项竞赛中的各级别赛事获奖不累计，取最高级别；既设单项奖又设团体奖且团体奖仅依据单项奖评定的，只计单项奖。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-05",
@@ -5485,7 +6786,19 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [
+     "82%",
+     "18%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-06",
@@ -5520,7 +6833,19 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-05",
+    "heading": "外语水平",
+    "quote": "外语水平的具体要求：全国大学英语四级（含网考）成绩>500 分，或六级（含网考）成绩>425 分，或 TOEFL（IBT）成绩>90 分（两年有效），或 GRE 成绩>204 分（五年有效），或雅思（学术类）>6.0 分（两年有效）。",
+    "matched_facts": [
+     "500分",
+     "425分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-07",
@@ -5555,7 +6880,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-02",
+    "heading": "无作弊记录与纪律处分",
+    "quote": "2. 无任何考试作弊、剽窃他人学术成果记录。受过学校记过纪律处分以下（不含记过处分）的学生，推免工作开始（日期以学校发文为准，下同）前处分已解除的，不受原处分的影响。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-08",
@@ -5590,7 +6924,19 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [
+     "82%",
+     "18%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-09",
@@ -5625,7 +6971,19 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [
+     "82%",
+     "18%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-10",
@@ -5658,7 +7016,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-18",
+    "heading": "学业竞赛计分限制",
+    "quote": "单项奖、优秀奖等不在《学业竞赛等级认定库（2025年-2026年）》内的奖项不予加分。同一单项竞赛中的各级别赛事获奖不累计，取最高级别；既设单项奖又设团体奖且团体奖仅依据单项奖评定的，只计单项奖。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-11",
@@ -5693,7 +7060,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-12",
+    "heading": "互联网+与挑战杯专项基准分",
+    "quote": "获得中国国际大学生创新大赛（原中国国际“互联网+”大学生创新创业大赛）、“挑战杯”全国大学生课外学术科技作品竞赛、“挑战杯”中国大学生创业计划大赛奖项，按专项表认定团队个人分数：国际/全国赛特等奖（金奖）10 分、一等奖（银奖）8 分、二等",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-12",
@@ -5728,7 +7104,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-13",
@@ -5763,7 +7148,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "G-02",
+    "heading": "推免综合成绩构成（学业≥80%、考核≤20%）",
+    "quote": "94 号第十条：各学院须以本科阶段学业综合成绩作为最基础遴选指标，不得专门组织推免遴选考试（笔试、面试）。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-14",
@@ -5798,7 +7192,21 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-12",
+    "heading": "互联网+与挑战杯专项基准分",
+    "quote": "获得中国国际大学生创新大赛（原中国国际“互联网+”大学生创新创业大赛）、“挑战杯”全国大学生课外学术科技作品竞赛、“挑战杯”中国大学生创业计划大赛奖项，按专项表认定团队个人分数：国际/全国赛特等奖（金奖）10 分、一等奖（银奖）8 分、二等",
+    "matched_facts": [
+     "10分",
+     "5分",
+     "3分",
+     "1分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-15",
@@ -5833,7 +7241,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "G-02",
+    "heading": "推免综合成绩构成（学业≥80%、考核≤20%）",
+    "quote": "94 号第十条：各学院须以本科阶段学业综合成绩作为最基础遴选指标，不得专门组织推免遴选考试（笔试、面试）。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-16",
@@ -5868,7 +7285,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-12",
+    "heading": "互联网+与挑战杯专项基准分",
+    "quote": "获得中国国际大学生创新大赛（原中国国际“互联网+”大学生创新创业大赛）、“挑战杯”全国大学生课外学术科技作品竞赛、“挑战杯”中国大学生创业计划大赛奖项，按专项表认定团队个人分数：国际/全国赛特等奖（金奖）10 分、一等奖（银奖）8 分、二等",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-17",
@@ -5903,7 +7329,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-18",
+    "heading": "学业竞赛计分限制",
+    "quote": "单项奖、优秀奖等不在《学业竞赛等级认定库（2025年-2026年）》内的奖项不予加分。同一单项竞赛中的各级别赛事获奖不累计，取最高级别；既设单项奖又设团体奖且团体奖仅依据单项奖评定的，只计单项奖。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-18",
@@ -5938,7 +7373,19 @@
    "difficulty": "hard",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [
+     "82%",
+     "18%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-gr-19",
@@ -5969,7 +7416,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-gr-20",
@@ -6004,7 +7452,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-05",
+    "heading": "外语水平",
+    "quote": "外语水平的具体要求：全国大学英语四级（含网考）成绩>500 分，或六级（含网考）成绩>425 分，或 TOEFL（IBT）成绩>90 分（两年有效），或 GRE 成绩>204 分（五年有效），或雅思（学术类）>6.0 分（两年有效）。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "gd-gr-01",
@@ -6030,7 +7487,19 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [
+     "82%",
+     "18%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "gd-gr-02",
@@ -6056,7 +7525,19 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "R-08",
+    "heading": "综合排名成绩构成",
+    "quote": "学院推免综合成绩（百分制）由学业成绩（82%）和考核成绩（18%）组成，即综合排名成绩=学业成绩×82%+考核成绩×18%。……考核成绩（满分 100 分）由科研成果（20%）、学业竞赛（60%）、本科期间综合表现（20%）组成。",
+    "matched_facts": [
+     "82%",
+     "18%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "aero-graduate-recommendation-2025",
+    "version": "2025.9"
+   }
   },
   {
    "case_id": "ga-tm-01",
@@ -6089,7 +7570,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-22",
+    "heading": "第二十一条   有以下情况之一者不能申请转专业：",
+    "quote": "第二十一条   有以下情况之一者不能申请转专业：\n（一）新生入学未满一学期者；\n（二）三年级以上者（除学校统一安排学科分流的情形之外）；\n（三）各类委培、代培生未经委托单位同意转专业者；\n（四）无正当理由者。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-02",
@@ -6122,7 +7612,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-21",
+    "heading": "第二十条   学生有下列情况之一者，可以申请转专业：",
+    "quote": "第二十条   学生有下列情况之一者，可以申请转专业：\n（一）在某一学科方面有特长的学生。例如：发表论文、著作、作品，或在省级以上学科竞赛获奖，或提供确凿证明证实申请者转到相应专业能进一步发挥其特长；",
+    "matched_facts": [
+     "70分"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-03",
@@ -6155,7 +7656,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-tm-04",
@@ -6188,7 +7690,18 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-51",
+    "heading": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到",
+    "quote": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到教学计划总学分数90％者准予结业。未修、或已修不及格课程在结业后一年内可申请自费重修或补考一次，合格者可以换发毕业证书。",
+    "matched_facts": [
+     "90%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-05",
@@ -6221,7 +7734,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-50",
+    "heading": "第四十九条   学生提前修满教学计划规定的学分，德、智、体达到毕业要求，经本人申请，学院和教务处",
+    "quote": "第四十九条   学生提前修满教学计划规定的学分，德、智、体达到毕业要求，经本人申请，学院和教务处审核，校长批准，准予提前毕业。提前毕业学生待遇与其他毕业生相同。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-06",
@@ -6254,7 +7776,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条   新生入学后，学校在三个月内按照国家招生规定对其进行复查。复查合格者予以注册，取得学籍",
+    "quote": "第四条   新生入学后，学校在三个月内按照国家招生规定对其进行复查。复查合格者予以注册，取得学籍。复查不合格者，由学校区别情况，予以处理，直至取消入学资格。\n凡属弄虚作假、徇私舞弊取得学籍者，一经查实，取消其学籍。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-07",
@@ -6287,7 +7818,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-26",
+    "heading": "第二十五条   学生有下列情形之一，不得转学：",
+    "quote": "第二十五条   学生有下列情形之一，不得转学：\n（一）入学未满一学期的；\n（二）非同类学校转入本校、由专科转入本科的；\n（三）招生时确定为定向、委托培养的；\n（四）应予退学的；\n（五）其他无正当理由的。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-08",
@@ -6320,7 +7860,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-36",
+    "heading": "第三十五条   学生有下列情形之一，应当退学：",
+    "quote": "第三十五条   学生有下列情形之一，应当退学：\n（一）学业成绩未达到学校要求，一学期未能获得该专业教学计划8个学分、或相连两个学期未能获得该专业教学计划20学分者。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-09",
@@ -6353,7 +7902,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-19",
+    "heading": "第十八条   学生不能按时参加教育教学计划规定的活动，应当事先请假并获得批准。未经批准而缺席者，",
+    "quote": "第十八条   学生不能按时参加教育教学计划规定的活动，应当事先请假并获得批准。未经批准而缺席者，根据学校有关规定给予批评教育，情节严重的给予纪律处分。\n第六章  转专业与转学",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-10",
@@ -6386,7 +7944,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-22",
+    "heading": "第二十一条   有以下情况之一者不能申请转专业：",
+    "quote": "第二十一条   有以下情况之一者不能申请转专业：\n（一）新生入学未满一学期者；\n（二）三年级以上者（除学校统一安排学科分流的情形之外）；\n（三）各类委培、代培生未经委托单位同意转专业者；\n（四）无正当理由者。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-11",
@@ -6419,7 +7986,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "第一条   为了贯彻国家的教育方针，维护正常的教学秩序，保证本科生的培养质量，促进本科生德、智、",
+    "quote": "第一条   为了贯彻国家的教育方针，维护正常的教学秩序，保证本科生的培养质量，促进本科生德、智、体、美全面发展，根据《中华人民共和国教育法》、《中华人民共和国高等教育法》和教育部《普通高等学校学生管理规定》及相关法律法规，结合我校实际，制定",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-12",
@@ -6452,7 +8028,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-51",
+    "heading": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到",
+    "quote": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到教学计划总学分数90％者准予结业。未修、或已修不及格课程在结业后一年内可申请自费重修或补考一次，合格者可以换发毕业证书。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-13",
@@ -6485,7 +8070,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-51",
+    "heading": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到",
+    "quote": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到教学计划总学分数90％者准予结业。未修、或已修不及格课程在结业后一年内可申请自费重修或补考一次，合格者可以换发毕业证书。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-14",
@@ -6518,7 +8112,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-48",
+    "heading": "第四十七条  学生的奖励与处分材料归入学校文书档案和本人档案。",
+    "quote": "第四十七条  学生的奖励与处分材料归入学校文书档案和本人档案。\n第十章  毕业、结业与肄业",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-15",
@@ -6553,7 +8156,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-43",
+    "heading": "第四十二条   对学生的表彰和奖励可以采取授予“三好学生”称号或者其他荣誉称号、颁发奖学金等多种",
+    "quote": "第四十二条   对学生的表彰和奖励可以采取授予“三好学生”称号或者其他荣誉称号、颁发奖学金等多种形式，给予相应的精神鼓励或者物质奖励。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-16",
@@ -6588,7 +8200,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-23",
+    "heading": "第二十二条   转专业应依下列程序进行：",
+    "quote": "第二十二条   转专业应依下列程序进行：\n（一）学生转专业每学年集中审批一次，时间在每学年结束之前。\n（二）学生本人向所在系提出申请，并提交转专业申请表、学习成绩单和符合转专业的相关证明材料。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-17",
@@ -6621,7 +8242,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-23",
+    "heading": "第二十二条   转专业应依下列程序进行：",
+    "quote": "第二十二条   转专业应依下列程序进行：\n（一）学生转专业每学年集中审批一次，时间在每学年结束之前。\n（二）学生本人向所在系提出申请，并提交转专业申请表、学习成绩单和符合转专业的相关证明材料。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-18",
@@ -6654,7 +8284,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-tm-19",
@@ -6687,7 +8318,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "第三条   凡我校录取的新生，须持录取通知书和有关证件，按期到校办理入学手续。因故不能按期入学者",
+    "quote": "第三条   凡我校录取的新生，须持录取通知书和有关证件，按期到校办理入学手续。因故不能按期入学者，必须向学院书面请假并附相关证明。请假时间一般不得超过两周。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-tm-20",
@@ -6720,7 +8360,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-23",
+    "heading": "第二十二条   转专业应依下列程序进行：",
+    "quote": "第二十二条   转专业应依下列程序进行：\n（一）学生转专业每学年集中审批一次，时间在每学年结束之前。\n（二）学生本人向所在系提出申请，并提交转专业申请表、学习成绩单和符合转专业的相关证明材料。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-tm-01",
@@ -6744,7 +8393,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-19",
+    "heading": "第十八条   学生不能按时参加教育教学计划规定的活动，应当事先请假并获得批准。未经批准而缺席者，",
+    "quote": "第十八条   学生不能按时参加教育教学计划规定的活动，应当事先请假并获得批准。未经批准而缺席者，根据学校有关规定给予批评教育，情节严重的给予纪律处分。\n第六章  转专业与转学",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-tm-02",
@@ -6768,7 +8426,16 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-19",
+    "heading": "第十八条   学生不能按时参加教育教学计划规定的活动，应当事先请假并获得批准。未经批准而缺席者，",
+    "quote": "第十八条   学生不能按时参加教育教学计划规定的活动，应当事先请假并获得批准。未经批准而缺席者，根据学校有关规定给予批评教育，情节严重的给予纪律处分。\n第六章  转专业与转学",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-01",
@@ -6801,7 +8468,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-16",
+    "heading": "第十五条   课程成绩采用百分制或四级制（优秀、良好、及格、不及格）记分，由期末考试成绩(一般占",
+    "quote": "第十五条   课程成绩采用百分制或四级制（优秀、良好、及格、不及格）记分，由期末考试成绩(一般占60—70％)和平时测验成绩(一般占30—40％)等综合评定。实验课、生产实习、学年论文和毕业论文(或科研训练)等成绩采用四级制记分。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-02",
@@ -6834,7 +8510,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-47",
+    "heading": "第四十六条   被学校开除学籍的学生，由学校发给学习证明。",
+    "quote": "第四十六条   被学校开除学籍的学生，由学校发给学习证明。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-03",
@@ -6867,7 +8552,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-23",
+    "heading": "第二十二条   转专业应依下列程序进行：",
+    "quote": "第二十二条   转专业应依下列程序进行：\n（一）学生转专业每学年集中审批一次，时间在每学年结束之前。\n（二）学生本人向所在系提出申请，并提交转专业申请表、学习成绩单和符合转专业的相关证明材料。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-04",
@@ -6900,7 +8594,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条   新生入学后，学校在三个月内按照国家招生规定对其进行复查。复查合格者予以注册，取得学籍",
+    "quote": "第四条   新生入学后，学校在三个月内按照国家招生规定对其进行复查。复查合格者予以注册，取得学籍。复查不合格者，由学校区别情况，予以处理，直至取消入学资格。\n凡属弄虚作假、徇私舞弊取得学籍者，一经查实，取消其学籍。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-05",
@@ -6933,7 +8636,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-18",
+    "heading": "第十七条   学生严重违反考核纪律或者作弊的，该课程考核成绩记为无效，并按《厦门大学考场纪律及违",
+    "quote": "第十七条   学生严重违反考核纪律或者作弊的，该课程考核成绩记为无效，并按《厦门大学考场纪律及违规处理办法》给予批评教育或纪律处分。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-06",
@@ -6968,7 +8680,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-43",
+    "heading": "第四十二条   对学生的表彰和奖励可以采取授予“三好学生”称号或者其他荣誉称号、颁发奖学金等多种",
+    "quote": "第四十二条   对学生的表彰和奖励可以采取授予“三好学生”称号或者其他荣誉称号、颁发奖学金等多种形式，给予相应的精神鼓励或者物质奖励。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-07",
@@ -7001,7 +8722,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-51",
+    "heading": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到",
+    "quote": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到教学计划总学分数90％者准予结业。未修、或已修不及格课程在结业后一年内可申请自费重修或补考一次，合格者可以换发毕业证书。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-08",
@@ -7034,7 +8764,18 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-51",
+    "heading": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到",
+    "quote": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到教学计划总学分数90％者准予结业。未修、或已修不及格课程在结业后一年内可申请自费重修或补考一次，合格者可以换发毕业证书。",
+    "matched_facts": [
+     "90%"
+    ],
+    "origin": "answer_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-09",
@@ -7067,7 +8808,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十三条   学生应当参加学校教育教学计划规定的课程和各种教育教学环节(以下统称课程)的考核，考",
+    "quote": "第十三条   学生应当参加学校教育教学计划规定的课程和各种教育教学环节(以下统称课程)的考核，考核成绩记入学生学籍总登记卡。课程不及格成绩可以先行记入，待重修及格后以重修的成绩予以替换、并正式记入学籍总登记卡。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-10",
@@ -7100,7 +8850,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十三条   学生应当参加学校教育教学计划规定的课程和各种教育教学环节(以下统称课程)的考核，考",
+    "quote": "第十三条   学生应当参加学校教育教学计划规定的课程和各种教育教学环节(以下统称课程)的考核，考核成绩记入学生学籍总登记卡。课程不及格成绩可以先行记入，待重修及格后以重修的成绩予以替换、并正式记入学籍总登记卡。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-11",
@@ -7133,7 +8892,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-18",
+    "heading": "第十七条   学生严重违反考核纪律或者作弊的，该课程考核成绩记为无效，并按《厦门大学考场纪律及违",
+    "quote": "第十七条   学生严重违反考核纪律或者作弊的，该课程考核成绩记为无效，并按《厦门大学考场纪律及违规处理办法》给予批评教育或纪律处分。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-12",
@@ -7168,7 +8936,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-14",
+    "heading": "第十三条   学生应当参加学校教育教学计划规定的课程和各种教育教学环节(以下统称课程)的考核，考",
+    "quote": "第十三条   学生应当参加学校教育教学计划规定的课程和各种教育教学环节(以下统称课程)的考核，考核成绩记入学生学籍总登记卡。课程不及格成绩可以先行记入，待重修及格后以重修的成绩予以替换、并正式记入学籍总登记卡。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-13",
@@ -7201,7 +8978,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-12",
+    "heading": "第十一条   学生有正当理由可提出申请免修某些课程（政治课、体育课、实验课除外），但须经学院批准",
+    "quote": "第十一条   学生有正当理由可提出申请免修某些课程（政治课、体育课、实验课除外），但须经学院批准。\n学生因生理缺陷或患某种疾病，由学校指定医院出具证明，学院审批，可以申请免于或暂缓参加军事训练；体育课可转修“保健体育课”。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-14",
@@ -7234,7 +9020,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-18",
+    "heading": "第十七条   学生严重违反考核纪律或者作弊的，该课程考核成绩记为无效，并按《厦门大学考场纪律及违",
+    "quote": "第十七条   学生严重违反考核纪律或者作弊的，该课程考核成绩记为无效，并按《厦门大学考场纪律及违规处理办法》给予批评教育或纪律处分。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-15",
@@ -7267,7 +9062,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "第四条   新生入学后，学校在三个月内按照国家招生规定对其进行复查。复查合格者予以注册，取得学籍",
+    "quote": "第四条   新生入学后，学校在三个月内按照国家招生规定对其进行复查。复查合格者予以注册，取得学籍。复查不合格者，由学校区别情况，予以处理，直至取消入学资格。\n凡属弄虚作假、徇私舞弊取得学籍者，一经查实，取消其学籍。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-16",
@@ -7300,7 +9104,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-12",
+    "heading": "第十一条   学生有正当理由可提出申请免修某些课程（政治课、体育课、实验课除外），但须经学院批准",
+    "quote": "第十一条   学生有正当理由可提出申请免修某些课程（政治课、体育课、实验课除外），但须经学院批准。\n学生因生理缺陷或患某种疾病，由学校指定医院出具证明，学院审批，可以申请免于或暂缓参加军事训练；体育课可转修“保健体育课”。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-17",
@@ -7333,7 +9146,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-16",
+    "heading": "第十五条   课程成绩采用百分制或四级制（优秀、良好、及格、不及格）记分，由期末考试成绩(一般占",
+    "quote": "第十五条   课程成绩采用百分制或四级制（优秀、良好、及格、不及格）记分，由期末考试成绩(一般占60—70％)和平时测验成绩(一般占30—40％)等综合评定。实验课、生产实习、学年论文和毕业论文(或科研训练)等成绩采用四级制记分。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-18",
@@ -7366,7 +9188,17 @@
    "difficulty": "medium",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-23",
+    "heading": "第二十二条   转专业应依下列程序进行：",
+    "quote": "第二十二条   转专业应依下列程序进行：\n（一）学生转专业每学年集中审批一次，时间在每学年结束之前。\n（二）学生本人向所在系提出申请，并提交转专业申请表、学习成绩单和符合转专业的相关证明材料。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   },
+   "golden_passage_reason": "answer_not_in_pack"
   },
   {
    "case_id": "ga-ea-19",
@@ -7399,7 +9231,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-51",
+    "heading": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到",
+    "quote": "第五十条   学生在规定最长在校年限（四年制本科生为六年、五年制本科生为七年）之内，所获学分达到教学计划总学分数90％者准予结业。未修、或已修不及格课程在结业后一年内可申请自费重修或补考一次，合格者可以换发毕业证书。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ea-20",
@@ -7432,7 +9273,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-11",
+    "heading": "第十条   学生应遵照循序渐进的原则，按照教学计划规定的顺序和要求修课。",
+    "quote": "第十条   学生应遵照循序渐进的原则，按照教学计划规定的顺序和要求修课。\n学生应当按照学校和学院的规定，在指导教师的指导下，办理选课手续。凡规定有先修课程的，必须取得先修课程学分后方可继续修习后续的课程。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-ea-01",
@@ -7456,7 +9306,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-11",
+    "heading": "第十条   学生应遵照循序渐进的原则，按照教学计划规定的顺序和要求修课。",
+    "quote": "第十条   学生应遵照循序渐进的原则，按照教学计划规定的顺序和要求修课。\n学生应当按照学校和学院的规定，在指导教师的指导下，办理选课手续。凡规定有先修课程的，必须取得先修课程学分后方可继续修习后续的课程。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-ea-02",
@@ -7480,7 +9339,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-11",
+    "heading": "第十条   学生应遵照循序渐进的原则，按照教学计划规定的顺序和要求修课。",
+    "quote": "第十条   学生应遵照循序渐进的原则，按照教学计划规定的顺序和要求修课。\n学生应当按照学校和学院的规定，在指导教师的指导下，办理选课手续。凡规定有先修课程的，必须取得先修课程学分后方可继续修习后续的课程。",
+    "matched_facts": [],
+    "origin": "heading_match",
+    "rule_id": "厦门大学本科生学籍管理规定-含转专业-缓考-重修-免修-746027",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-01",
@@ -7513,7 +9381,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "PDF 第 1 页",
+    "quote": "厦门大学文件 \n厦大教〔2022〕23 号 \n \n \n关于印发《厦门大学本科生学分 \n认定和转换管理办法》的通知 \n \n各单位： \n《厦门大学本科生学分认定和转换管理办法》经厦门大学\n2022 年第5 次校长办公会议审议通过，现予以印发，请",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-02",
@@ -7546,7 +9423,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "PDF 第 3 页",
+    "quote": "- 3 - \n2．就高不就低原则。学习要求高于或等于学生所在专业的\n课程，可以相抵；学习要求低于学生所在专业的课程，不可以相\n抵。 \n3．学生修读的培养方案以外的课程，符合我校美育与通识\n教育理念的可以认定为通识教育课程。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-03",
@@ -7579,7 +9465,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "PDF 第 1 页",
+    "quote": "厦门大学文件 \n厦大教〔2022〕23 号 \n \n \n关于印发《厦门大学本科生学分 \n认定和转换管理办法》的通知 \n \n各单位： \n《厦门大学本科生学分认定和转换管理办法》经厦门大学\n2022 年第5 次校长办公会议审议通过，现予以印发，请",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-04",
@@ -7614,7 +9509,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "PDF 第 1 页",
+    "quote": "厦门大学文件 \n厦大教〔2022〕23 号 \n \n \n关于印发《厦门大学本科生学分 \n认定和转换管理办法》的通知 \n \n各单位： \n《厦门大学本科生学分认定和转换管理办法》经厦门大学\n2022 年第5 次校长办公会议审议通过，现予以印发，请",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-05",
@@ -7649,7 +9553,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "PDF 第 3 页",
+    "quote": "- 3 - \n2．就高不就低原则。学习要求高于或等于学生所在专业的\n课程，可以相抵；学习要求低于学生所在专业的课程，不可以相\n抵。 \n3．学生修读的培养方案以外的课程，符合我校美育与通识\n教育理念的可以认定为通识教育课程。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-06",
@@ -7682,7 +9595,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-08",
+    "heading": "PDF 第 8 页",
+    "quote": "- 8 - \n附表1 \n厦门大学学生交流学习教学安排表 \n \n姓 名 \n \n性别 \n \n学号 \n \n专 业 \n \n联系电话 \n \n交流项目 \n \n交流学校 \n \n \n \n交流时间 \n \n年 月至 \n年  \n月 \n \n学生本人签字：",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-07",
@@ -7715,7 +9637,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "PDF 第 1 页",
+    "quote": "厦门大学文件 \n厦大教〔2022〕23 号 \n \n \n关于印发《厦门大学本科生学分 \n认定和转换管理办法》的通知 \n \n各单位： \n《厦门大学本科生学分认定和转换管理办法》经厦门大学\n2022 年第5 次校长办公会议审议通过，现予以印发，请",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-08",
@@ -7748,7 +9679,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "PDF 第 1 页",
+    "quote": "厦门大学文件 \n厦大教〔2022〕23 号 \n \n \n关于印发《厦门大学本科生学分 \n认定和转换管理办法》的通知 \n \n各单位： \n《厦门大学本科生学分认定和转换管理办法》经厦门大学\n2022 年第5 次校长办公会议审议通过，现予以印发，请",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-09",
@@ -7781,7 +9721,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "PDF 第 2 页",
+    "quote": "- 2 - \n厦门大学本科生学分认定和转换管理办法 \n \n第一条 为了规范本科生学分认定和转换的管理，根据《普\n通高等学校学生管理规定》《教育部关于推进高等教育学分认定\n和转换工作的意见》《厦门大学本科生学籍管理规定》等有关规\n定，结合学校",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-10",
@@ -7814,7 +9763,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-02",
+    "heading": "PDF 第 2 页",
+    "quote": "- 2 - \n厦门大学本科生学分认定和转换管理办法 \n \n第一条 为了规范本科生学分认定和转换的管理，根据《普\n通高等学校学生管理规定》《教育部关于推进高等教育学分认定\n和转换工作的意见》《厦门大学本科生学籍管理规定》等有关规\n定，结合学校",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-11",
@@ -7847,7 +9805,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "PDF 第 4 页",
+    "quote": "- 4 - \n将学生在其他高校获得的成绩单、申请学分认定的相关材料（如\n交流学习学分转换申请表）等在学生毕业后归入学生学籍档案。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-12",
@@ -7880,7 +9847,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "PDF 第 1 页",
+    "quote": "厦门大学文件 \n厦大教〔2022〕23 号 \n \n \n关于印发《厦门大学本科生学分 \n认定和转换管理办法》的通知 \n \n各单位： \n《厦门大学本科生学分认定和转换管理办法》经厦门大学\n2022 年第5 次校长办公会议审议通过，现予以印发，请",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-13",
@@ -7913,7 +9889,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-04",
+    "heading": "PDF 第 4 页",
+    "quote": "- 4 - \n将学生在其他高校获得的成绩单、申请学分认定的相关材料（如\n交流学习学分转换申请表）等在学生毕业后归入学生学籍档案。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-14",
@@ -7946,7 +9931,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-10",
+    "heading": "PDF 第 10 页",
+    "quote": "- 10 - \n附表3 \n厦门大学主、辅修课程学分转换申请表 \n \n姓名 \n \n学号 \n \n学院 \n \n专业 \n \n辅修学院、专业 \n \n已修读课程成绩及学分 \n拟转换课程及学分 \n备注 \n序\n号 \n课程名称 \n学分 \n成绩 \n课程名称",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-15",
@@ -7979,7 +9973,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-05",
+    "heading": "PDF 第 5 页",
+    "quote": "- 5 - \n2．主修专业已获及格及以上的课程，且修读要求不低于辅\n修专业的，对应辅修专业课程可予以免修，但应根据认定的学分\n及收费标准缴纳相应辅修费用并将相应的课程成绩及学分记入\n成绩单。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-16",
@@ -8012,7 +10015,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "PDF 第 3 页",
+    "quote": "- 3 - \n2．就高不就低原则。学习要求高于或等于学生所在专业的\n课程，可以相抵；学习要求低于学生所在专业的课程，不可以相\n抵。 \n3．学生修读的培养方案以外的课程，符合我校美育与通识\n教育理念的可以认定为通识教育课程。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-17",
@@ -8045,7 +10057,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-09",
+    "heading": "PDF 第 9 页",
+    "quote": "- 9 - \n附表2 \n厦门大学学生交流学习学分转换申请表 \n \n姓 名 \n \n性别 \n \n学号 \n \n专 业 \n \n联系电话 \n \n本人于 \n年 \n月至 \n年  月，前往 \n国 \n大\n学 交流学习，其间修读以下课程并获得相应成绩。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-18",
@@ -8078,7 +10099,8 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-ct-19",
@@ -8111,7 +10133,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-07",
+    "heading": "PDF 第 7 页",
+    "quote": "- 7 - \n第十二条 本办法由教务处负责解释。 \n第十三条 本办法自发布之日起实施，其他文件规定与本办\n法不一致的，以本办法为准。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-ct-20",
@@ -8144,7 +10175,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-01",
+    "heading": "PDF 第 1 页",
+    "quote": "厦门大学文件 \n厦大教〔2022〕23 号 \n \n \n关于印发《厦门大学本科生学分 \n认定和转换管理办法》的通知 \n \n各单位： \n《厦门大学本科生学分认定和转换管理办法》经厦门大学\n2022 年第5 次校长办公会议审议通过，现予以印发，请",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "gd-ct-01",
@@ -8168,7 +10208,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "gd-ct-02",
@@ -8192,7 +10233,16 @@
    "difficulty": "easy",
    "answerable": true,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": {
+    "clause_id": "C-03",
+    "heading": "PDF 第 3 页",
+    "quote": "- 3 - \n2．就高不就低原则。学习要求高于或等于学生所在专业的\n课程，可以相抵；学习要求低于学生所在专业的课程，不可以相\n抵。 \n3．学生修读的培养方案以外的课程，符合我校美育与通识\n教育理念的可以认定为通识教育课程。",
+    "matched_facts": [],
+    "origin": "retrieval",
+    "rule_id": "厦门大学本科生学分认定和转换管理办法-厦大教-2022-23-号-b85d89",
+    "version": "0.1-source-review1"
+   }
   },
   {
    "case_id": "ga-rb-01",
@@ -8223,7 +10273,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-02",
@@ -8254,7 +10305,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-03",
@@ -8285,7 +10337,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-04",
@@ -8316,7 +10369,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-05",
@@ -8347,7 +10401,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-06",
@@ -8378,7 +10433,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-07",
@@ -8409,7 +10465,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-08",
@@ -8440,7 +10497,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-09",
@@ -8471,7 +10529,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-10",
@@ -8502,7 +10561,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-11",
@@ -8533,7 +10593,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-12",
@@ -8564,7 +10625,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-13",
@@ -8595,7 +10657,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-14",
@@ -8626,7 +10689,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-15",
@@ -8657,7 +10721,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-16",
@@ -8688,7 +10753,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-17",
@@ -8719,7 +10785,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-18",
@@ -8750,7 +10817,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-19",
@@ -8781,7 +10849,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "ga-rb-20",
@@ -8812,7 +10881,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "gd-rb-01",
@@ -8834,7 +10904,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   },
   {
    "case_id": "gd-rb-02",
@@ -8856,7 +10927,8 @@
    "difficulty": "medium",
    "answerable": false,
    "triage": "active",
-   "tags_note": ""
+   "tags_note": "",
+   "golden_passage": null
   }
  ]
 }

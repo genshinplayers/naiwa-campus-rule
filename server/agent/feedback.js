@@ -14,6 +14,44 @@ let dir = '';
 export function initFeedback(root) {
   dir = path.join(root, 'data/agent/feedback');
   fs.mkdirSync(dir, { recursive: true });
+  notesFile = path.join(dir, 'admin-notes.json');
+}
+
+let notesFile = '';
+
+/* 审核备注：管理员在工单上手写的结论（「官网确实没写」「这条要人工补条款」）。
+ * 单独放一个 JSON，不去改 JSONL 里的原始记录——原始反馈是不可变的证据，
+ * 备注是可改的批注，两者混在一起，回头对不上账。 */
+function readNotes() {
+  if (!notesFile) return {};
+  try {
+    const j = JSON.parse(fs.readFileSync(notesFile, 'utf8'));
+    return j && typeof j === 'object' ? j : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeNotes(map) {
+  const tmp = notesFile + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(map, null, 1));
+  fs.renameSync(tmp, notesFile);
+}
+
+export function setAdminNote(id, note = '', by = '') {
+  if (!notesFile) throw new Error('feedback 未初始化');
+  const key = String(id || '').trim();
+  if (!key) throw new Error('缺少工单号');
+  const map = readNotes();
+  const text = String(note || '').trim().slice(0, 1200);
+  if (!text) delete map[key];
+  else map[key] = { note: text, by: String(by || '').slice(0, 60), at: new Date().toISOString() };
+  writeNotes(map);
+  return map[key] || null;
+}
+
+export function adminNote(id) {
+  return readNotes()[String(id || '')] || null;
 }
 
 const REASONS = new Set(['wrong', 'not_found', 'off_topic', 'outdated', 'other']);
@@ -43,6 +81,7 @@ export function add({ userId = '', traceId = '', serviceId = '', question = '', 
 
 export function list(limit = 100) {
   if (!dir) return [];
+  const notes = notesFile ? readNotes() : {};
   let files = [];
   try {
     files = fs.readdirSync(dir).filter((f) => f.endsWith('.jsonl')).sort().reverse();
@@ -59,7 +98,10 @@ export function list(limit = 100) {
     }
     for (let i = lines.length - 1; i >= 0; i--) {
       try {
-        out.push(JSON.parse(lines[i]));
+        const rec = JSON.parse(lines[i]);
+        const n = rec && notes[rec.id];
+        if (n) { rec.admin_note = n.note; rec.admin_note_at = n.at; rec.admin_note_by = n.by; }
+        out.push(rec);
       } catch {
         /* 单行损坏跳过，不影响其余 */
       }

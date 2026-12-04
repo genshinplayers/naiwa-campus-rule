@@ -39,9 +39,7 @@
    "exceptions": [],
    "checklist": [],
    "deadline": null,
-   "keywords": [
-    "__dbtest__"
-   ]
+   "keywords": []
   },
   {
    "clause_id": "C-03",

@@ -1,266 +1,382 @@
-/* ============================================================
-   奶龙暖黄主题层（纯视觉，不改结构与逻辑）
-   覆盖 app.css 的背景 / 卡片质感，并引入奶龙形象元素
-   ============================================================ */
-
+/* 奶蛙办事处的时段配色。页面结构沿用 app.css。 */
 :root {
-  --naiwa-yellow: #F7CE55;
-  --naiwa-yellow-soft: #FFE9A9;
-  --naiwa-yellow-deep: #C6892B;
-  --naiwa-cream: #FFFBF0;
-  --bg: #FFFBF0;
-  --bg-2: #FFF3D6;
-  --surface: rgba(255, 253, 245, .88);
-  --surface-soft: rgba(255, 251, 238, .62);
-  --line: rgba(128, 92, 24, .12);
-  --line-strong: rgba(128, 92, 24, .2);
-  --gold: #E8A317;
-  --gold-deep: #A9631A;
+  color-scheme: light;
+  background: var(--bg);
+  --bg: #fffaf0;
+  --bg-2: #f8e9bd;
+  --surface: #fffdf6;
+  --surface-solid: #fffdf7;
+  --surface-soft: #fff5df;
+  --ink: #20262b;
+  --ink-2: #394650;
+  --muted: #55616a;
+  --muted-2: #5f6a71;
+  --line: #98805530;
+  --line-strong: #98805555;
+  --brand: #24557a;
+  --brand-2: #36759a;
+  --brand-soft: #e7f0f5;
+  --brand-line: #bdd5e5;
+  --naiwa-action: #214f73;
+  --naiwa-action-up: #326b91;
+  --naiwa-glow: #efcb73;
+  --naiwa-sticker-bg: #f7df9c;
+  --naiwa-cream: var(--bg);
+  --naiwa-sticker-image: url("../img/naiwa/naiwa-thumb.png");
+  --naiwa-duty-image: var(--naiwa-sticker-image);
+  --naiwa-sticker-size: 145%;
+  --naiwa-sticker-position: 50% 16%;
+  --naiwa-chat-leading: 1.76;
+  --naiwa-heading-weight: 800;
+  --naiwa-heading-spacing: .015em;
+  --font: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft JhengHei", system-ui, sans-serif;
+  --naiwa-heading: "YouYuan", "Hannotate SC", "PingFang SC", "Microsoft JhengHei", var(--font);
+  --shadow-sm: 0 5px 18px -12px #2b202938;
+  --shadow-md: 0 18px 40px -28px #2b202944;
+  --shadow-lg: 0 24px 68px -34px #2b20294d;
 }
 
-/* ---------------- 背景：奶油底 + 暖光斑 ---------------- */
-body {
+:root[data-naiwa-palette="dawn"] {
+  --bg: #fff8ed;
+  --bg-2: #efe1d2;
+  --surface: #fffbf2;
+  --surface-solid: #fffdf9;
+  --surface-soft: #f6ece1;
+  --brand: #315c55;
+  --brand-2: #3f786d;
+  --brand-soft: #e3eee8;
+  --brand-line: #c0d7cb;
+  --naiwa-action: #315c55;
+  --naiwa-action-up: #438174;
+  --naiwa-glow: #f0c59b;
+  --naiwa-sticker-bg: #f2dfc2;
+}
+
+:root[data-naiwa-time="dawn"] {
+  --naiwa-sticker-image: url("../img/naiwa/naiwa-read.png");
+  --naiwa-duty-image: url("../img/naiwa/naiwa-mouse-cutout.png");
+  --naiwa-sticker-size: 108%;
+  --naiwa-sticker-position: center bottom;
+}
+
+:root[data-naiwa-palette="dusk"] {
+  --bg: #fbf1ef;
+  --bg-2: #e9d5e1;
+  --surface: #fff8f5;
+  --surface-solid: #fffaf8;
+  --surface-soft: #f7e9ee;
+  --line: #91678033;
+  --line-strong: #9167805c;
+  --brand: #734856;
+  --brand-2: #925c69;
+  --brand-soft: #f4e5ec;
+  --brand-line: #dfbfce;
+  --naiwa-action: #67415c;
+  --naiwa-action-up: #8a576b;
+  --naiwa-glow: #f3bca2;
+  --naiwa-sticker-bg: #f3d8c4;
+  --naiwa-heading-spacing: .025em;
+}
+
+:root[data-naiwa-time="dusk"] {
+  --naiwa-sticker-image: url("../img/naiwa/naiwa-call.png");
+  --naiwa-duty-image: url("../img/naiwa/naiwa-pink-cutout.png");
+  --naiwa-sticker-size: 120%;
+  --naiwa-sticker-position: 48% 8%;
+}
+
+:root[data-naiwa-palette="night"] {
+  color-scheme: dark;
+  --bg: #191f2c;
+  --bg-2: #111622;
+  --surface: #252e3f;
+  --surface-solid: #2a3548;
+  --surface-soft: #222a39;
+  --ink: #f3eee5;
+  --ink-2: #dedfe8;
+  --muted: #b8c3d4;
+  --muted-2: #aab6c9;
+  --line: #9fb3d133;
+  --line-strong: #9fb3d166;
+  --brand: #c3ddff;
+  --brand-2: #a6cbf0;
+  --brand-bright: #92bbf2;
+  --brand-soft: #33455f;
+  --brand-line: #6480a5;
+  --green: #a5e1ba;
+  --green-soft: #253e3a;
+  --gold: #efbd76;
+  --gold-deep: #efca98;
+  --gold-soft: #493a32;
+  --amber: #f2ca93;
+  --amber-soft: #493a32;
+  --red: #ffc0ba;
+  --red-soft: #492f3a;
+  --blue: #bad7ff;
+  --blue-soft: #324257;
+  --purple: #dcc9ff;
+  --purple-soft: #3d3656;
+  --naiwa-action: #344a6b;
+  --naiwa-action-up: #465f83;
+  --naiwa-glow: #526385;
+  --naiwa-sticker-bg: #3a475d;
+  --naiwa-chat-leading: 1.88;
+  --naiwa-heading-weight: 700;
+  --naiwa-heading-spacing: .035em;
+  --shadow-sm: 0 6px 18px -12px #0008;
+  --shadow-md: 0 18px 40px -28px #000b;
+  --shadow-lg: 0 24px 64px -34px #000c;
+}
+
+:root[data-naiwa-time="night"] {
+  --naiwa-sticker-image: url("../pet/sleep.png");
+  --naiwa-duty-image: url("../img/naiwa/naiwa-milk-egg-cutout.png");
+  --naiwa-sticker-size: 135%;
+  --naiwa-sticker-position: center bottom;
+}
+
+body, .auth-screen {
   background:
-    radial-gradient(880px 560px at 6% -12%, rgba(247, 206, 85, .38), transparent 62%),
-    radial-gradient(760px 520px at 98% 2%, rgba(255, 222, 141, .46), transparent 64%),
-    radial-gradient(940px 720px at 60% 112%, rgba(244, 176, 48, .24), transparent 68%),
-    linear-gradient(165deg, #FFFCF0 0%, #FFF7E0 48%, #FFEFC6 100%);
+    radial-gradient(64rem 38rem at 8% -8%, color-mix(in srgb, var(--naiwa-glow) 46%, transparent), transparent 73%),
+    radial-gradient(52rem 30rem at 98% 36%, color-mix(in srgb, var(--naiwa-glow) 24%, transparent), transparent 72%),
+    linear-gradient(160deg, var(--bg), var(--bg-2));
 }
 
-.orb-1 { background: radial-gradient(circle at 36% 36%, #FFE7A6, #FFD063 58%, transparent 74%); opacity: .5; }
-.orb-2 { background: radial-gradient(circle at 60% 40%, #FFF0BF, #FFDD86 54%, transparent 74%); opacity: .46; }
-.orb-3 { background: radial-gradient(circle at 42% 58%, #FFF6D8, #FFE29B 52%, transparent 74%); opacity: .5; }
-
-/* 背景细点阵，让暖黄不只是一块平色 */
 .app-bg::after {
-  content: ""; position: absolute; inset: 0; opacity: .5;
-  background-image: radial-gradient(rgba(168, 118, 24, .14) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(76% 62% at 50% 42%, #000 0%, transparent 86%);
-  -webkit-mask-image: radial-gradient(76% 62% at 50% 42%, #000 0%, transparent 86%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
+  mask-image: radial-gradient(80% 74% at 50% 34%, #000, transparent 90%);
 }
 
 .topbar {
-  background: rgba(255, 250, 235, .84);
-  border-bottom: 1px solid rgba(255, 255, 255, .72);
-  box-shadow: inset 0 -1px 0 rgba(168, 118, 24, .1);
+  background: var(--surface-solid);
+  border-bottom-color: var(--line);
+  box-shadow: var(--shadow-sm);
 }
 
-.sidebar,
-.conv-pane,
-.view,
-.prompt-block,
-.agent-thread,
-.service-shelf,
-.recent {
-  background-image: linear-gradient(160deg, rgba(255, 254, 248, .9), rgba(255, 249, 232, .62));
+.sidebar, .conv-pane, .view, .prompt-block, .service-shelf, .recent, .auth-card {
+  background: linear-gradient(155deg, var(--surface-solid), var(--surface-soft));
+  border-color: var(--line);
 }
 
-.view {
-  border-color: rgba(255, 253, 243, .9);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 30px 70px -46px rgba(146, 98, 12, .45);
+#view-home, #view-service {
+  background: radial-gradient(28rem 15rem at 98% -1%, color-mix(in srgb, var(--naiwa-glow) 22%, transparent), transparent 74%),
+    linear-gradient(155deg, var(--surface-solid), var(--surface-soft));
 }
 
-.sidebar { border-color: rgba(255, 253, 243, .88); box-shadow: 0 1px 0 rgba(255, 255, 255, .88) inset, 0 24px 50px -40px rgba(146, 98, 12, .42); }
-
-.agent-thread { background: linear-gradient(180deg, rgba(255, 253, 246, .82), rgba(255, 247, 228, .56)); border-color: rgba(168, 118, 24, .12); }
+.sidebar, .conv-pane, .view, .auth-card { box-shadow: var(--shadow-md); }
 .agent-thread {
-  background-image:
-    radial-gradient(rgba(196, 143, 44, .13) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 253, 246, .86), rgba(255, 247, 228, .6));
-  background-size: 22px 22px, 100% 100%;
-}
-.chat-composer { background: rgba(255, 253, 246, .92); border-color: rgba(168, 118, 24, .16); }
-
-.nav-service.active,
-.side-tools a.active {
-  background: linear-gradient(135deg, rgba(255, 238, 190, .92), rgba(255, 252, 240, .7));
-  box-shadow: inset 0 0 0 1px rgba(214, 158, 42, .32);
-}
-.nav-service:hover, .side-tools a:hover { background: rgba(255, 247, 224, .8); }
-
-.prompt-chip { background: rgba(255, 253, 243, .9); border-color: rgba(168, 118, 24, .14); }
-.prompt-chip:hover { border-color: rgba(214, 158, 42, .5); }
-
-.footer, .side-note { color: rgba(120, 92, 46, .7); }
-.side-note { border-left-color: rgba(214, 158, 42, .45); }
-
-::selection { background: rgba(247, 206, 85, .42); }
-
-/* ---------------- 登录页 ---------------- */
-.auth-screen {
   background:
-    radial-gradient(780px 540px at 8% 2%, rgba(247, 206, 85, .42), transparent 62%),
-    radial-gradient(720px 540px at 96% 92%, rgba(255, 214, 122, .5), transparent 66%),
-    linear-gradient(150deg, #FFFCF1 0%, #FFF6DD 56%, #FFEEC4 100%);
+    radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(175deg, var(--surface), var(--surface-soft));
+  border-color: var(--line);
+  scrollbar-color: var(--line-strong) transparent;
 }
 
-.auth-story::before {
-  background-image: radial-gradient(rgba(150, 104, 20, .09) 1px, transparent 1px);
-  background-size: 26px 26px;
+.agent-thread::-webkit-scrollbar-thumb { background: var(--line-strong); }
+.nav-service.active, .side-tools a.active, .side-tools .pet-toggle.on { background: var(--brand-soft); border-color: var(--brand-line); box-shadow: none; }
+.nav-service:hover, .side-tools a:hover, .side-tools .pet-toggle:hover, .conv-item:hover { background: var(--brand-soft); }
+::selection { background: var(--brand-line); color: var(--ink); }
+
+.brand-text b, .auth-brand-text b, .auth-copy h1, .auth-head h2,
+.hero h2, .service-head h2, .agent-meta h2, .agent-meta h3 {
+  font-family: var(--naiwa-heading);
+  font-weight: var(--naiwa-heading-weight);
+  letter-spacing: var(--naiwa-heading-spacing);
 }
 
-/* 标题背后的暖光，压住大片留白 */
-.auth-story::after {
-  content: ""; position: absolute; left: 2%; top: 20%; width: min(620px, 52vw); height: min(460px, 46vh);
-  z-index: 0; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255, 226, 156, .62), rgba(255, 236, 190, .24) 62%, transparent 100%);
-}
-
-.auth-card {
-  background: linear-gradient(160deg, rgba(255, 255, 252, .94), rgba(255, 250, 234, .8));
-  border: 1px solid rgba(255, 255, 255, .95);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .95) inset, 0 40px 80px -44px rgba(150, 100, 10, .5);
-}
-
-.auth-tabs { background: rgba(255, 250, 234, .7); border-color: rgba(168, 118, 24, .14); }
-.auth-tabs button.active { background: #FFFDF6; }
-
-/* 登录页左栏：奶龙看书的“贴纸” */
-.auth-art {
-  position: absolute; right: clamp(0px, 2.4vw, 44px); bottom: clamp(18px, 2.2vw, 38px);
-  z-index: 0; pointer-events: none; width: clamp(170px, 16vw, 232px);
-  padding: 9px 9px 30px; border-radius: 20px;
-  background: linear-gradient(165deg, #FFFDF7, #FFF4D6);
-  border: 1px solid rgba(255, 255, 255, .95);
-  box-shadow: 0 26px 48px -30px rgba(135, 92, 12, .55), 0 1px 0 #fff inset;
-  transform: rotate(-3.5deg);
-  animation: naiwa-float 7s ease-in-out infinite alternate;
-}
-.auth-art img { width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(150, 105, 20, .16)); }
-.auth-art span {
-  position: absolute; left: 0; right: 0; bottom: 8px; text-align: center;
-  font-size: 10.5px; letter-spacing: .04em; color: rgba(140, 96, 20, .78);
-}
-@keyframes naiwa-float { to { transform: rotate(-1.4deg) translateY(-8px); } }
-
-/* 登录卡片标题（原来的小头像已移除，避免与其它位置的奶龙重复） */
-.auth-head { position: relative; padding-right: 0; }
+.brand-text b, .auth-brand-text b { font-size: 19px; }
+.brand-text small, .auth-brand-text small { display: none; }
+.auth-copy h1 { line-height: 1.08; }
+.auth-story::before { background-image: radial-gradient(var(--line) 1px, transparent 1px); }
 .auth-head .auth-mascot { display: none; }
 
-/* ---------------- 应用内：奶龙化身 ---------------- */
-.agent-avatar { position: relative; overflow: hidden; background: rgba(255, 255, 255, .2); }
-.agent-avatar svg { display: none; }
-.agent-avatar { background-image: url("../img/naiwa/naiwa-thumb.png"); background-size: 158%; background-position: 50% 16%; background-repeat: no-repeat; }
+.btn-primary, button.primary, .conv-new, .agent-msg.user .msg-bubble, .agent-feedback-send {
+  color: #fff;
+  background: linear-gradient(135deg, var(--naiwa-action-up), var(--naiwa-action));
+}
+.agent-head {
+  background: radial-gradient(24rem 11rem at 92% 0%, #ffffff24, transparent 70%),
+    linear-gradient(125deg, var(--naiwa-action), var(--naiwa-action-up));
+}
+.agent-meta h2 em { color: #e5eff8; }
+.agent-msg.user .msg-avatar { background: var(--naiwa-action); }
+.agent-msg:not(.user) .msg-bubble { background: var(--surface-solid); border-color: var(--line); box-shadow: var(--shadow-sm); }
+.msg-bubble { line-height: var(--naiwa-chat-leading); }
 
-.msg-avatar-agent {
-  background-image: url("../img/naiwa/naiwa-wink.png");
-  background-size: 205%; background-position: 50% 8%; background-repeat: no-repeat;
-  color: transparent; font-size: 0; background-color: #FFE9A9;
-  border: 1px solid rgba(255, 255, 255, .8);
+.chat-composer, .agent-service-bar, .agent-prompts .prompt-chip, .prompt-chip,
+.user-box, .side-search input, .side-search input:focus,
+.field input, .field select, .field textarea, .field input:focus, .field select:focus, .field textarea:focus,
+.btn-ghost, button.ghost, .btn-ghost:hover, button.ghost:hover, .chat-attach-btn,
+.auth-tabs button.active, .tabs button.active, .agent-ask-option, .conv-menu, .conv-rename,
+.model-select-btn, .model-menu, .top-nav a.active {
+  background: var(--surface-solid);
+  border-color: var(--line-strong);
 }
+.auth-tabs, .tabs { background: var(--surface-soft); border-color: var(--line); }
+.prompt-chip:hover, .agent-ask-option:hover:not(:disabled) { background: var(--brand-soft); }
 
-/* 回答气泡改成暖白，和奶油底一致 */
-.agent-msg:not(.user) .msg-bubble {
-  background: #FFFDF6;
-  border-color: rgba(214, 158, 42, .2);
-  box-shadow: 0 14px 30px -26px rgba(150, 105, 20, .6);
+.chat-composer:focus-within, .side-search input:focus,
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--brand-line);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent);
 }
+#appShell :focus-visible, #authScreen :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+#appShell .chat-composer textarea:focus-visible { outline: 0; }
+.verdict-fold > summary { color: var(--brand); }
+.verdict-fold p, .verdict-fold li { color: var(--ink-2); }
+.chat-markdown code, .chat-markdown pre { background: var(--brand-soft); }
 
-/* 侧边栏底部：奶龙值班卡 */
-.side-mascot {
-  display: flex; align-items: center; gap: 9px; margin-top: 14px; padding: 10px 11px 10px 8px;
-  border-radius: 16px; background: linear-gradient(150deg, #FFF7DC, #FFE9B2);
-  border: 1px solid rgba(214, 158, 42, .3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
-}
-.side-mascot img {
-  width: 60px; height: 60px; flex: none; object-fit: cover; object-position: 50% 16%;
-  border-radius: 14px; background: #FFE9A9;
-  filter: drop-shadow(0 6px 10px rgba(150, 105, 20, .22));
-}
-.side-mascot b { display: block; font-size: 12px; color: #7A4A0A; }
-.side-mascot span { display: block; font-size: 10.5px; color: rgba(122, 74, 10, .72); line-height: 1.5; }
-
-/* 登录页右上的奶龙问候小卡 */
-.auth-chip {
-  position: absolute; right: clamp(12px, 5vw, 76px); top: clamp(120px, 17vh, 210px);
-  z-index: 0; pointer-events: none; display: flex; align-items: center; gap: 6px;
-  transform: rotate(3deg);
-  animation: naiwa-float 8s ease-in-out infinite alternate;
-}
-.auth-chip img {
-  height: clamp(92px, 9.6vw, 138px); width: auto;
-  filter: drop-shadow(0 12px 18px rgba(150, 105, 20, .22));
-  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-}
-.auth-chip p {
-  margin: 0; padding: 10px 14px; border-radius: 16px 16px 16px 6px;
-  background: rgba(255, 253, 244, .94); border: 1px solid rgba(214, 158, 42, .28);
-  font-size: 11.5px; line-height: 1.7; color: #8A5A14;
-  box-shadow: 0 16px 30px -22px rgba(150, 105, 20, .7);
-}
-
-/* 问答主卡片内的暖光，替代平铺白，让大块留白有层次 */
-#view-home,
-#view-service {
-  background-image:
-    radial-gradient(520px 380px at 102% -8%, rgba(255, 219, 132, .32), transparent 68%),
-    radial-gradient(460px 420px at -6% 104%, rgba(255, 231, 172, .28), transparent 70%),
-    linear-gradient(160deg, rgba(255, 254, 248, .9), rgba(255, 249, 232, .62));
-}
-
-/* ---------------- 品牌位：奶龙头像 + 奶娃办事处 ---------------- */
-.brand-mark svg { display: none; }
-.brand-mark,
-.auth-brand .brand-mark {
-  background: none;
-  background-image: url("../img/naiwa/naiwa-brand.png");
-  background-size: contain;
-  background-position: 50% 50%;
-  background-repeat: no-repeat;
-  background-color: transparent;
+.brand-mark, .auth-brand .brand-mark {
+  background: url("../img/naiwa/naiwa-brand.png") center / contain no-repeat;
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  overflow: visible;
-  filter: drop-shadow(0 6px 10px rgba(150, 105, 20, .3));
+  filter: drop-shadow(0 3px 6px #31291b35);
 }
-.brand-mark svg { width: 0; height: 0; }
-.brand-text,
-.auth-brand-text { justify-content: center; }
-.brand-text b { font-size: 18px; letter-spacing: .06em; }
-.auth-brand-text b { font-size: 19px; letter-spacing: .06em; }
-.brand-text small,
-.auth-brand-text small { display: none; }
+.brand-mark svg, .agent-avatar svg { display: none; }
 
-/* 对话列表空状态：奶龙叼吸管的头像，补足空白 */
-.conv-empty {
-  text-align: center;
-  margin: 10px 8px 2px;
+.naiwa-sticker, .agent-avatar, .agent-identity.small .agent-avatar, .msg-avatar-agent {
+  background-color: var(--naiwa-sticker-bg);
+  background-image: var(--naiwa-sticker-image);
+  background-position: var(--naiwa-sticker-position);
+  background-size: var(--naiwa-sticker-size);
+  background-repeat: no-repeat;
+  border: 1px solid var(--line);
 }
+.naiwa-sticker {
+  background-image: var(--naiwa-duty-image);
+  background-size: contain;
+  background-position: center;
+  background-color: transparent;
+  border: 0;
+}
+
+.agent-avatar, .agent-identity.small .agent-avatar { position: relative; overflow: hidden; }
+.msg-avatar-agent { color: transparent; font-size: 0; }
+.agent-avatar.nw-avatar-active, .agent-identity.small .agent-avatar.nw-avatar-active,
+.msg-avatar.nw-avatar-active { background-image: none; }
+
+.side-mascot, .auth-art {
+  background: linear-gradient(145deg, var(--surface-solid), var(--surface-soft));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.side-mascot {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 14px;
+  padding: 10px;
+  border-radius: 16px;
+}
+.side-mascot .naiwa-sticker { flex: 0 0 60px; height: 60px; border-radius: 12px; }
+.side-mascot b, .auth-art b { display: block; color: var(--ink); font-size: 13px; }
+.side-mascot [data-naiwa-note], .auth-art [data-naiwa-note] { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+
+.auth-art {
+  position: absolute;
+  right: clamp(12px, 3vw, 48px);
+  bottom: clamp(14px, 3vh, 36px);
+  width: clamp(148px, 15vw, 216px);
+  margin: 0;
+  padding: 8px;
+  border-radius: 18px;
+  transform: rotate(3deg);
+}
+.auth-art .naiwa-sticker { display: block; border-radius: 12px; aspect-ratio: 1.2; }
+.auth-art figcaption { padding: 7px 3px 2px; }
+.conv-empty { text-align: center; margin: 10px 8px 2px; }
 .conv-empty::before {
   content: "";
-  display: block; width: 78px; height: 78px; margin: 0 auto 8px;
+  display: block;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 8px;
   background: url("../img/naiwa/naiwa-milk-head.png") center bottom / contain no-repeat;
-  opacity: .95;
 }
 
-/* ---------------- 适配 ---------------- */
-@media (max-width: 1180px) {
-  .auth-art { width: clamp(180px, 22vw, 260px); padding-bottom: 26px; }
-  .auth-chip { right: 3vw; top: 12vh; transform: scale(.9) rotate(3deg); }
+/* 深色下覆盖旧样式里直接指定的浅色面板。 */
+
+@media (max-width: 980px), (max-height: 860px) {
+  .auth-art { display: none; }
 }
 @media (max-width: 980px) {
-  .auth-art { display: none; }
-  .auth-chip { display: none; }
   .side-mascot { display: none; }
 }
-@media (max-height: 860px) {
-  .auth-art { display: none; }
-}
-@media (max-width: 680px) {
-  .auth-head { padding-right: 54px; }
-  .auth-head .auth-mascot { width: 46px; height: 46px; border-radius: 15px; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .auth-art { animation: none; }
+  .auth-card { animation: none; }
 }
 
-/* ---------------- 头像切换与奶龙底图互斥 ----------------
- * avatar-switch.js 在切到「奶蛙头像 / 奶蛋头像」时会给头像加 .nw-avatar-active 并插入 <img>。
- * 本主题又给 .agent-avatar / .msg-avatar-agent 铺了奶龙底图，两者同时存在就会出现两层叠在一起。
- * 有切换时底图让位，只留 <img>。 */
-.agent-avatar.nw-avatar-active,
-.msg-avatar.nw-avatar-active { background-image: none; }
+/* ---------------- 背景配色自选 ---------------- */
+.bg-toggle {
+  min-height: 32px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--surface); color: var(--brand); font-size: 12px; font-weight: 650; white-space: nowrap;
+}
+.bg-toggle:hover { background: var(--brand-soft); border-color: var(--brand-line); }
+
+.bg-dialog { width: min(460px, calc(100% - 28px)); }
+.bg-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 16px; }
+.bg-swatch {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 6px 4px 7px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--muted); font-size: 11px; line-height: 1;
+}
+.bg-swatch i {
+  display: block; width: 100%; height: 34px; border-radius: 8px;
+  background: var(--swatch); border: 1px solid var(--line-strong); box-shadow: inset 0 0 0 3px #fff2;
+}
+.bg-swatch:hover { border-color: var(--brand-line); color: var(--ink); }
+.bg-swatch.active { border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+.bg-swatch.active span { font-weight: 800; }
+
+.bg-custom { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+.bg-custom .field { flex: 1; }
+.bg-custom input[type="color"] {
+  width: 100%; height: 38px; padding: 3px; border: 1px solid var(--line-strong); border-radius: 10px;
+  background: var(--surface); cursor: pointer;
+}
+.bg-custom input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.bg-custom input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 7px; }
+.bg-custom .btn-ghost {
+  height: 38px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px;
+  background: var(--surface); color: var(--ink-2); font-size: 12px; white-space: nowrap;
+}
+.bg-custom .btn-ghost:hover { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-line); }
+
+.bg-auto { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+.bg-auto input { width: 15px; height: 15px; accent-color: var(--brand); }
+.bg-note { margin: 10px 0 14px; min-height: 34px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .bg-swatches { grid-template-columns: repeat(3, 1fr); }
+  .bg-toggle { padding: 0 7px; }
+}
+
+/* 自选深色与「夜间」共用一套深色覆盖：否则深底上会残留浅色块。 */
+:root[data-naiwa-dark="1"] :is(
+  .badge:not(.full,.lite), .facts-form, .empty, .cond, .state.INFO, .panel, .clause-card,
+  .rule-item, .rule-item .tag, .rule-item button, .quiz-item, .source-item, .source-level,
+  .admin-item, #adminUserSearch, .user-row, .tag, .sub-status, .atomgit, .recent-item,
+  .question button, .agent-foot, .source-disclaimer, #nwAvatarMenu, #nwAvaActions,
+  .agent-form-toggle, .agent-compose-hint, .official-action, .competition-row
+) { background: var(--surface); }
+
+:root[data-naiwa-dark="1"] .question,
+:root[data-naiwa-dark="1"] .question p { background: var(--amber-soft); color: var(--amber); }
+:root[data-naiwa-dark="1"] .agent-feedback-send:disabled { background: var(--surface); color: var(--muted); }
+
+/* 深色自选下，少数写死浅色底的控件要跟上 */
+:root[data-naiwa-dark="1"] .user-box { background: var(--surface); }
+:root[data-naiwa-dark="1"] .agent-head {
+  background: radial-gradient(24rem 11rem at 92% 0%, #ffffff1f, transparent 70%),
+    linear-gradient(125deg, var(--naiwa-action), var(--naiwa-action-up));
+}
+
+/* 顶部导航当前项：白胶囊 + 品牌色字在浅底上偏淡，统一用正文色 */
+.top-nav a.active { color: var(--ink); background: var(--surface-solid); }
+
+.auth-bg-toggle { margin-bottom: 12px; }
+.bg-custom .btn-ghost:disabled { opacity: .55; cursor: default; }

@@ -195,6 +195,24 @@
 .side-tools .pet-toggle.on { background: rgba(232, 244, 255, .62); color: var(--brand, #003f88); }
 .pet-toggle.on .switch { background: #0078d4; }
 .pet-toggle.on .switch i { transform: translateX(14px); }
+.pet-picker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pet-picker select {
+  min-width: 0;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface-solid);
+  color: var(--ink);
+}
 
 /* 智能体头像切换菜单 */
 .agent-avatar { position: relative; cursor: pointer; }

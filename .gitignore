@@ -36,3 +36,27 @@ data/agent/*
 奶蛙+*.docx
 dot-naiwa-0204.png
 _auth-test.html
+
+# Python 编译产物
+__pycache__/
+*.pyc
+
+# ---------- 测试与评测脚本（不入库）----------
+test-*.mjs
+test-*.ps1
+check-*.mjs
+eval-*.mjs
+smoke.mjs
+probe*.mjs
+e2e-*.mjs
+gen-eval-seed.mjs
+compare-runs.mjs
+gepa-trial.mjs
+gepa-verify.mjs
+audit-route.mjs
+audit-open-question-guards.mjs
+data/agent/eval/
+evaluation/
+*.bak-*
+
+docs/arch/

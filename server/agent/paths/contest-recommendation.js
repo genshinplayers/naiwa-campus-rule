@@ -4,7 +4,7 @@
  */
 import { makeBrief } from '../brief.js';
 import { toCitation } from './_shared.js';
-import { loadCatalog, matchBank, describeBankLevel } from './competition-catalog.js';
+import { loadCatalog, matchBank, describeBankLevel, LEVEL_ORDER } from './competition-catalog.js';
 
 export const meta = {
   id: 'contest_recommendation',
@@ -26,7 +26,8 @@ const DIRS = [
   { test: /编程|代码|算法|软件|程序/, tags: ['程序设计', '软件', '计算机', '蓝桥', '嵌入式', '人工智能'], label: '偏编程算法' },
   { test: /硬件|电路|电子|嵌入式|单片机|控制/, tags: ['电子设计', '集成电路', '嵌入式', '智能汽车', '自动化', '机器人'], label: '偏硬件控制' },
   { test: /建模|数学|统计|数据分析/, tags: ['数学建模', '数学竞赛', '统计建模', '市场调查'], label: '偏数理建模' },
-  { test: /机器人|无人机|飞行器|航模|航空|航天/, tags: ['机器人', '飞行器', '航模', '无人机', '航空航天'], label: '偏航空航天' }
+  { test: /机器人|robomaster|robocon|机甲/i, tags: ['机器人', '机甲'], label: '偏机器人' },
+  { test: /无人机|飞行器|航模|航空|航天|空天/, tags: ['飞行器', '无人机', '航模', '航空航天'], label: '偏航空航天' }
 ];
 const AERO = ['机器人', '飞行器', '航模', '无人机', '航空航天', '智能汽车', '电子设计', '自动化', '控制'];
 
@@ -56,7 +57,16 @@ export async function run(ctx) {
     const one = pool.find((i) => re.test(i.name) && !generic.includes(i));
     if (one) generic.push(one);
   }
-  const hit = pool.filter((i) => tags.some((t) => i.name.includes(t)) && !generic.includes(i));
+  const hit = pool.filter((i) => tags.some((t) => i.name.includes(t)) && !generic.includes(i))
+    .sort((a, b) => {
+      /* 先看名字命中几个方向词（「机器人大赛」比「智能汽车」更像机器人赛），再按级别 */
+      const ca = tags.filter((t) => a.name.includes(t)).length;
+      const cb = tags.filter((t) => b.name.includes(t)).length;
+      if (cb !== ca) return cb - ca;
+      const lv = LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level);
+      if (lv) return lv;
+      return String(a.no).localeCompare(String(b.no));
+    });
   const picked = generic.concat(hit.length ? hit : pool.filter((i) => !generic.includes(i))).slice(0, 6);
 
   const scoreOf = (lvl) => (lvl === 'international' || lvl === 'national' ? (isAssess ? 4 : 5) : (isAssess ? 1.8 : 3));

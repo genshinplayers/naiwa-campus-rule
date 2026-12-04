@@ -1,0 +1,12 @@
+{
+ "generated_at": "2026-12-02T05:00:47.955Z",
+ "since_days": 7,
+ "stats": {
+  "feedback_total": 0,
+  "feedback_recent": 0,
+  "candidates": 0,
+  "by_reason": {}
+ },
+ "note": "把 gold 填成该命中的 clause_id 数组（不确定就留空并写 note），然后并入 data/agent/retrieval-gold.json 的 cases。",
+ "items": []
+}

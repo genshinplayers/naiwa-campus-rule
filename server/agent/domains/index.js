@@ -3,6 +3,7 @@
  */
 import * as recommendation from './recommendation.js';
 import * as assessment from './assessment.js';
+import * as aid from './aid.js';
 
 export const SCHOLARSHIP_SUBJECTS = ['grade_year', 'academic_rank_percentile', 'failed_courses_count', 'other_scholarship', 'is_transfer_student', 'has_exceptional_evidence', 'family_financial_hardship'];
 
@@ -41,7 +42,7 @@ export const SCHOLARSHIP_ASK_OPTIONS = {
 export function buildDomains(NW) {
   /* 非奖学金域的追问文案注册进 NW.questions，供 engine-core.questionFor 读取 */
   /* 奖学金域已有的事实键（年级、排名）文案保持不变；新域只补充自己的事实键 */
-  NW.questions = Object.assign({}, recommendation.questions, assessment.questions, NW.questions || {});
+  NW.questions = Object.assign({}, recommendation.questions, assessment.questions, aid.questions, NW.questions || {});
   return [
     {
       id: 'scholarship',
@@ -67,6 +68,11 @@ export function buildDomains(NW) {
       id: assessment.id, serviceIds: assessment.serviceIds, keyword: assessment.keyword, subjects: assessment.subjects,
       questions: assessment.questions, awardOptions: assessment.awardOptions, notice: '综测 / 荣誉称号有多项，各项条件不同，需要先选择一项再做预检。',
       intent: (message, serviceId, college, previous) => assessment.intent(message, previous, college)
+    },
+    {
+      id: aid.id, serviceIds: aid.serviceIds, keyword: aid.keyword, subjects: aid.subjects,
+      questions: aid.questions, awardOptions: aid.awardOptions, notice: '资助类有多项，条件与口径不同，需要先确认是哪一项。',
+      intent: (message, serviceId, college, previous) => aid.intent(message, serviceId, college, previous)
     }
   ];
 }

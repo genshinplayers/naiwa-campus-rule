@@ -6,6 +6,12 @@ import { makeBrief } from '../brief.js';
 import { resolveLevel, describeLevel, matchBank, describeBankLevel } from './competition-catalog.js';
 import * as ruleLookup from './rule-lookup.js';
 
+/* 统一出口：这条路径的 brief 全部从这里出去。
+   加这一层是为了给「路径自修」一个稳定锚点——模板只能改 shape() 的体，
+   不用去碰下面十几个 return 分支。函数名和签名别改，改了模板会失锚。 */
+function shape(b) { return b; }
+function makeBrief2(o) { return shape(makeBrief(o)); }
+
 /* 从原话里读奖级：一/二/三 等，或「省一」「国二」这类缩写 */
 function rankOf(t) {
   const s = String(t || '').normalize('NFKC');
@@ -76,7 +82,7 @@ export async function run(ctx) {
   const volunteer=pack?.clauses?.find(c=>c.clause_id==='A-18' && /满\s*20\s*小时/.test(c.text) && /0\.05/.test(c.text) && /最高\s*3\s*分/.test(c.text));
   if(ctx.serviceId==='comprehensive-assessment' && /志愿/.test(text) && hours && volunteer && !/专项|表彰|十佳|救灾|见义勇为/.test(text)) {
     const h=Number(hours[1]),score=h<20?0:Math.min(3,Math.round(h*5)/100);
-    return makeBrief({path_id:meta.id,service_id:ctx.serviceId,user_question:text,citations:[toCitation(volunteer,pack)],
+    return makeBrief2({path_id:meta.id,service_id:ctx.serviceId,user_question:text,citations:[toCitation(volunteer,pack)],
       calculations:[{label:'志愿累计工时基础分（参考）',score,formula:h<20?h+'小时不足20小时，计0分':'min('+h+'×0.05,3)='+score}],
       allowed_claims:['累计工时基础分为'+score+'分','不含专项服务和表彰等其他分项；工时以志愿汇或盖章证明认定'],
       notes:'按已发布2025年修订细则参考计算，待当年文件确认；此处计算参评学年的综测工时分，不是前三学期奖学金资格工时。'});
@@ -96,11 +102,16 @@ export async function run(ctx) {
     || (bankEarly.length > 0 && /加分|几分|多少分|分值|计分|算分/.test(text));
   if (!hasAwardIntent) {
     /* 综测的分项（志愿时长、宿舍内务、社会工作、论文专利）不是赛事，
-       查的是分值规则本身，交给条款查询，别回「请提供赛事名称」 */
-    if (ctx.pack && /志愿|工时|小时|宿舍|卫生|内务|社会工作|班委|班干部|论文|专利|软著|易班|社会实践|社团/.test(text)) {
+       查的是分值规则本身，交给条款查询，别回「请提供赛事名称」。
+       词表原先只有「社会工作」「班委/班干部」，漏掉了学生真实说法里的
+       「院学生会主席团成员」「团总支」「部门负责人」「中心主任」——
+       实测后果是这类问句被本路径吞掉、直接吐「没有具体奖项」，faithfulness 再兜成
+       「规则库里没有收录」，而 A-08 原文里明明写着 4 分。按综测第八条分项补全。 */
+    const SECTION_WORDS = /志愿|工时|小时|宿舍|卫生|内务|社会工作|学生会|主席团|团总支|学生干部|班委|班干部|社团|青协|志愿者协会|中心主任|部门负责人|助管|辅导员助理|论文|专利|软著|易班|社会实践|讲座|党课|团课|献血|荣誉称号|表彰|团队|人数|上限|折算/;
+    if (ctx.pack && SECTION_WORDS.test(text)) {
       return ruleLookup.run(ctx);
     }
-    return makeBrief({
+    return makeBrief2({
       path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
       conclusion: null, citations: [], calculations: [],
       notes: '这句话没有具体奖项或赛事，不是分值计算问题。',
@@ -116,7 +127,7 @@ export async function run(ctx) {
   const acronym = ACRONYM_CONTEST.test(text) || (/^(acm|icpc|蓝桥)/i.test(String(ctx.text || '').trim()));
   /* 认定库查到的：赛事 → 级别。缩写指代直接跳过，免得被 keywords 带偏 */
   const known = acronym ? { item: null, candidates: [], level: '' } : resolveLevel(text);
-  if(known.scopeGap) return makeBrief({path_id:meta.id,service_id:ctx.serviceId,user_question:text,notes:known.scopeGap,
+  if(known.scopeGap) return makeBrief2({path_id:meta.id,service_id:ctx.serviceId,user_question:text,notes:known.scopeGap,
     allowed_claims:[known.scopeGap,'未确认适用条目，暂不确定赛事级别和分值。'],next_question:{subject:'competition_name',question:'证书上的正式赛事名称和获奖年份是什么？'}});
   const inCatalog = Boolean(known.level);
   /* 「省赛银奖」「国赛金奖」这种只说了级别和奖色，guessAwardLevel 认不出来，按级别词兜一层 */
@@ -140,7 +151,7 @@ export async function run(ctx) {
       const bank = matchBank(text);
       if (bank.length) {
         const list = bank.slice(0, 3).map((b) => b.item.name + '：' + describeBankLevel(b.item));
-        return makeBrief({
+        return makeBrief2({
           path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
           conclusion: null, citations: bank.slice(0, 3).map((b) => ({ clause_id: '校库-' + (b.item.no || 'NA'), heading: b.item.name, quote: '校级《本科生学业竞赛项目库（2021 修订）》认定为' + describeBankLevel(b.item) })), calculations: [],
           facts: { competition: bank[0].item.name, award_level: bank[0].item.level },
@@ -151,7 +162,7 @@ export async function run(ctx) {
           style: '先说校库级别，再说加分须学院认定；不超过 130 字'
         });
       }
-      return makeBrief({
+      return makeBrief2({
         path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
         conclusion: null, citations: [], calculations: [],
         facts: { competition: '', award_level: '' },
@@ -164,7 +175,7 @@ export async function run(ctx) {
     }
 
     const map = { international: '国际级', national: '国家级', provincial: '省级', regional: '区域级', school: '校级', college: '院级' };
-    return makeBrief({
+    return makeBrief2({
       path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
       conclusion: null,
       citations: [{ clause_id: '认定库-' + (known.item.no || 'NA'), heading: known.item.name, quote: '竞赛级别：' + (known.item.level_raw || map[known.level]) }],
@@ -181,7 +192,7 @@ export async function run(ctx) {
   /* A. 认定库里有多个相近赛事、级别不同：列候选让对方挑，别空问「省级还是国家级」 */
   if (!explicitLevel && !inCatalog && known.candidates.length > 1) {
     const cands = known.candidates.slice(0, 3);
-    return makeBrief({
+    return makeBrief2({
       path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
       conclusion: null, citations: [], calculations: [],
       facts: { competition: cands.map((c) => c.item.name).join(' / '), award_level: '' },
@@ -196,7 +207,7 @@ export async function run(ctx) {
   /* B. 提到了具体赛事、但认定库查不到：按 R-18，库外赛事不予加分，不能套用别赛事分值 */
   /* 「ACM 能加多少分」里没有「竞赛/大赛」字样，但校库能认出是赛事，也要算提到了赛事 */
   const bankHit = bankEarly.length ? bankEarly : matchBank(kwText);
-  const mentionsContest = (/杯|竞赛|大赛|赛事|比赛|挑战赛/.test(kwText) || bankHit.length > 0) && !/加分规则|加分上限/.test(text);
+  const mentionsContest = (/杯|竞赛|大赛|赛事|比赛|挑战赛|mathorcup|mcm|icm|apmcm|蓝桥|acm|icpc|美赛|数模/i.test(text) || bankHit.length > 0) && !/加分规则|加分上限/.test(text);
   /* 库外赛事：没说级别就拒绝（没法给分）；已说级别则照级别给，但必须提示 R-18「须在库内」 */
   const outOfCatalog = !inCatalog && !known.candidates.length && mentionsContest;
   if (outOfCatalog && !explicitLevel) {
@@ -204,7 +215,7 @@ export async function run(ctx) {
     const bank = matchBank(text);
     if (bank.length) {
       const list = bank.slice(0, 3).map((b) => b.item.name + '：' + describeBankLevel(b.item));
-      return makeBrief({
+      return makeBrief2({
         path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
         conclusion: null,
         citations: bank.slice(0, 3).map((b) => ({ clause_id: '校库-' + (b.item.no || 'NA'), heading: b.item.name, quote: '校级《本科生学业竞赛项目库（2021 修订）》认定为' + describeBankLevel(b.item) })),
@@ -217,7 +228,39 @@ export async function run(ctx) {
         style: '先说校库级别，再说须学院认定，最后给一句可操作下一步；不超过 140 字'
       });
     }
-    return makeBrief({
+    /* 库外赛事也要给可操作的通用口径：A-08 注 a/b 说明团体奖按级别分值折算、
+       团队有人数上限，这两句只跟「团体」有关，与「哪个赛事、几级」无关，
+       属于规则原文，说它不算猜分值。实测问「MathorCup 团队三等奖综测加多少」时
+       只回「未收录」等于什么都没答，而这段规则就写在包里。 */
+    const assessNow = /comprehensive-assessment/.test(String(ctx.serviceId || ''));
+    const a08 = assessNow ? ((pack && pack.clauses) || []).find((c) => c.clause_id === 'A-08' && /按照相应分值\s*80%/.test(c.text)) : null;
+    if (a08) {
+      const t = String(a08.text).replace(/\s+/g, ' ');
+      const pick = (kw, n = 130) => { const i = t.indexOf(kw); return i < 0 ? '' : t.slice(i, i + n); };
+      const q1 = pick('团体获得奖励的');
+      const q2 = pick('最高不超过16');
+      const quotes = [
+        { clause_id: 'A-08', heading: a08.heading || '综合表现', quote: q1 },
+        q2 ? { clause_id: 'A-08', heading: a08.heading || '综合表现', quote: q2 } : null
+      ].filter((x) => x && x.quote);
+      return makeBrief2({
+        path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
+        conclusion: null, citations: quotes,
+        calculations: [],
+        facts: { competition: '', award_level: levelKey || '' },
+        notes: '认定库和校库都没收录该赛事的级别，但团体折算与人数上限的通用规则在 A-08 原文里。',
+        allowed_claims: [
+          '团体获奖按同级别个人分值的比例加分：国家级 80%、省市级 70%、校级 60%、院级 50%',
+          '团体人数超过上限时按上限人数合计总分再分配：机器人、航模队上限 16 人，其余团队上限 6 人',
+          '该赛事本身属于哪一级、个人基础分是多少，需要学院《学业竞赛等级认定库》确认，认定库目前没收录',
+          '如能提供赛事全称或认定库里的等级，可以接着算具体分值'
+        ],
+        forbidden_claims: ['不得给出该赛事的个人基础分', '不得把 MathorCup 直接说成国家级或省级', '不得用相近赛事的分值类比'],
+        next_question: { subject: 'award_level', question: '这个比赛在学院认定库里是国家级还是省级？', options: [{ label: '国家级' }, { label: '省级' }, { label: '不确定，我去查认定库' }] },
+        style: '先说该赛事级别未收录、不能给具体分值，再给团体折算比例与人数上限两条通用规则；不超过 150 字'
+      });
+    }
+    return makeBrief2({
       path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
       conclusion: null, citations: [], calculations: [],
       facts: { competition: '', award_level: levelKey || '' },
@@ -280,7 +323,37 @@ export async function run(ctx) {
   const cites = dedup(citations, 'clause_id').slice(0, 4);
 
   if (!calcs.length) {
-    return makeBrief({
+    /* 分值表解析不出来，但认定库里已经认出了级别：这时不该回「未收录」。
+       该说的三件事原文里都有——赛事认定级别、团体折算比例、人数上限。
+       缺的只是个人基准分那一格（A-08 的加分表是排版压平的表格，按行解析不可靠，
+       硬抽数字反而容易抽错），所以给规则、给折算、再问人数，比空手拒答有用得多。 */
+    const a08 = isAssess ? clauseList.find((c) => c.clause_id === 'A-08' && /按照相应分值\s*80%/.test(c.text)) : null;
+    if (a08 && known.level) {
+      const t = String(a08.text).replace(/\s+/g, ' ');
+      const seg = (kw, n = 150) => { const i = t.indexOf(kw); return i < 0 ? '' : t.slice(i, i + n); };
+      const lvName = ({ international: '国际级', national: '国家级', provincial: '省级', regional: '区域级', school: '校级', college: '院级' })[known.level] || '';
+      const quotes = [
+        { clause_id: 'A-08', heading: a08.heading || '综合表现（加分上限为30 分）', quote: seg('团体获得奖励的') },
+        { clause_id: 'A-08', heading: a08.heading || '综合表现（加分上限为30 分）', quote: seg('最高不超过16') }
+      ].filter((q) => q.quote);
+      return makeBrief2({
+        path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
+        conclusion: null, citations: quotes, calculations: [],
+        facts: { competition: known.item ? known.item.name : '', award_level: known.level },
+        notes: '认定库认定为' + lvName + '赛事；综测学术竞赛按该级别对应档计分，团体另按原文比例折算。',
+        allowed_claims: [
+          (known.item ? known.item.name : '该赛事') + '在《学业竞赛等级认定库（2025-2026）》中认定为' + lvName + '赛事',
+          '综测学术竞赛按认定级别对应档计分，个人基准分见 A-08 表1 的该级别一栏',
+          '团体获奖按同级别分值折算：国家级 80%、省市级 70%、校级 60%、院级 50%',
+          '团队人数超过上限时按上限人数合计总分再分配：机器人、航模队 16 人，其余团队 6 人',
+          '告诉我实际参赛人数，我可以算出每人折算后的分值'
+        ],
+        forbidden_claims: ['不得编造表1 的具体基准分', '不得把认定级别说成获奖名次'],
+        next_question: { subject: 'team_size', question: '你们团队实际参赛几人？', options: [{ label: '3 人' }, { label: '5 人' }, { label: '超过 6 人' }] },
+        style: '先说认定级别，再说团体折算比例与人数上限，最后问人数；不超过 150 字'
+      });
+    }
+    return makeBrief2({
       path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
       conclusion: null, citations: cites, calculations: [], facts: {},
       notes: '规则里没有与这个奖项对应的分值行。',
@@ -299,8 +372,36 @@ export async function run(ctx) {
   const extraClaims = ['按'+pack.version+'版文件参考；缺当年文件时待当年文件确认，推免认定库2025—2026年的条目不可自动外推。'];
   if(isAssess)extraClaims.push('综测使用综测认定档位，推免竞赛库的级别不能自动转作综测级别。');
   if(team && !isAssess)extraClaims.push('上述是个人基准分；团队总分为个人基准分乘学院认定参赛人数，再由指导教师按贡献分配并签字公示，不等于每人最终固定得该分。');
-  if(team && isAssess)extraClaims.push('上述是个人奖表的档位，团体奖须再按原文比例及人数上限折算，不能直接当每个成员的最终分。');
-  return makeBrief({
+
+  /* 团体奖：原文给了明确比例（国家级 80%、省市级 70%、校级 60%、院级 50%），
+     就该算出来。以前只回一句「不能直接当每人最终得分」，学生问的恰恰就是每人多少。 */
+  let teamCalc = null;
+  if (isAssess && team && calcs.length) {
+    /* 有多档时按学生说的「一等/二等」挑一档；没说就取最高档 */
+    const pick = calcs.find((c) => !wantRank || String(c.label || '').includes(wantRank)) || calcs[0];
+    const lv = String(levelKey || pick.label || '');
+    /* levelKey 是英文枚举（provincial/national/school/college），calcs 的 label 才是中文；
+       两套都要认，否则「省一等奖」永远算不出团体分。 */
+    const LVR = { international: 0.8, national: 0.8, provincial: 0.7, regional: 0.7, school: 0.6, college: 0.5 };
+    /* levelKey 有时是 provincial_first / national_second 这种组合值，取前缀再查表 */
+    const ratio = LVR[levelKey] || LVR[String(levelKey || '').split('_')[0]] || (/国家级|国际/.test(lv) ? 0.8 : /省市级|省级|区域/.test(lv) ? 0.7 : /校级/.test(lv) ? 0.6 : /院级/.test(lv) ? 0.5 : 0);
+    const nm = (text.match(/(\d+)\s*人/) || [])[1];
+    const n = Number(nm) || 0;
+    const base = Number(pick.score) || 0;
+    if (ratio && n > 0 && base > 0) {
+      const cap = /机器人|航模/.test(text) ? 16 : 6;
+      const per = n > cap ? +(base * ratio * cap / n).toFixed(2) : +(base * ratio).toFixed(2);
+      teamCalc = {
+        label: '团体（' + n + ' 人' + (n > cap ? '，超 ' + cap + ' 人上限' : '') + '）每人',
+        score: per,
+        formula: base + ' × ' + Math.round(ratio * 100) + '%' + (n > cap ? ' × ' + cap + ' ÷ ' + n : '')
+      };
+      calcs.unshift(teamCalc);
+      extraClaims.push('团体折算后每人 ' + per + ' 分（' + teamCalc.formula + '）');
+    }
+  }
+  if(team && isAssess && !teamCalc)extraClaims.push('上述是个人奖表的档位，团体奖须再按原文比例及人数上限折算，不能直接当每个成员的最终分。');
+  return makeBrief2({
     path_id: 'score_calculation', service_id: ctx.serviceId, user_question: ctx.text,
     conclusion: null,
     citations: cites,

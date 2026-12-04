@@ -67,6 +67,7 @@ const MANUAL = [
   /* 学生口语里的英文简称，认定库全称是「ACM-ICPC 国际大学生程序设计竞赛」之类，短词对不上 */
   { test: /(^|[^a-z])acm([^a-z]|$)|icpc|程序设计竞赛/i, name: '' },
   { test: /(^|[^a-z])apmcm([^a-z]|$)/i, name: 'APMCM亚太地区大学生数学建模竞赛' },
+  { test: /挑战杯/, name: '挑战杯' },
   { test: /mathorcup|认证杯|五一数学建模/i, name: '' }
 ];
 
@@ -199,4 +200,110 @@ export function matchBank(text) {
 export function describeBankLevel(item) {
   const map = { international: '国际级', national: '国家级' };
   return (map[item.level] || item.level) + (item.tier === 'top' ? '顶级赛事' : '赛事');
+}
+
+/* ---------------------------------------------------------------
+ * 分类 / 属性 / 简介 —— 让作答层真能说清「这是个什么比赛」。
+ * 认定库原本只有级别，学生问「XX 比什么」只能答「国家级」，
+ * 等于没答；这里把 category（学科分类）、tags（属性标签）、
+ * intro（简介）暴露出来，供路径拼回答，也供按主题列清单。
+ * --------------------------------------------------------------- */
+const TOPICS = [
+  { test: /英语|外语|外研社|翻译|口译|写作大赛|阅读大赛|ncecs/i, label: '英语', cat: '外语', tags: ['英语'] },
+  { test: /数模|数学建模|建模竞赛/i, label: '数模', cat: '数学建模', tags: ['数学建模'] },
+  { test: /数学竞赛|数学类|数学相关|密码|统计建模|统计/i, label: '数理统计', cat: '', tags: ['数学', '统计', '密码'] },
+  { test: /机器人|robomaster|robocon|robocup|机甲/i, label: '机器人', cat: '机器人与智能控制', tags: ['机器人'] },
+  { test: /无人机|飞行器|航模|航空航天|航空|航天|空天/i, label: '航空航天', cat: '航空航天', tags: ['无人机', '飞行器'] },
+  { test: /电子设计|电赛|电路|硬件|单片机|嵌入式|芯片|fpga|虚拟仪器|仪器仪表|传感器/i, label: '电子硬件', cat: '电子与嵌入式', tags: ['电子设计', '嵌入式'] },
+  { test: /编程|算法|程序|软件|计算机|cod(ing)?|acm|蓝桥|大数据|人工智能|ai/i, label: '编程算法', cat: '程序设计', tags: ['程序设计', '人工智能'] },
+  { test: /机械|车辆|汽车|智能车|工程训练|制图|成图|结构设计|切削|刀具/i, label: '机械结构', cat: '机械与车辆', tags: ['机械', '智能车'] },
+  { test: /材料|热处理|化工|化学|冶金/i, label: '材料化工', cat: '材料与化工', tags: ['材料', '化工'] },
+  { test: /能源|节能|减排|太阳能|新能源|环保|碳中和/i, label: '能源环境', cat: '能源与环境', tags: ['能源', '环保'] },
+  { test: /建筑|土木|测绘|住宅|绿色建筑/i, label: '建筑土木', cat: '土木建筑与测绘', tags: ['建筑', '结构'] },
+  { test: /生物|生命|医学|合成生物|igem/i, label: '生物医学', cat: '生物与医学', tags: ['生物'] },
+  { test: /创业|创新创业|互联网\+|挑战杯|创青春|商业|商赛|电子商务|创客|案例/i, label: '创新创业', cat: '经管与创新创业', tags: ['创新创业'] },
+  { test: /设计|三维|3d|产品|艺术|数媒|教育技术/i, label: '设计艺术', cat: '设计与艺术', tags: ['设计'] },
+  { test: /自动化|plc|智能制造|电气|控制|仿真|冰壶/i, label: '自动化控制', cat: '机器人与智能控制', tags: ['自动化', '仿真'] }
+];
+
+/* 一句话领域说明，接在级别后面 */
+export function describeField(item) {
+  if (!item) return '';
+  const tags = (item.tags || []).slice(0, 3).join('·');
+  if (item.category && tags) return item.category + '（' + tags + '）';
+  return item.category || tags || '';
+}
+
+/* 主题识别：问句里点到的方向，可能命中多个（「数模和英语」） */
+export function detectTopics(text) {
+  const t = String(text || '');
+  return TOPICS.filter((x) => x.test.test(t));
+}
+
+function hitTopic(item, topic) {
+  if (!item) return false;
+  if (topic.cat && item.category === topic.cat) return true;
+  const bag = [item.name, (item.tags || []).join(','), item.category || ''].join(' ');
+  return topic.tags.some((tg) => bag.includes(tg));
+}
+
+/* 按主题列清单：只列认定库内、带级别的条目，按级别从高到低 */
+export function listByTopic(text, limit = 12) {
+  const topics = detectTopics(text);
+  if (!topics.length) return { topics: [], items: [] };
+  const cat = loadCatalog();
+  const seen = new Set();
+  const items = [];
+  for (const item of cat.items) {
+    if (!topics.some((t) => hitTopic(item, t))) continue;
+    const key = startOf(item.name);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push(item);
+  }
+  items.sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || String(a.no).localeCompare(String(b.no)));
+  return { topics: topics.map((t) => t.label), items: items.slice(0, limit), total: items.length };
+}
+
+/* 同一赛事的不同年份口径（「恩智浦杯（2019 年及之后）」）在清单里只留一条 */
+function startOf(name) {
+  return norm(name).replace(/20\d{2}.*$/, '').slice(0, 12);
+}
+
+/* 问句是不是在问「这是什么比赛 / 比什么」 */
+export function asksAboutContent(text) {
+  return /什么比赛|是干什么|干什么的|比什么|比的是什么|比赛内容|什么内容|怎么比|什么项目|介绍一下|介绍下|是啥|难不难|含金量|怎么样/.test(String(text || ''));
+}
+
+/* 介绍类只认强命中：名字里的核心词被问到，或连续 6 字以上重合。
+   弱匹配（「创意大赛」这种尾部泛词）能帮定级时多列候选，但拿它去解释
+   赛事内容会把「火星殖民创意大赛」讲成机械创新大赛，宁可说没收录。 */
+function strongHit(item, t) {
+  const names = [item.name].concat(item.aliases || []);
+  for (const n of names) {
+    const nn = norm(n);
+    if (nn.length >= 4 && t.includes(nn)) return true;
+    const c = core(n);
+    if (c.length >= 3 && t.includes(c)) return true;
+    const l = lcs(nn, t);
+    if (l.length >= 6 && core(l).length >= 4) return true;
+    /* 英文缩写（iGEM、APMCM、NECCS）中文写不进 core，靠缩写互认 */
+    for (const w of t.match(/[a-z]{3,}/g) || []) {
+      if (nn.includes(w)) return true;
+    }
+  }
+  return false;
+}
+
+/* 唯一命中且带简介 → 交给作答层说清赛制 */
+export function explainCompetition(text) {
+  const hits = matchCompetition(text);
+  if (!hits.length) return null;
+  const t = norm(text);
+  const withIntro = hits.filter((h) => h.item && h.item.intro && strongHit(h.item, t));
+  if (!withIntro.length) return null;
+  const top = withIntro[0];
+  /* 多个不同赛事同分（「数学建模」泛问）不硬挑一个 */
+  const rivals = withIntro.filter((h) => h !== top && h.score >= top.score && startOf(h.item.name) !== startOf(top.item.name));
+  return { item: top.item, intro: top.item.intro, rivals: rivals.slice(0, 3).map((r) => r.item) };
 }

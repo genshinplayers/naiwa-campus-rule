@@ -17,6 +17,8 @@ import { TOOL_SPECS, MAX_TOOL_CALLS, MAX_REPLANS, fillPlaceholders, validatePlan
 import { describeAnswers } from './answer.js';
 import { createPathRuntime } from './path-runtime.js';
 import { buildEvidenceMap } from './evidence-map.js';
+import { bump, note as noteMetric } from './metrics.js';
+import { fitContext } from './context-budget.js';
 
 const UNCERTAIN = /不清楚|不知道|不确定|不明确|忘了|记不清/;
 /* 双路复核：仅高风险结论触发（阻断 / 适用例外），AGENT_DUAL_AUDIT=0 可关闭 */
@@ -91,8 +93,15 @@ function renderVerdict({   service, pack, verdict, ask, uncertain, checklist, de
       L.push('判定依据：');
       decisions.forEach((c) => {
         const flagged = c.items.filter((i) => i.state === 'MISMATCH' || i.state === 'UNKNOWN' || i.state === 'MANUAL');
-        L.push('- [' + c.clause_id + '] ' + c.heading + ' · ' + NW.stateLabel[c.state] +
-          (flagged.length ? '（' + flagged.map((i) => i.label + '：' + (i.state === 'UNKNOWN' ? '待补充' : i.reason)).join('；') + '）' : ''));
+        /* 条级状态是 UNKNOWN 时，里面可能已经有一条明确不符合：
+         * 再标「信息缺失」就成了「我看不出你哪里不行」，学生读完更糊涂。 */
+        const bad = c.items.some((i) => i.state === 'MISMATCH');
+        const label = bad ? '不符合' : NW.stateLabel[c.state];
+        L.push('- [' + c.clause_id + '] ' + c.heading + ' · ' + label +
+          (flagged.length ? '（' + flagged.map((i) => {
+            const why = i.state === 'UNKNOWN' ? '待补充' : String(i.reason || '').replace(/^[^：]{0,20}：/, '').replace(/^[^：]{0,20}：/, '').slice(0, 32);
+            return (i.label || '') + '：' + why;
+          }).join('；') + '）' : ''));
       });
     }
     const ex = verdict.conditions.find((c) => c.state === 'EXCEPTION');
@@ -148,16 +157,36 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
   /* 进度事件：只暴露可审计的动作（工具名 / 阶段 / 状态 / 摘要 / 耗时），不暴露模型思维链与用户原文 */
   const stepForClient = (s) => ({ tool: s.tool, label: s.label, stage: s.stage, status: s.status, summary: s.summary, latency_ms: s.latency_ms || 0, seq: s.seq });
 
-  async function handle({ messages = [], context = '', serviceId = '', model = '', user, onStep, attachments = [] }) {
+  async function handle({ messages = [], context = '', serviceId = '', model = '', user, onStep, attachments = [], deep = false, stream = false }) {
     const emit = (ev) => { if (typeof onStep !== 'function') return; try { onStep(Object.assign({ at: Date.now() }, ev)); } catch (e) { /* 进度回调失败不影响主流程 */ } };
     const record = (tr, step) => { traceStore.record(tr, step); const saved = tr.steps[tr.steps.length - 1]; emit({ type: 'step', step: stepForClient(saved) }); return saved; };
+    /* 降级一次记一次：不问「为什么慢」，只问「这一单是不是根本没走主链」。
+       计数按原因分桶（legacy / invalid_plan / tool_failure / exception），p95 之外还要看这个。 */
+    const countFallback = (emitFn, reason) => {
+      const why = String(reason || 'unknown');
+      const bucket = why.split(':')[0].trim().slice(0, 24) || 'unknown';
+      bump('fallback_total');
+      bump('fallback_' + bucket);
+      noteMetric('fallback', bucket);
+      emitFn({ type: 'fallback', reason: why });
+    };
     const runLegacy = async (input) => { const res = await legacy(Object.assign({ model }, input)); emit({ type: 'done', conclusion: null, engine_conclusion: null }); return res; };
     const userOnly = (msgs) => (msgs || []).filter((m) => m && m.role === 'user').map((m) => String(m.content || ''));
     const last = userOnly(messages).at(-1) || '';
     const trace = traceStore.start({ mode, userId: user.id, userRole: user.role, serviceId, question: last });
     /* 附件：正文拼到最后一条用户消息之后供路由 / 抽事实使用；事件与 Trace 只记文件名和字数，不记正文 */
-    const attText = attachments.map((a) => '【用户上传的附件《' + a.name + '》】\n' + String(a.text || '')).join('\n\n').slice(0, 12000);
-    const nluMessages = attText ? messages.map((m, i) => (i === messages.length - 1 && m && m.role === 'user') ? { role: 'user', content: String(m.content || '') + '\n\n' + attText } : m) : messages;
+    const attRaw = attachments.map((a) => '【用户上传的附件《' + a.name + '》】\n' + String(a.text || '')).join('\n\n').slice(0, 12000);
+    /* 上下文预算：按体积决定「不压 / 截附件 / 压老轮次 / 只留最近四轮」。
+       压的是喂给模型的那份，history 与落盘用的仍是原文，审计不受影响。 */
+    const fitted = fitContext({ messages, attachmentText: attRaw });
+    const attText = fitted.attachmentText;
+    if (fitted.compressed) {
+      bump('context_compressed');
+      noteMetric('context', fitted.level);
+      emit({ type: 'note', message: '上下文偏长（约 ' + fitted.before_tokens + ' tokens），已按「' + fitted.level + '」压缩到约 ' + fitted.after_tokens });
+    }
+    const attMessages = fitted.messages;
+    const nluMessages = attText ? attMessages.map((m, i) => (i === attMessages.length - 1 && m && m.role === 'user') ? { role: 'user', content: String(m.content || '') + '\n\n' + attText } : m) : attMessages;
     const state = {
       query: last, context: String(context || '').slice(0, 8000), service_id: serviceId, model, messages: nluMessages,
       attachments: attachments.map((a) => ({ name: a.name, chars: a.chars })), attachment_text: attText,
@@ -174,12 +203,14 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
          这样问「保研可以参考哪些竞赛」不会再被拖进资格预检、也不会回「待补充信息，请先回答追问」。 */
       if (pathRouterOn) {
         let pr = null;
+        const __pt = Date.now();
         try {
           pr = await pathRuntime.route({
-            messages, serviceId, user, model, onStep: (ev) => emit(ev),
+            messages, serviceId, user, model, deep, stream, onStep: (ev) => emit(ev),
             /* 追问项写入会话状态，下一轮才算「在回答」 */
             persist: (sid, q, pid, context, history) => memory.Session.set(user.id, sid, { pending_question: q, service_id: sid, path_id: pid || '',path_context:String(context || '').slice(0,400),path_history:history || '' })
           });
+          if (process.env.NAIWA_FIG_DEBUG === '1') console.log('[t] path_route_total ' + (Date.now() - __pt) + 'ms');
         } catch (e) {
           pr = { handled: false, reason: 'path_exception: ' + e.message };
           emit({ type: 'note', message: 'path_exception: ' + e.message });
@@ -194,15 +225,20 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
             { tool: 'path_exec', label: '整理结论', stage: 'act', status: 'ok', why: pr.agent.path_label + ' 路径执行', summary: '命中 ' + pr.agent.citations.length + ' 条条款' + (pr.agent.calculations.length ? '，计算 ' + pr.agent.calculations.length + ' 项' : ''), latency_ms: pr.agent.timings.exec_ms },
             { tool: 'compose_answer', label: '生成回答', stage: 'answer', status: pr.agent.verifier.ok ? 'ok' : 'warn', why: pr.agent.verifier.ok ? '复核通过' : '复核未过，改用条文排版', summary: pr.agent.engine + (pr.agent.verifier.repaired ? '｜已重写一次' : ''), latency_ms: pr.agent.timings.compose_ms }
           ];
-          const agentBody = Object.assign({}, pr.agent, { steps, trace_id: trace.trace_id, citations: pr.agent.citations });
+          /* 深度搜索在路径层内部完成（那里才拿得到条款包与重写函数），这里只透传结果 */
+          const finalReply = pr.reply;
+          const finalCitations = pr.agent.citations || [];
+          const deepInfo = pr.agent.deep || null;
+          const agentBody = Object.assign({}, pr.agent, { steps, trace_id: trace.trace_id, citations: finalCitations });
+          if (deepInfo) agentBody.deep = deepInfo;
           agentBody.evidence_map=buildEvidenceMap({agent:agentBody,pack:memory.Rule.get(pr.agent.service_id)?.pack,notes:pr.agent.policy_notes});
           trace.route = { kind: 'path', path_id: pr.agent.path_id, service_id: pr.agent.service_id, confidence: pr.agent.route.confidence, reason: pr.agent.route.reason };
-          trace.result = { conclusion: pr.agent.conclusion, citations: pr.agent.citations.length, missing_facts: pr.agent.missing_facts, reply_chars: pr.reply.length, reply_sha: sha(pr.reply), path_id: pr.agent.path_id };
+          trace.result = { conclusion: pr.agent.conclusion, citations: finalCitations.length, missing_facts: pr.agent.missing_facts, reply_chars: finalReply.length, reply_sha: sha(finalReply), path_id: pr.agent.path_id, deep: deepInfo ? { rounds: deepInfo.rounds, improved: deepInfo.improved, picked: deepInfo.picked } : null };
           trace.verifier = pr.agent.verifier;
           try { traceStore.finish(trace); } catch (e) { /* ignore */ }
           emit({ type: 'verify', ok: pr.agent.verifier.ok, issues: pr.agent.verifier.issues, audit: null });
           emit({ type: 'done', conclusion: pr.agent.conclusion, engine_conclusion: pr.agent.conclusion });
-          return { status: 200, body: { ok: true, reply: pr.reply, model: 'path-engine', sources: pr.agent.citations.map((c) => ({ clause_id: c.clause_id, quote: c.quote, rule_id: c.rule_id, version: c.version })), agent: agentBody } };
+          return { status: 200, body: { ok: true, reply: finalReply, model: 'path-engine', sources: finalCitations.map((c) => ({ clause_id: c.clause_id, quote: c.quote, rule_id: c.rule_id, version: c.version })), agent: agentBody } };
         }
         if (pr && pr.reason) emit({ type: 'note', message: 'path_skipped: ' + pr.reason });
       }
@@ -217,8 +253,9 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
       ctx.intent = intent;
       trace.route = { kind: intent.kind, service_id: intent.service_id, confidence: intent.confidence, reason: intent.reason, rule: intent.rule || null };
       emit({ type: 'route', kind: intent.kind, service_id: intent.service_id, reason: intent.reason || '' });
+      if (process.env.NAIWA_ROUTE_DEBUG === '1') console.log('[route] kind=' + intent.kind + ' sid=' + intent.service_id + ' reason=' + intent.reason + ' facts=' + JSON.stringify(intent.facts || {}));
 
-      if (intent.kind === 'legacy') { emit({ type: 'fallback', reason: intent.reason || 'legacy' }); return await runLegacy({ messages, context, serviceId, user, trace, reason: intent.reason, record }); }
+      if (intent.kind === 'legacy') { countFallback(emit, intent.reason || 'legacy'); return await runLegacy({ messages, context, serviceId, user, trace, reason: intent.reason, record }); }
 
       Object.assign(state, {
         service_id: intent.service_id, rule_id: intent.rule && intent.rule.rule_id, version: intent.rule && intent.rule.version,
@@ -230,7 +267,7 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
         const v = validatePlan(plan);
         if (!v.ok) throw new Error(v.errors.join('; '));
       } catch (e) {
-        emit({ type: 'fallback', reason: 'invalid_plan: ' + e.message });
+        countFallback(emit, 'invalid_plan: ' + e.message);
         return await runLegacy({ messages, context, serviceId, user, trace, reason: 'invalid_plan: ' + e.message, record });
       }
       trace.plan = plan.steps.map((s) => ({ tool: s.tool, why: s.why, optional: Boolean(s.optional) }));
@@ -275,7 +312,7 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
           if (actual.tool === 'get_deadline') { deadlineStatus = result.data.status; done = true; }
         } else if (['load_rule_pack', 'extract_facts', 'evaluate_conditions'].includes(actual.tool)) { critical = result.error; break; }
       }
-      if (critical) { emit({ type: 'fallback', reason: 'tool_failure: ' + critical.code }); return await runLegacy({ messages, context, serviceId, user, trace, reason: 'tool_failure: ' + critical.code + ' ' + critical.message, record }); }
+      if (critical) { countFallback(emit, 'tool_failure: ' + critical.code); return await runLegacy({ messages, context, serviceId, user, trace, reason: 'tool_failure: ' + critical.code + ' ' + critical.message, record }); }
 
       const service = serviceById(state.service_id);
       const traceId = trace.trace_id;
@@ -296,7 +333,7 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
           exception_applied: false, checklist: [], deadline: null, deadline_status: '', ask, steps: stepsForClient(), trace_id: traceId, verifier: { ok: true, issues: [] }
         } } });
       }
-      if (!state.verdict) { emit({ type: 'fallback', reason: 'tool_failure: NO_VERDICT' }); return await runLegacy({ messages, context, serviceId, user, trace, reason: 'tool_failure: NO_VERDICT 五态引擎未执行', record }); }
+      if (!state.verdict) { countFallback(emit, 'tool_failure: NO_VERDICT'); return await runLegacy({ messages, context, serviceId, user, trace, reason: 'tool_failure: NO_VERDICT 五态引擎未执行', record }); }
 
       const pack = state.pack;
 
@@ -383,7 +420,7 @@ export function createAgent({ root, dataDir, servicesFile, skillsDir, legacyChat
     } catch (e) {
       trace.fallback = 'exception: ' + e.message;
       try { traceStore.finish(trace); } catch (err) { /* ignore */ }
-      emit({ type: 'fallback', reason: 'exception: ' + e.message });
+      countFallback(emit, 'exception: ' + e.message);
       try { const res = await legacyChat({ messages, context, serviceId, user }); emit({ type: 'done', conclusion: null, engine_conclusion: null }); return res; } catch (err) { return { status: 502, body: { ok: false, message: err.message } }; }
     }
   }

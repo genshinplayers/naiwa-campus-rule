@@ -54,6 +54,42 @@ export async function run(ctx) {
   const cites = [];
   const cite = (id) => (pack.clauses || []).find((c) => c.clause_id === id);
 
+  /* 问「最高能加多少」但没给具体成果：这是问上限，不是算某一项。
+     原来会掉进「没说论文级别或专利类型」的追问里，学生看到的就是一堆条款原文（线上被标答非所问）。
+     上限的数是写死的（R-13 满分 20 分、R-14 专利累计 10 分、R-15 成果奖累计 6 分），直接给结论再列分项。
+     只对推免口径生效：综测是另一套数（A-16/A-17），不能混。 */
+  /* 判「是不是在问总上限」只看用户原话：ctx.keywords 里常被补上「专利」「软著」这类词，
+     用合并后的 text 判会把「科研分最高多少」误当成本问专利的题，分支就永远进不来。 */
+  const rawQ = String(ctx.text || '');
+  const asksCap = /最高|上限|最多|封顶|顶格/.test(rawQ) && !/专利|软著|著作权|论文|sci|ei|核心|期刊/i.test(rawQ);
+  if (!isAssess && asksCap) {
+    const cap = (cid, pat) => {
+      const c = cite(cid);
+      const m = c ? String(c.text || '').match(pat) : null;
+      return m ? m[1] : '';
+    };
+    const total = cap('R-13', /满分\s*(\d+)\s*分/);
+    const patentCap = cap('R-14', /累计加分上限为?\s*(\d+)\s*分/);
+    const awardCap = cap('R-15', /累计上限\s*(\d+)\s*分/);
+    if (total) {
+      const parts = [];
+      if (patentCap) parts.push('专利与软著累计上限 ' + patentCap + ' 分（R-14）');
+      if (awardCap) parts.push('省部级科研成果奖累计上限 ' + awardCap + ' 分（R-15）');
+      const cs = ['R-13', 'R-14', 'R-15'].map(cite).filter(Boolean);
+      return makeBrief({
+        path_id: 'research_score', service_id: ctx.serviceId, user_question: ctx.text,
+        conclusion: '科研分最高 ' + total + ' 分：科研成果占考核成绩 20%，满分 ' + total + ' 分（R-13）'
+          + (parts.length ? '；' + parts.join('；') : '') + '。',
+        citations: cs.map((c) => toCitation(c, pack, text)),
+        facts: {},
+        allowed_claims: ['科研分上限：' + total + ' 分（R-13）'].concat(parts),
+        forbidden_claims: ['不得把某一项的分值说成总上限', '不得判断该用户能拿多少'],
+        next_question: null,
+        style: '先用一句话给出上限分数，再列出分项上限，最后说明是推免口径；不超过 120 字'
+      });
+    }
+  }
+
   if (!isPatent) {
     /* ---------------- 论文 ---------------- */
     const zone = zoneOf(text);

@@ -13,7 +13,10 @@
 """
 import json
 import os
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 MODEL_NAME = os.environ.get("NAIWA_RAG_MODEL", "BAAI/bge-small-zh-v1.5")
 RERANK_NAME = os.environ.get("NAIWA_RERANK_MODEL", "BAAI/bge-reranker-v2-m3-int8")
@@ -83,6 +86,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._embed()
         if self.path == "/rerank":
             return self._rerank()
+        if self.path == "/parse-pdf":
+            return self._parse_pdf()
         return self._send(404, {"error": "not found"})
 
     def _embed(self):
@@ -130,15 +135,55 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:
             self._send(500, {"error": str(exc)[:200]})
 
+    def _parse_pdf(self):
+        """文字版 PDF → 一段纯文本，交给 Node 侧原有切分逻辑。
+
+        为什么传路径而不是 base64：
+          · 20MB 的 PDF 转 base64 是 27MB JSON，_read_json 的 1MB 上限要放开，
+            而且编码/解码各一次，内存峰值翻三倍；
+          · sidecar 与 Node 同机同用户，Node 先把上传缓冲落盘再给路径，
+            比把整份二进制塞进 HTTP body 干净。
+        安全边界：只读、只认 .pdf、只接受本机调用（监听 127.0.0.1）。
+        """
+        try:
+            payload = self._read_json()
+            if payload is None:
+                return
+            path = str(payload.get("path") or "").strip()
+            if not path:
+                return self._send(400, {"error": "path required"})
+            if not path.lower().endswith(".pdf"):
+                return self._send(400, {"error": "only .pdf accepted"})
+            if not os.path.isfile(path):
+                return self._send(400, {"error": "file not found"})
+            if os.path.getsize(path) > 30 * 1024 * 1024:
+                return self._send(413, {"error": "pdf larger than 30MB"})
+
+            from pdf_extract import parse_pdf
+            result = parse_pdf(path, max_pages=int(payload.get("max_pages") or 200))
+            stats = result.get("stats") or {}
+            # 只看 text 非空会误判：全是扫描页时正文只有占位标记，必须按有效字数判断
+            if not stats.get("valid_chars"):
+                return self._send(422, {
+                    "error": "没有可提取的文字（扫描件需先转成文字或 Word）",
+                    "stats": stats,
+                })
+            self._send(200, result)
+        except Exception as exc:  # 解析失败一律 500，Node 侧转成可读提示
+            self._send(500, {"error": str(exc)[:300]})
+
     def log_message(self, *args):
         pass  # 不写访问日志，避免 systemd journal 被刷满
 
 
 if __name__ == "__main__":
-    get_model()  # 启动即加载，避免第一个请求撞上冷启动
-    # 精排模型在后台预热：编码服务不必等它加载完就能接请求
     import threading
-    threading.Thread(target=get_reranker, daemon=True).start()
+    # PDF 解析不需要向量模型，本机没有 models 目录时用 NAIWA_SIDECAR_NOMODEL=1
+    # 只起解析路由，便于开发期单测 /parse-pdf
+    if os.environ.get("NAIWA_SIDECAR_NOMODEL") != "1":
+        get_model()  # 启动即加载，避免第一个请求撞上冷启动
+        # 精排模型在后台预热：编码服务不必等它加载完就能接请求
+        threading.Thread(target=get_reranker, daemon=True).start()
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print("naiwa rag sidecar on 127.0.0.1:%d model=%s rerank=%s" % (PORT, MODEL_NAME, RERANK_NAME), flush=True)
     srv.serve_forever()

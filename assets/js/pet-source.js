@@ -4,22 +4,38 @@
 
   const host = document.getElementById("petSourceHost");
   const toggle = document.getElementById("petToggle");
-  if (!host || !toggle) return;
+  const picker = document.getElementById("petPicker");
+  const select = document.getElementById("petCharacterSelect");
+  if (!host || !toggle || !picker || !select) return;
 
-  const KEY = "nw_pet_enabled";
+  const ENABLED_KEY = "nw_pet_enabled";
+  const CHARACTER_KEY = "nw_pet_character";
+  const characters = {
+    naiwa: { name: "奶娃", image: "", greeting: "奶娃来啦，想查什么都可以慢慢说。" },
+    mouse: { name: "奶鼠", image: "assets/img/naiwa/naiwa-mouse-cutout.png", greeting: "我是奶鼠。今天想先办哪一件？" },
+    egg: { name: "奶蛋", image: "assets/img/naiwa/naiwa-milk-egg-cutout.png", greeting: "奶蛋来了。来，先喝口水，慢慢看。" },
+    pink: { name: "奶粉", image: "assets/img/naiwa/naiwa-pink-cutout.png", greeting: "我是奶粉。事情多的话，我们一件件来。" }
+  };
   let enabled = false;
-  try { enabled = window.localStorage.getItem(KEY) === "1"; } catch (error) { /* ignore */ }
+  try {
+    enabled = window.localStorage.getItem(ENABLED_KEY) === "1";
+    const saved = window.localStorage.getItem(CHARACTER_KEY);
+    if (Object.hasOwn(characters, saved)) select.value = saved;
+  } catch (error) { /* 存储不可用时沿用当前选择。 */ }
   let selected = enabled;
   let booting = null;
   let shadow = null;
 
-  host.hidden = !enabled;
-  host.classList.toggle("nw-pet-off", !enabled);
-  host.classList.toggle("nw-pet-selected", selected);
-  toggle.classList.toggle("on", enabled);
-  toggle.setAttribute("aria-pressed", String(enabled));
   const label = toggle.querySelector(".pet-toggle-label");
-  if (label) label.textContent = enabled ? "关闭奶蛙宠物" : "启动奶蛙宠物";
+  function renderToggle() {
+    host.hidden = !enabled;
+    host.classList.toggle("nw-pet-off", !enabled);
+    picker.hidden = !enabled;
+    setSelected(enabled);
+    toggle.classList.toggle("on", enabled);
+    toggle.setAttribute("aria-pressed", String(enabled));
+    if (label) label.textContent = enabled ? "关闭桌面宠物" : "开启桌面宠物";
+  }
 
   function makeDocumentProxy(root) {
     return {
@@ -49,9 +65,9 @@
     if (booting) return booting;
     booting = (async () => {
       const [css, html, js] = await Promise.all([
-        fetch("./assets/pet-source/pet.css?v=20261130-pet22").then((r) => r.text()),
-        fetch("./assets/pet-source/pet.html?v=20261130-pet22").then((r) => r.text()),
-        fetch("./assets/pet-source/pet.js?v=20261130-pet22").then((r) => r.text())
+        fetch("./assets/pet-source/pet.css?v=20261202-character2").then((r) => r.text()),
+        fetch("./assets/pet-source/pet.html?v=20261202-character2").then((r) => r.text()),
+        fetch("./assets/pet-source/pet.js?v=20261202-character2").then((r) => r.text())
       ]);
       shadow = host.attachShadow({ mode: "open" });
       shadow.innerHTML = "<style>" + css + "</style>" + html;
@@ -79,13 +95,12 @@
           sleepButton.type = "button";
           sleepButton.className = "btn";
           sleepButton.dataset.petSleep = "1";
-          sleepButton.textContent = "睡觉";
+          sleepButton.textContent = window.__nwPetSource?.isSleeping() ? "起床" : "睡觉";
           sleepButton.addEventListener("click", (event) => {
             event.stopPropagation();
             const api = window.__nwPetSource;
             if (!api) return;
             api.toggleSleep();
-            sleepButton.textContent = api.isSleeping() ? "起床" : "睡觉";
             acts.classList.remove("show");
             const actButton = shadow.querySelector("#btnAct");
             if (actButton) actButton.classList.remove("on");
@@ -114,18 +129,22 @@
     host.classList.toggle("nw-pet-selected", selected);
   }
 
+  function applyCharacter(announce) {
+    const character = characters[select.value];
+    const api = window.__nwPetSource;
+    if (!enabled || !api || !character) return;
+    api.setCharacter(character.name, character.image, select.value);
+    if (announce) api.react(null, character.greeting, 2800);
+  }
+
   function setEnabled(next) {
     enabled = !!next;
-    try { window.localStorage.setItem(KEY, enabled ? "1" : "0"); } catch (error) { /* ignore */ }
-    host.hidden = !enabled;
-    host.classList.toggle("nw-pet-off", !enabled);
-    setSelected(enabled);
-    toggle.classList.toggle("on", enabled);
-    toggle.setAttribute("aria-pressed", String(enabled));
-    if (label) label.textContent = enabled ? "关闭奶蛙宠物" : "启动奶蛙宠物";
+    try { window.localStorage.setItem(ENABLED_KEY, enabled ? "1" : "0"); } catch (error) { /* ignore */ }
+    renderToggle();
     if (enabled) boot().then(() => {
       const api = window.__nwPetSource;
-      if (api) {
+      if (enabled && api) {
+        applyCharacter(false);
         // 每次启动都回到默认的站立位置，避免上次拖到屏幕外找不到
         api.moveTo(window.innerWidth * 0.78, window.innerHeight * 0.72);
       }
@@ -136,12 +155,16 @@
     event.stopPropagation();
     setEnabled(!enabled);
   });
+  select.addEventListener("change", () => {
+    try { window.localStorage.setItem(CHARACTER_KEY, select.value); } catch (error) { /* ignore */ }
+    applyCharacter(true);
+  });
 
   // 互动面板打开时，点击主页面空白处 = 收起面板并让奶蛙走过去
   document.addEventListener("pointerdown", (event) => {
     if (!enabled || !selected) return;
     const path = event.composedPath ? event.composedPath() : [];
-    if (path.includes(host)) return;
+    if (path.includes(host) || path.includes(toggle) || path.includes(picker)) return;
     const api = window.__nwPetSource;
     if (!api) return;
     if (api.isActsOpen()) api.hideActs();
@@ -157,5 +180,6 @@
     if (api) api.cancel();
   }, true);
 
-  if (enabled) boot();
+  renderToggle();
+  if (enabled) boot().then(() => applyCharacter(false));
 })();
